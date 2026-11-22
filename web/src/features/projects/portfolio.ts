@@ -77,15 +77,22 @@ type PublishedRow = {
 };
 
 // Solo se leen proyectos publicados (con imagen, y con autorización si son casos reales: lo exige la base de datos).
-async function fetchPublished(): Promise<PublishedRow[]> {
+// Un fallo no debe romper la página ni quedar en caché mucho rato: se devuelve null y la caché dura segundos.
+async function fetchPublished(): Promise<PublishedRow[] | null> {
   "use cache";
   cacheTag("portfolio");
-  cacheLife("hours");
-  const { data, error } = await createAdminClient().from("portfolio_projects")
-    .select("id,name,summary,category_label,categories,kind,client_name,year,challenge,solution,outcome,website_url,image_path,image_alt,tone")
-    .eq("status", "publicado").order("sort_order").order("published_at", { ascending: false });
-  if (error) throw new Error(`portafolio no disponible (${error.code})`);
-  return (data ?? []) as PublishedRow[];
+  try {
+    const { data, error } = await createAdminClient().from("portfolio_projects")
+      .select("id,name,summary,category_label,categories,kind,client_name,year,challenge,solution,outcome,website_url,image_path,image_alt,tone")
+      .eq("status", "publicado").order("sort_order").order("published_at", { ascending: false });
+    if (error) throw new Error(error.code);
+    cacheLife("hours");
+    return (data ?? []) as PublishedRow[];
+  } catch (e) {
+    console.error("portafolio no disponible", e instanceof Error ? e.message : "error");
+    cacheLife("seconds");
+    return null;
+  }
 }
 
 function toProject(r: PublishedRow): PortfolioProject {
@@ -100,7 +107,8 @@ function toProject(r: PublishedRow): PortfolioProject {
 }
 
 export async function getPublicPortfolio(): Promise<readonly PortfolioProject[]> {
-  // Sin base de datos (build sin secretos) o sin proyectos publicados, se muestran los conceptos de ejemplo.
-  const rows = await fetchPublished().catch(() => []);
-  return rows.length > 0 ? rows.map(toProject) : concepts;
+  // Sin credenciales (por ejemplo, un build de CI) o sin proyectos publicados, se muestran los conceptos de ejemplo.
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SECRET_KEY) return concepts;
+  const rows = await fetchPublished();
+  return rows && rows.length > 0 ? rows.map(toProject) : concepts;
 }
