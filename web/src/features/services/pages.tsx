@@ -98,14 +98,18 @@ export function ServicePage({ service }: { service: Service }) {
   return (
     <PageFrame>
       <nav aria-label="Ruta de navegación">
-        <Link href="/servicios" className={`inline-flex min-h-10 items-center gap-2 rounded-sm text-[14px] font-semibold text-muted underline-offset-4 hover:text-iris hover:underline ${linkFocus}`}>
+        <Link href="/servicios" className={`inline-flex min-h-10 items-center gap-2 rounded-sm text-[14px] font-semibold text-muted hover:text-iris ${linkFocus}`}>
           <span aria-hidden="true">←</span> Todos los servicios
         </Link>
       </nav>
 
-      <div className="mt-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 lg:mt-7">
-        <PageIntro title={service.title} lead={service.intro} />
-        <ButtonLink href={contact}>{service.action} <span aria-hidden="true">↗</span></ButtonLink>
+      <div className="mt-5 grid items-center gap-8 lg:mt-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-[clamp(32px,4vw,64px)]">
+        <PageIntro title={service.title} lead={service.intro}>
+          <ButtonLink href={contact}>{service.action} <span aria-hidden="true">↗</span></ButtonLink>
+        </PageIntro>
+        <div aria-hidden="true" className="service-visual-frame relative aspect-[3/2] w-full min-w-0">
+          <Image src={service.image.src} alt="" fill priority sizes="(min-width: 1024px) 600px, 100vw" className="object-contain" />
+        </div>
       </div>
 
       <nav aria-label="En este servicio" className="mt-8 flex flex-wrap gap-x-6 gap-y-1 border-y border-border py-1.5 sm:mt-12">
@@ -131,24 +135,25 @@ export function ServicePage({ service }: { service: Service }) {
         </div>
       </section>
 
-      <div id="alcance" className="grid scroll-mt-28 gap-9 border-b border-border py-9 sm:py-12 lg:grid-cols-[minmax(0,0.73fr)_minmax(0,1.27fr)] lg:gap-[clamp(36px,6vw,94px)]">
-        <section aria-labelledby="service-audience">
-          <h2 id="service-audience" className={sectionTitle}>Para quién</h2>
-          <ul role="list" className="mt-5 grid gap-4">
+      <div id="alcance" className="grid scroll-mt-28 gap-10 border-b border-border py-10 sm:py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-[clamp(40px,6vw,88px)] lg:py-[72px]">
+        <section aria-labelledby="service-audience" className="lg:pt-1">
+          <p className="text-[13px] font-semibold tracking-[0.08em] text-iris uppercase">Para quién</p>
+          <h2 id="service-audience" className="mt-3 max-w-[14ch] text-balance font-display text-[clamp(1.8rem,3.2vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.04em]">
+            Pensado para equipos como el tuyo.
+          </h2>
+          <ul role="list" className="mt-6 grid gap-5">
             {service.audience.map((item) => (
-              <li key={item} className="flex gap-3 text-[16px] leading-relaxed text-muted">
-                <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-iris" />
-                {item}
-              </li>
+              <li key={item} className="max-w-[44ch] border-l-2 border-iris-soft pl-4 text-[16px] leading-relaxed text-graphite">{item}</li>
             ))}
           </ul>
         </section>
+
         <section aria-labelledby="service-outcomes">
           <h2 id="service-outcomes" className={sectionTitle}>Qué resolvemos</h2>
-          <dl className="mt-5 grid gap-x-7 gap-y-6 sm:grid-cols-2">
+          <dl className="mt-6 grid overflow-hidden rounded-[20px] border border-border bg-border sm:grid-cols-2 gap-px">
             {service.outcomes.map(([title, description]) => (
-              <div key={title} className="border-t border-border pt-4">
-                <dt className="font-display text-[18px] leading-snug font-semibold">{title}</dt>
+              <div key={title} className="bg-surface p-5 sm:p-7">
+                <dt className="font-display text-[19px] leading-snug font-semibold tracking-[-0.02em]">{title}</dt>
                 <dd className="mt-2 text-[15px] leading-relaxed text-muted">{description}</dd>
               </div>
             ))}
@@ -156,27 +161,27 @@ export function ServicePage({ service }: { service: Service }) {
         </section>
       </div>
 
-      <section id="entregables" aria-labelledby="service-deliverables" className="mt-12 grid scroll-mt-28 items-start gap-8 sm:mt-16 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] lg:gap-12">
+      <section id="entregables" aria-labelledby="service-deliverables" className="grid scroll-mt-28 items-start gap-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-[clamp(40px,6vw,88px)] lg:py-[72px]">
         <div>
           <h2 id="service-deliverables" className={sectionTitle}>Qué entregamos</h2>
-          <ul role="list" className="mt-5 divide-y divide-border border-y border-border">
-            {service.deliverables.map((item) => (
-              <li key={item} className="flex items-start gap-3 py-4 text-[16px] leading-relaxed">
-                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-iris-pale">
-                  <span aria-hidden="true" className="size-[11px] -translate-y-px -rotate-45 scale-y-75 border-b-2 border-l-2 border-muted" />
-                </span>
-                {item}
+          <ol role="list" className="mt-7 grid">
+            {service.deliverables.map((item, index) => (
+              <li key={item} className="relative grid grid-cols-[32px_minmax(0,1fr)] gap-4 pb-6 last:pb-0">
+                {index < service.deliverables.length - 1 && <span aria-hidden="true" className="absolute top-8 bottom-1 left-4 w-px -translate-x-1/2 bg-border" />}
+                <span aria-hidden="true" className="relative grid size-8 place-items-center rounded-full border border-iris-soft bg-iris-pale font-display text-[12px] font-semibold text-iris">{index + 1}</span>
+                <p className="pt-[3px] text-[16px] leading-relaxed text-graphite">{item}</p>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
 
-        <aside aria-labelledby="service-scope" className="border-l border-border pl-5 sm:pl-6">
-          <h3 id="service-scope" className="font-display text-[22px] leading-tight font-semibold tracking-[-0.025em]">Alcance del servicio</h3>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted sm:text-[16px]">{service.scope}</p>
-          <div className="mt-5">
-            <ButtonLink href={contact}>{service.action} <span aria-hidden="true">↗</span></ButtonLink>
-          </div>
+        <aside aria-labelledby="service-scope" className="rounded-[24px] bg-night p-6 text-white sm:p-8">
+          <p className="text-[13px] font-semibold tracking-[0.08em] text-iris-soft uppercase">Alcance</p>
+          <h3 id="service-scope" className="mt-3 font-display text-[26px] leading-tight font-semibold tracking-[-0.03em]">Qué incluye y qué no.</h3>
+          <p className="mt-3 text-[15px] leading-relaxed text-white/70 sm:text-[16px]">{service.scope}</p>
+          <Link href={contact} className="mt-7 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-white px-5 text-[14px] font-semibold text-graphite hover:bg-iris-pale focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris-soft motion-safe:transition-colors motion-safe:duration-250">
+            {service.action} <span aria-hidden="true">↗</span>
+          </Link>
         </aside>
       </section>
 
