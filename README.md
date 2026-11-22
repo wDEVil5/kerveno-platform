@@ -36,7 +36,7 @@ Pagos y suscripciones automáticas, portal de clientes, multiempresa (multi-tena
 
 ## Requisitos
 
-- Node.js 20 o superior
+- Node.js 22.18 o superior
 - npm
 
 ## Puesta en marcha
@@ -92,7 +92,7 @@ La aplicación queda disponible en <http://localhost:3000>.
 
 ## Despliegue
 
-El sitio es una app Next.js estándar; funciona en Vercel o en cualquier hosting con Node 20 o superior.
+El sitio es una app Next.js estándar; funciona en Vercel o en cualquier hosting con Node 22.18 o superior.
 
 1. **Base de datos (Supabase):** crea el proyecto, enlázalo y aplica las migraciones. No se sube `seed.sql`, que es solo para desarrollo local.
    ```bash
