@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   agentRules: false, // evita que `next dev` regenere AGENTS.md
   cacheComponents: true,
   partialPrefetching: true,
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {
