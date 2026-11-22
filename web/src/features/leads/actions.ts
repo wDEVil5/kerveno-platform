@@ -9,6 +9,7 @@ import { validateLead, type LeadFormState } from "./validation";
 const SOURCE = "web:contacto";
 const MAX_PER_HOUR = 5;
 const MIN_FILL_MS = 3000;
+const SEND_ERROR = "No pudimos enviar tu solicitud. Inténtalo de nuevo en unos minutos.";
 
 // Contador en la base de datos (compartido entre instancias). La clave es un hash: no se guarda la IP en claro.
 async function rateLimited(ip: string) {
@@ -56,7 +57,7 @@ export async function submitLead(_prev: LeadFormState, formData: FormData): Prom
 
   if (error) {
     console.error("create_lead falló", error.code); // sin PII
-    return { status: "error", message: "No pudimos enviar tu solicitud. Inténtalo de nuevo en unos minutos.", values: raw };
+    return { status: "error", message: SEND_ERROR, values: raw };
   }
   return { status: "success" };
 }

@@ -1,7 +1,7 @@
-import Link from "next/link";
+import { PageHeader, Panel, btnPrimary } from "@/components/admin/ui";
 import { requireAdmin } from "@/features/auth/session";
-import { listClients } from "@/features/clients/queries";
 import { createClientFromLead } from "@/features/clients/actions";
+import { listClients } from "@/features/clients/queries";
 import { getLeadSummary } from "@/features/leads/queries";
 import { QuoteForm } from "@/features/quotes/quote-form";
 
@@ -23,31 +23,31 @@ export default async function Page({ searchParams }: PageProps<"/admin/cotizacio
   const needsClient = lead && !clientId;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <Link href="/admin/cotizaciones" className="text-sm underline">← Cotizaciones</Link>
-      <h1 className="mt-3 font-display text-3xl font-bold">Nueva cotización</h1>
-      {lead && <p className="mt-1 text-sm text-muted">Desde la oportunidad de {lead.name}.</p>}
+    <main className="max-w-3xl">
+      <PageHeader
+        crumbs={[{ label: "Cotizaciones", href: "/admin/cotizaciones" }, { label: "Nueva" }]}
+        title="Nueva cotización"
+        description={lead ? `Desde la oportunidad de ${lead.name}.` : "Se guarda como borrador; puedes editarla hasta enviarla."}
+      />
 
       {needsClient ? (
-        <div className="mt-8 rounded-kv-md border border-border p-6">
-          <p>Esta oportunidad aún no es un cliente. Crea el cliente a partir de sus datos para continuar.</p>
+        <Panel title="Falta el cliente">
+          <p className="text-sm text-muted">Esta oportunidad aún no es un cliente. Crea el cliente a partir de sus datos para continuar.</p>
           <form action={createClientFromLead.bind(null, lead.id, "quote")} className="mt-4">
-            <button className="rounded-kv-sm bg-action px-4 py-2 text-sm font-medium text-surface">Crear cliente y continuar</button>
+            <button className={btnPrimary}>Crear cliente y continuar</button>
           </form>
-        </div>
+        </Panel>
       ) : (
-        <div className="mt-8">
-          <QuoteForm
-            mode="create"
-            clients={clients.map((c) => ({ id: c.id, name: c.name }))}
-            clientId={clientId}
-            leadId={lead?.id}
-            defaults={{
-              title: lead ? `Propuesta para ${lead.organization_name ?? lead.name}` : "",
-              currency: "CLP", tax_rate: 19, valid_until: "", scope: "", exclusions: "", items: [],
-            }}
-          />
-        </div>
+        <QuoteForm
+          mode="create"
+          clients={clients.map((c) => ({ id: c.id, name: c.name }))}
+          clientId={clientId}
+          leadId={lead?.id}
+          defaults={{
+            title: lead ? `Propuesta para ${lead.organization_name ?? lead.name}` : "",
+            currency: "CLP", tax_rate: 19, valid_until: "", scope: "", exclusions: "", items: [],
+          }}
+        />
       )}
     </main>
   );

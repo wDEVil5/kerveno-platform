@@ -1,95 +1,64 @@
 import Link from "next/link";
+import { EmptyState, PageHeader, Panel, StatusBadge, btn, card } from "@/components/admin/ui";
 import { requireAdmin } from "@/features/auth/session";
-import { PAGE_SIZE, parseFilters } from "@/features/leads/filters";
-import { formatDate } from "@/features/leads/format";
-import { listLeads } from "@/features/leads/queries";
-import { LEAD_STATUSES, STATUS_LABEL, type LeadStatus } from "@/features/leads/status";
-
-const field =
-  "rounded-kv-sm border border-border bg-surface px-3 py-2 text-foreground focus-visible:outline-2 focus-visible:outline-accent";
+import { getOverview } from "@/features/dashboard/queries";
 
 // Página autenticada: lee la sesión en cada petición, no puede ser instantánea.
 export const instant = false;
 
-export default async function Page({ searchParams }: PageProps<"/admin">) {
-  await requireAdmin();
-  const filters = parseFilters(await searchParams);
-  const { rows, total } = await listLeads(filters);
-  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+export default async function Page() {
+  const { displayName } = await requireAdmin();
+  const { items, counts } = await getOverview(new Date());
 
-  const href = (page: number) => {
-    const p = new URLSearchParams();
-    if (filters.status) p.set("status", filters.status);
-    if (filters.q) p.set("q", filters.q);
-    if (page > 1) p.set("page", String(page));
-    const qs = p.toString();
-    return qs ? `/admin?${qs}` : "/admin";
-  };
+  const stats = [
+    { label: "Oportunidades nuevas", value: counts.nuevas, href: "/admin/leads?tab=nuevas" },
+    { label: "En seguimiento", value: counts.enCurso, href: "/admin/leads?tab=en_curso" },
+    { label: "Cotizaciones enviadas", value: counts.cotizacionesEnviadas, href: "/admin/cotizaciones?tab=enviadas" },
+    { label: "Proyectos en curso", value: counts.proyectosActivos, href: "/admin/proyectos?tab=activos" },
+  ];
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-display text-3xl font-bold">Oportunidades</h1>
+    <main>
+      <PageHeader title="Inicio" description={`Esto es lo que pide tu atención, ${displayName.split(" ")[0]}.`} />
 
-      <form method="get" className="mt-6 flex flex-wrap items-end gap-3">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="q" className="text-sm font-medium">Buscar</label>
-          <input id="q" name="q" defaultValue={filters.q} placeholder="Nombre, correo o empresa" className={`${field} w-72`} />
-        </div>
-        <div className="flex flex-col gap-1">
-          <label htmlFor="status" className="text-sm font-medium">Estado</label>
-          <select id="status" name="status" defaultValue={filters.status ?? ""} className={field}>
-            <option value="">Todos</option>
-            {LEAD_STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
-          </select>
-        </div>
-        <button type="submit" className="rounded-kv-sm bg-action px-4 py-2 text-sm font-medium text-surface">Filtrar</button>
-        {(filters.q || filters.status) && <Link href="/admin" className="py-2 text-sm underline">Limpiar</Link>}
-      </form>
+      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Resumen">
+        {stats.map((s) => (
+          <li key={s.label}>
+            <Link href={s.href} className={`${card} block p-4 hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-accent`}>
+              <span className="block font-display text-3xl font-semibold tabular-nums">{s.value}</span>
+              <span className="mt-1 block text-sm text-muted">{s.label}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
 
-      <p className="mt-6 text-sm text-muted" aria-live="polite">
-        {total} {total === 1 ? "oportunidad" : "oportunidades"}
-      </p>
-
-      {rows.length === 0 ? (
-        <p className="mt-4 rounded-kv-md border border-border p-6 text-muted">
-          {filters.q || filters.status ? "No hay oportunidades con estos filtros." : "Aún no hay solicitudes."}
-        </p>
-      ) : (
-        <div className="mt-3 overflow-x-auto rounded-kv-md border border-border">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-border text-muted">
-              <tr>
-                <th scope="col" className="px-4 py-3 font-medium">Recibido</th>
-                <th scope="col" className="px-4 py-3 font-medium">Nombre</th>
-                <th scope="col" className="px-4 py-3 font-medium">Empresa</th>
-                <th scope="col" className="px-4 py-3 font-medium">Correo</th>
-                <th scope="col" className="px-4 py-3 font-medium">Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((l) => (
-                <tr key={l.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3 whitespace-nowrap">{formatDate(l.created_at)}</td>
-                  <td className="px-4 py-3 font-medium">
-                    <Link href={`/admin/leads/${l.id}`} className="underline">{l.name}</Link>
-                  </td>
-                  <td className="px-4 py-3">{l.organization_name ?? "—"}</td>
-                  <td className="px-4 py-3">{l.email}</td>
-                  <td className="px-4 py-3">{STATUS_LABEL[l.status as LeadStatus] ?? l.status}</td>
-                </tr>
+      <div className="mt-8">
+        {items.length === 0 ? (
+          <EmptyState
+            title="Todo al día"
+            text="No hay oportunidades sin responder, cotizaciones por vencer ni entregas atrasadas."
+            action={<Link href="/admin/cotizaciones/nueva" className={btn}>Crear una cotización</Link>}
+          />
+        ) : (
+          <Panel title={`Necesita atención · ${items.length}`}>
+            <ul className="-my-1 divide-y divide-border">
+              {items.slice(0, 10).map((i) => (
+                <li key={`${i.kind}-${i.id}`}>
+                  <Link href={i.href} className="-mx-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-kv-sm px-2 py-3 hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-accent">
+                    <span className="min-w-0">
+                      <span className="block text-xs text-muted">{i.kind}</span>
+                      <span className="block truncate text-sm font-medium">{i.title}</span>
+                      <span className="block truncate text-sm text-muted">{i.context}</span>
+                    </span>
+                    <StatusBadge tone={i.tone}>{i.reason}</StatusBadge>
+                  </Link>
+                </li>
               ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {pages > 1 && (
-        <nav aria-label="Paginación" className="mt-4 flex items-center gap-4 text-sm">
-          {filters.page > 1 && <Link href={href(filters.page - 1)} className="underline">← Anterior</Link>}
-          <span className="text-muted">Página {filters.page} de {pages}</span>
-          {filters.page < pages && <Link href={href(filters.page + 1)} className="underline">Siguiente →</Link>}
-        </nav>
-      )}
+            </ul>
+            {items.length > 10 && <p className="mt-3 text-sm text-muted">y {items.length - 10} más. Resuelve las primeras y vuelve a mirar.</p>}
+          </Panel>
+        )}
+      </div>
     </main>
   );
 }

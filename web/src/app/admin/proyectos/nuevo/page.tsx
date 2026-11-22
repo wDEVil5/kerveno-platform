@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PageHeader, Panel } from "@/components/admin/ui";
 import { requireAdmin } from "@/features/auth/session";
 import { listClients } from "@/features/clients/queries";
 import { ExceptionForm } from "@/features/projects/project-forms";
@@ -10,10 +10,13 @@ export default async function Page() {
   await requireAdmin();
   const clients = await listClients("");
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <Link href="/admin/proyectos" className="text-sm underline">← Proyectos</Link>
-      <h1 className="mt-3 mb-8 font-display text-3xl font-bold">Proyecto por excepción</h1>
-      <ExceptionForm clients={clients.map((c) => ({ id: c.id, name: c.name }))} />
+    <main className="max-w-2xl">
+      <PageHeader
+        crumbs={[{ label: "Proyectos", href: "/admin/proyectos" }, { label: "Por excepción" }]}
+        title="Proyecto por excepción"
+        description="Para trabajo que no nace de una cotización aceptada. Queda registrado el motivo."
+      />
+      <Panel title="Datos del proyecto"><ExceptionForm clients={clients.map((c) => ({ id: c.id, name: c.name }))} /></Panel>
     </main>
   );
 }

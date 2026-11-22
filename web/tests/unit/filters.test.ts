@@ -2,10 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseFilters } from "../../src/features/leads/filters.ts";
 
-test("valores por defecto y estado inválido se ignora", () => {
-  assert.deepEqual(parseFilters({}), { status: null, q: "", page: 1 });
-  assert.equal(parseFilters({ status: "inventado" }).status, null);
-  assert.equal(parseFilters({ status: "nuevo" }).status, "nuevo");
+test("valores por defecto y pestaña inválida se ignora", () => {
+  assert.deepEqual(parseFilters({}), { tab: "todas", q: "", page: 1 });
+  assert.equal(parseFilters({ tab: "inventada" }).tab, "todas");
+  assert.equal(parseFilters({ tab: "nuevas" }).tab, "nuevas");
 });
 
 test("la búsqueda no deja pasar caracteres de filtro PostgREST", () => {
