@@ -25,3 +25,19 @@ test("la primera opción es el paso natural hacia adelante", () => {
   assert.equal(nextStatuses("pendiente_inicio")[0], "en_descubrimiento");
   assert.equal(nextStatuses("en_revision")[0], "entregado");
 });
+
+import { PROJECT_NEXT, stepIndex } from "../../src/features/projects/status.ts";
+
+test("el indicador de avance: bloqueado no avanza y cerrado completa todo", () => {
+  assert.equal(stepIndex("pendiente_inicio"), 0);
+  assert.equal(stepIndex("en_revision"), 4);
+  assert.equal(stepIndex("bloqueado"), -1);
+  assert.equal(stepIndex("cancelado"), -1);
+  assert.equal(stepIndex("cerrado"), 6);
+});
+
+test("cada paso rápido es una transición permitida", () => {
+  for (const [from, to] of Object.entries(PROJECT_NEXT)) {
+    assert.ok(nextStatuses(from as never).includes(to as never), `${from} → ${to}`);
+  }
+});

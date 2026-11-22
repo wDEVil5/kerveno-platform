@@ -1,82 +1,92 @@
 import Link from "next/link";
+import { EmptyState, PageHeader, StatusBadge, Tabs, btn, card, td, th } from "@/components/admin/ui";
 import { requireAdmin } from "@/features/auth/session";
 import { formatDay } from "@/features/leads/format";
-import { listProjects, PROJECTS_PAGE_SIZE } from "@/features/projects/queries";
-import { PROJECT_STATUSES, PROJECT_STATUS_LABEL, type ProjectStatus } from "@/features/projects/status";
-
-const field =
-  "rounded-kv-sm border border-border bg-surface px-3 py-2 text-foreground focus-visible:outline-2 focus-visible:outline-accent";
+import { listProjects, projectStatusCounts, PROJECTS_PAGE_SIZE } from "@/features/projects/queries";
+import { PROJECT_STATUS_LABEL, PROJECT_TABS, PROJECT_TONE, type ProjectStatus } from "@/features/projects/status";
+import { daysUntil } from "@/lib/time";
+import { countInTab, tabByKey } from "@/lib/tabs";
 
 // Página autenticada: lee la sesión en cada petición, no puede ser instantánea.
 export const instant = false;
 
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+const DONE = ["entregado", "cerrado", "cancelado"];
+
 export default async function Page({ searchParams }: PageProps<"/admin/proyectos">) {
   await requireAdmin();
   const sp = await searchParams;
-  const raw = Array.isArray(sp.status) ? sp.status[0] : sp.status;
-  const status = (PROJECT_STATUSES as readonly string[]).includes(raw ?? "") ? (raw as ProjectStatus) : null;
-  const rawPage = Array.isArray(sp.page) ? sp.page[0] : sp.page;
-  const page = Math.min(1000, Math.max(1, parseInt(rawPage ?? "1", 10) || 1));
-  const { rows, total } = await listProjects(status, page);
+  const tab = tabByKey(PROJECT_TABS, one(sp.tab));
+  const page = Math.min(1000, Math.max(1, parseInt(one(sp.page), 10) || 1));
+  const [{ rows, total }, counts] = await Promise.all([listProjects(tab.statuses, page), projectStatusCounts()]);
   const pages = Math.max(1, Math.ceil(total / PROJECTS_PAGE_SIZE));
-  const href = (p: number) => `/admin/proyectos?${new URLSearchParams({ ...(status ? { status } : {}), ...(p > 1 ? { page: String(p) } : {}) })}`;
+  const now = new Date();
+
+  const href = (t: string, p = 1) => {
+    const params = new URLSearchParams();
+    if (t !== PROJECT_TABS[0].key) params.set("tab", t);
+    if (p > 1) params.set("page", String(p));
+    const qs = params.toString();
+    return qs ? `/admin/proyectos?${qs}` : "/admin/proyectos";
+  };
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-3xl font-bold">Proyectos</h1>
-        <Link href="/admin/proyectos/nuevo" className="rounded-kv-sm border border-border px-4 py-2 text-sm font-medium">
-          Proyecto por excepción
-        </Link>
+    <main>
+      <PageHeader
+        title="Proyectos"
+        description="Se crean desde una cotización aceptada."
+        actions={<Link href="/admin/proyectos/nuevo" className={btn}>Proyecto por excepción</Link>}
+      />
+
+      <Tabs label="Filtrar por estado" items={PROJECT_TABS.map((t) => ({ label: t.label, href: href(t.key), count: countInTab(t, counts), active: t.key === tab.key }))} />
+
+      <div className="mt-4">
+        {rows.length === 0 ? (
+          <EmptyState title="No hay proyectos aquí" text="Cuando una cotización sea aceptada, podrás crear su proyecto desde la propia cotización." />
+        ) : (
+          <div className={`${card} overflow-x-auto`}>
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-border">
+                <tr>
+                  <th scope="col" className={th}>Proyecto</th>
+                  <th scope="col" className={th}>Estado</th>
+                  <th scope="col" className={`${th} hidden sm:table-cell`}>Entrega estimada</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {rows.map((p) => {
+                  const client = Array.isArray(p.clients) ? p.clients[0] : p.clients;
+                  const d = p.due_at && !DONE.includes(p.status) ? daysUntil(p.due_at, now) : null;
+                  return (
+                    <tr key={p.id} className="hover:bg-foreground/[0.03]">
+                      <td className={`${td} max-w-xs`}>
+                        <Link href={`/admin/proyectos/${p.id}`} className="block truncate font-medium hover:underline">{p.name}</Link>
+                        <span className="block truncate text-muted">{client?.name ?? "—"}</span>
+                      </td>
+                      <td className={td}><StatusBadge tone={PROJECT_TONE[p.status as ProjectStatus]}>{PROJECT_STATUS_LABEL[p.status as ProjectStatus]}</StatusBadge></td>
+                      <td className={`${td} hidden whitespace-nowrap sm:table-cell`}>
+                        {p.due_at ? (
+                          <span className="flex items-center gap-3">
+                            <span className="text-muted">{formatDay(p.due_at)}</span>
+                            {d !== null && d < 0 && <StatusBadge tone="danger">Atrasado {-d} {-d === 1 ? "día" : "días"}</StatusBadge>}
+                            {d !== null && d >= 0 && d <= 7 && <StatusBadge tone="warning">{d === 0 ? "Hoy" : `En ${d} ${d === 1 ? "día" : "días"}`}</StatusBadge>}
+                          </span>
+                        ) : <span className="text-muted">—</span>}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
-      <p className="mt-2 text-sm text-muted">Los proyectos se crean desde una cotización aceptada.</p>
-
-      <form method="get" className="mt-6 flex items-end gap-3">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="status" className="text-sm font-medium">Estado</label>
-          <select id="status" name="status" defaultValue={status ?? ""} className={field}>
-            <option value="">Todos</option>
-            {PROJECT_STATUSES.map((s) => <option key={s} value={s}>{PROJECT_STATUS_LABEL[s]}</option>)}
-          </select>
-        </div>
-        <button type="submit" className="rounded-kv-sm bg-action px-4 py-2 text-sm font-medium text-surface">Filtrar</button>
-        {status && <Link href="/admin/proyectos" className="py-2 text-sm underline">Limpiar</Link>}
-      </form>
-
-      <p className="mt-6 text-sm text-muted" aria-live="polite">{total} {total === 1 ? "proyecto" : "proyectos"}</p>
-
-      {rows.length === 0 ? (
-        <p className="mt-4 rounded-kv-md border border-border p-6 text-muted">
-          {status ? "No hay proyectos con este estado." : "Aún no hay proyectos."}
-        </p>
-      ) : (
-        <div className="mt-3 overflow-x-auto rounded-kv-md border border-border">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-border text-muted">
-              <tr>{["Proyecto", "Cliente", "Estado", "Entrega estimada"].map((h) => <th key={h} scope="col" className="px-4 py-3 font-medium">{h}</th>)}</tr>
-            </thead>
-            <tbody>
-              {rows.map((p) => {
-                const client = Array.isArray(p.clients) ? p.clients[0] : p.clients;
-                return (
-                  <tr key={p.id} className="border-b border-border last:border-0">
-                    <td className="px-4 py-3 font-medium"><Link href={`/admin/proyectos/${p.id}`} className="underline">{p.name}</Link></td>
-                    <td className="px-4 py-3">{client?.name ?? "—"}</td>
-                    <td className="px-4 py-3">{PROJECT_STATUS_LABEL[p.status as ProjectStatus] ?? p.status}</td>
-                    <td className="px-4 py-3 whitespace-nowrap">{p.due_at ? formatDay(p.due_at) : "—"}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
 
       {pages > 1 && (
         <nav aria-label="Paginación" className="mt-4 flex items-center gap-4 text-sm">
-          {page > 1 && <Link href={href(page - 1)} className="underline">← Anterior</Link>}
+          {page > 1 && <Link href={href(tab.key, page - 1)} className="underline">← Anterior</Link>}
           <span className="text-muted">Página {page} de {pages}</span>
-          {page < pages && <Link href={href(page + 1)} className="underline">Siguiente →</Link>}
+          {page < pages && <Link href={href(tab.key, page + 1)} className="underline">Siguiente →</Link>}
         </nav>
       )}
     </main>

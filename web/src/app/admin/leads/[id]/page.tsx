@@ -1,23 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Facts, PageHeader, Panel, StatusBadge, btn, btnPrimary } from "@/components/admin/ui";
 import { requireAdmin } from "@/features/auth/session";
 import { createClientFromLead } from "@/features/clients/actions";
 import { formatDate } from "@/features/leads/format";
-import { NoteForm, StatusForm } from "@/features/leads/lead-actions";
-import { getLead } from "@/features/leads/queries";
-import { STATUS_LABEL, type LeadStatus } from "@/features/leads/status";
+import { NextStep, NoteForm } from "@/features/leads/lead-actions";
+import { getLead, getLeadQuotes } from "@/features/leads/queries";
+import { LEAD_TONE, STATUS_LABEL, type LeadStatus } from "@/features/leads/status";
+import { formatMoney } from "@/features/quotes/money";
+import { QUOTE_STATUS_LABEL, QUOTE_TONE, type QuoteStatus } from "@/features/quotes/status";
+import { ago } from "@/lib/time";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const PURPOSE: Record<string, string> = { contacto: "Contacto", marketing: "Marketing" };
-
-function Row({ label, value }: { label: string; value: string | null }) {
-  return (
-    <div className="grid gap-1 py-2 sm:grid-cols-[11rem_1fr]">
-      <dt className="text-sm text-muted">{label}</dt>
-      <dd className="whitespace-pre-wrap break-words">{value || "—"}</dd>
-    </div>
-  );
-}
+const label = (s: string | null) => (s ? (STATUS_LABEL[s as LeadStatus] ?? s) : "");
 
 // Página autenticada: lee la sesión en cada petición, no puede ser instantánea.
 export const instant = false;
@@ -29,81 +24,91 @@ export default async function Page({ params }: PageProps<"/admin/leads/[id]">) {
 
   const { lead, events, consents } = await getLead(id);
   if (!lead) notFound();
+  const quotes = await getLeadQuotes(id);
   const status = lead.status as LeadStatus;
+  const marketing = consents.find((c) => c.purpose === "marketing");
+  const contact = consents.find((c) => c.purpose === "contacto");
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10">
-      <Link href="/admin" className="text-sm underline">← Oportunidades</Link>
-      <div className="mt-3 flex flex-wrap items-baseline gap-3">
-        <h1 className="font-display text-3xl font-bold">{lead.name}</h1>
-        <span className="rounded-full border border-border px-3 py-0.5 text-sm">{STATUS_LABEL[status] ?? status}</span>
-      </div>
-      <p className="mt-1 text-sm text-muted">Recibido el {formatDate(lead.created_at)}</p>
+    <main>
+      <PageHeader
+        crumbs={[{ label: "Oportunidades", href: "/admin/leads" }, { label: lead.name }]}
+        title={<span className="flex flex-wrap items-center gap-3">{lead.name}<StatusBadge tone={LEAD_TONE[status]}>{label(status)}</StatusBadge></span>}
+        description={`Recibida ${ago(lead.created_at, new Date())} · ${formatDate(lead.created_at)}`}
+        actions={<a href={`mailto:${lead.email}`} className={btn}>Escribir por correo</a>}
+      />
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_22rem]">
-        <section aria-labelledby="datos">
-          <h2 id="datos" className="font-display text-xl font-bold">Solicitud</h2>
-          <dl className="mt-2 divide-y divide-border">
-            <Row label="Correo" value={lead.email} />
-            <Row label="Teléfono" value={lead.phone} />
-            <Row label="Empresa" value={lead.organization_name} />
-            <Row label="Necesidad" value={lead.need} />
-            <Row label="Objetivo" value={lead.objective} />
-            <Row label="Plazo orientativo" value={lead.timeline} />
-            <Row label="Presupuesto orientativo" value={lead.budget_range} />
-            <Row label="Origen" value={lead.source} />
-          </dl>
+      <div className="grid gap-6 lg:grid-cols-[1fr_19rem] lg:items-start">
+        <div className="flex flex-col gap-6">
+          <Panel title="Solicitud">
+            <Facts items={[
+              ["Correo", <a key="e" className="underline" href={`mailto:${lead.email}`}>{lead.email}</a>],
+              ["Teléfono", lead.phone],
+              ["Empresa", lead.organization_name],
+              ["Necesidad", lead.need],
+              ["Objetivo", lead.objective],
+              ["Plazo orientativo", lead.timeline],
+              ["Presupuesto orientativo", lead.budget_range],
+              ["Origen", lead.source],
+            ]} />
+          </Panel>
 
-          <h2 className="mt-8 font-display text-xl font-bold">Consentimientos</h2>
-          <ul className="mt-2 text-sm">
-            {consents.map((c) => (
-              <li key={c.purpose} className="py-1">
-                {PURPOSE[c.purpose] ?? c.purpose} · {formatDate(c.consented_at)} · versión {c.version}
-              </li>
-            ))}
-            {!consents.some((c) => c.purpose === "marketing") && (
-              <li className="py-1 text-muted">Marketing: no autorizado</li>
+          <Panel title="Actividad">
+            <NoteForm leadId={lead.id} />
+            {events.length > 0 && (
+              <ol className="mt-5 flex flex-col gap-4 border-t border-border pt-5">
+                {events.map((e) => (
+                  <li key={e.id} className="text-sm">
+                    <p className="text-xs text-muted">{formatDate(e.created_at)} · {e.actor_id === userId ? displayName : "Otro administrador"}</p>
+                    {e.type === "status_change" && <p className="mt-0.5 font-medium">{label(e.old_status)} → {label(e.new_status)}</p>}
+                    {e.note && <p className="mt-0.5 whitespace-pre-wrap break-words text-muted">{e.note}</p>}
+                  </li>
+                ))}
+              </ol>
             )}
-          </ul>
+          </Panel>
+        </div>
 
-          <h2 className="mt-8 font-display text-xl font-bold">Historial</h2>
-          {events.length === 0 ? (
-            <p className="mt-2 text-sm text-muted">Sin actividad todavía.</p>
-          ) : (
-            <ol className="mt-2 flex flex-col gap-3">
-              {events.map((e) => (
-                <li key={e.id} className="rounded-kv-sm border border-border p-3 text-sm">
-                  <p className="text-muted">
-                    {formatDate(e.created_at)} · {e.actor_id === userId ? displayName : "Otro administrador"}
-                  </p>
-                  {e.type === "status_change" && (
-                    <p className="mt-1 font-medium">
-                      {STATUS_LABEL[e.old_status as LeadStatus] ?? e.old_status} → {STATUS_LABEL[e.new_status as LeadStatus] ?? e.new_status}
-                    </p>
-                  )}
-                  {e.note && <p className="mt-1 whitespace-pre-wrap break-words">{e.note}</p>}
-                </li>
-              ))}
-            </ol>
-          )}
-        </section>
+        <aside className="flex flex-col gap-6 lg:sticky lg:top-20">
+          <Panel title="Siguiente paso"><NextStep leadId={lead.id} current={status} /></Panel>
 
-        <aside className="flex flex-col gap-8">
-          <section aria-labelledby="com" className="flex flex-col gap-3">
-            <h2 id="com" className="text-sm font-medium">Cliente y cotización</h2>
+          <Panel title="Cliente y cotizaciones">
             {lead.client_id ? (
-              <div className="flex flex-wrap gap-3 text-sm">
-                <Link href={`/admin/clientes/${lead.client_id}`} className="underline">Ver cliente</Link>
-                <Link href={`/admin/cotizaciones/nueva?lead=${lead.id}&client=${lead.client_id}`} className="underline">Nueva cotización</Link>
+              <div className="flex flex-col gap-3 text-sm">
+                <Link href={`/admin/clientes/${lead.client_id}`} className="underline">Ver ficha del cliente</Link>
+                {quotes.length > 0 && (
+                  <ul className="flex flex-col gap-2">
+                    {quotes.map((q) => (
+                      <li key={q.id}>
+                        <Link href={`/admin/cotizaciones/${q.id}`} className="block rounded-kv-sm border border-border p-2.5 hover:bg-foreground/5">
+                          <span className="block truncate font-medium">{q.title}</span>
+                          <span className="mt-0.5 flex items-center justify-between gap-2 text-muted">
+                            {formatMoney(q.total, q.currency)}
+                            <StatusBadge tone={QUOTE_TONE[q.status as QuoteStatus]}>{QUOTE_STATUS_LABEL[q.status as QuoteStatus]}</StatusBadge>
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <Link href={`/admin/cotizaciones/nueva?lead=${lead.id}&client=${lead.client_id}`} className={btnPrimary}>Nueva cotización</Link>
               </div>
             ) : (
-              <form action={createClientFromLead.bind(null, lead.id, "client")}>
-                <button className="rounded-kv-sm border border-border px-4 py-2 text-sm font-medium">Crear cliente desde esta oportunidad</button>
-              </form>
+              <div className="flex flex-col gap-3 text-sm">
+                <p className="text-muted">Para cotizar, primero convierte esta oportunidad en cliente. Se copian sus datos.</p>
+                <form action={createClientFromLead.bind(null, lead.id, "quote")}>
+                  <button className={`${btnPrimary} w-full`}>Crear cliente y cotizar</button>
+                </form>
+              </div>
             )}
-          </section>
-          <StatusForm leadId={lead.id} current={status} />
-          <NoteForm leadId={lead.id} />
+          </Panel>
+
+          <Panel title="Autorizaciones">
+            <ul className="flex flex-col gap-1.5 text-sm">
+              <li className="flex justify-between gap-2"><span className="text-muted">Contacto</span><span>{contact ? formatDate(contact.consented_at) : "—"}</span></li>
+              <li className="flex justify-between gap-2"><span className="text-muted">Novedades</span><span>{marketing ? formatDate(marketing.consented_at) : "No autorizado"}</span></li>
+            </ul>
+          </Panel>
         </aside>
       </div>
     </main>

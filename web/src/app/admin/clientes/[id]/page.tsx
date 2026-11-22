@@ -1,18 +1,33 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Facts, PageHeader, Panel, StatusBadge, btnPrimary } from "@/components/admin/ui";
 import { requireAdmin } from "@/features/auth/session";
 import { getClient } from "@/features/clients/queries";
 import { formatDate } from "@/features/leads/format";
+import { LEAD_TONE, STATUS_LABEL, type LeadStatus } from "@/features/leads/status";
 import { listClientProjects } from "@/features/projects/queries";
-import { PROJECT_STATUS_LABEL, type ProjectStatus } from "@/features/projects/status";
-import { STATUS_LABEL, type LeadStatus } from "@/features/leads/status";
+import { PROJECT_STATUS_LABEL, PROJECT_TONE, type ProjectStatus } from "@/features/projects/status";
 import { formatMoney } from "@/features/quotes/money";
-import { QUOTE_STATUS_LABEL, type QuoteStatus } from "@/features/quotes/status";
+import { QUOTE_STATUS_LABEL, QUOTE_TONE, type QuoteStatus } from "@/features/quotes/status";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Página autenticada: lee la sesión en cada petición, no puede ser instantánea.
 export const instant = false;
+
+function Row({ href, title, meta, badge }: { href: string; title: string; meta?: string; badge: React.ReactNode }) {
+  return (
+    <li>
+      <Link href={href} className="-mx-2 flex items-center justify-between gap-3 rounded-kv-sm px-2 py-2.5 text-sm hover:bg-foreground/5">
+        <span className="min-w-0">
+          <span className="block truncate font-medium">{title}</span>
+          {meta && <span className="block truncate text-muted">{meta}</span>}
+        </span>
+        {badge}
+      </Link>
+    </li>
+  );
+}
 
 export default async function Page({ params }: PageProps<"/admin/clientes/[id]">) {
   await requireAdmin();
@@ -24,61 +39,62 @@ export default async function Page({ params }: PageProps<"/admin/clientes/[id]">
   const projects = await listClientProjects(c.id);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10">
-      <Link href="/admin/clientes" className="text-sm underline">← Clientes</Link>
-      <h1 className="mt-3 font-display text-3xl font-bold">{c.name}</h1>
-      <p className="mt-1 text-sm text-muted">Cliente desde el {formatDate(c.created_at)}</p>
+    <main>
+      <PageHeader
+        crumbs={[{ label: "Clientes", href: "/admin/clientes" }, { label: c.name }]}
+        title={c.name}
+        description={`Cliente desde el ${formatDate(c.created_at)}`}
+        actions={<Link href={`/admin/cotizaciones/nueva?client=${c.id}`} className={btnPrimary}>Nueva cotización</Link>}
+      />
 
-      <dl className="mt-6 divide-y divide-border text-sm">
-        {([["Empresa", c.company_name], ["Contacto principal", c.main_contact], ["Correo", c.email], ["Teléfono", c.phone]] as const).map(([k, v]) => (
-          <div key={k} className="grid gap-1 py-2 sm:grid-cols-[11rem_1fr]"><dt className="text-muted">{k}</dt><dd>{v || "—"}</dd></div>
-        ))}
-      </dl>
+      <div className="grid gap-6 lg:grid-cols-[1fr_19rem] lg:items-start">
+        <div className="flex flex-col gap-6">
+          <Panel title="Cotizaciones">
+            {quotes.length === 0 ? <p className="text-sm text-muted">Sin cotizaciones todavía.</p> : (
+              <ul className="-my-1 divide-y divide-border">
+                {quotes.map((q) => (
+                  <Row key={q.id} href={`/admin/cotizaciones/${q.id}`} title={q.title}
+                    meta={`${formatMoney(q.total, q.currency)}${q.revision > 1 ? ` · rev. ${q.revision}` : ""}`}
+                    badge={<StatusBadge tone={QUOTE_TONE[q.status as QuoteStatus]}>{QUOTE_STATUS_LABEL[q.status as QuoteStatus]}</StatusBadge>} />
+                ))}
+              </ul>
+            )}
+          </Panel>
 
-      <section className="mt-10" aria-labelledby="cot">
-        <div className="flex items-center justify-between gap-3">
-          <h2 id="cot" className="font-display text-xl font-bold">Cotizaciones</h2>
-          <Link href={`/admin/cotizaciones/nueva?client=${c.id}`} className="rounded-kv-sm bg-action px-4 py-2 text-sm font-medium text-surface">Nueva cotización</Link>
+          <Panel title="Proyectos">
+            {projects.length === 0 ? <p className="text-sm text-muted">Sin proyectos todavía.</p> : (
+              <ul className="-my-1 divide-y divide-border">
+                {projects.map((p) => (
+                  <Row key={p.id} href={`/admin/proyectos/${p.id}`} title={p.name}
+                    badge={<StatusBadge tone={PROJECT_TONE[p.status as ProjectStatus]}>{PROJECT_STATUS_LABEL[p.status as ProjectStatus]}</StatusBadge>} />
+                ))}
+              </ul>
+            )}
+          </Panel>
+
+          <Panel title="Oportunidades de origen">
+            {leads.length === 0 ? <p className="text-sm text-muted">Sin oportunidades vinculadas.</p> : (
+              <ul className="-my-1 divide-y divide-border">
+                {leads.map((l) => (
+                  <Row key={l.id} href={`/admin/leads/${l.id}`} title={l.name} meta={formatDate(l.created_at)}
+                    badge={<StatusBadge tone={LEAD_TONE[l.status as LeadStatus]}>{STATUS_LABEL[l.status as LeadStatus]}</StatusBadge>} />
+                ))}
+              </ul>
+            )}
+          </Panel>
         </div>
-        {quotes.length === 0 ? <p className="mt-2 text-sm text-muted">Sin cotizaciones todavía.</p> : (
-          <ul className="mt-3 flex flex-col gap-2 text-sm">
-            {quotes.map((q) => (
-              <li key={q.id} className="rounded-kv-sm border border-border p-3">
-                <Link href={`/admin/cotizaciones/${q.id}`} className="font-medium underline">{q.title}</Link>
-                <span className="text-muted"> · Rev. {q.revision} · {QUOTE_STATUS_LABEL[q.status as QuoteStatus]} · {formatMoney(q.total, q.currency)}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
 
-      <section className="mt-10" aria-labelledby="proy">
-        <h2 id="proy" className="font-display text-xl font-bold">Proyectos</h2>
-        {projects.length === 0 ? <p className="mt-2 text-sm text-muted">Sin proyectos todavía.</p> : (
-          <ul className="mt-3 flex flex-col gap-2 text-sm">
-            {projects.map((p) => (
-              <li key={p.id} className="rounded-kv-sm border border-border p-3">
-                <Link href={`/admin/proyectos/${p.id}`} className="font-medium underline">{p.name}</Link>
-                <span className="text-muted"> · {PROJECT_STATUS_LABEL[p.status as ProjectStatus]}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="mt-10" aria-labelledby="ops">
-        <h2 id="ops" className="font-display text-xl font-bold">Oportunidades</h2>
-        {leads.length === 0 ? <p className="mt-2 text-sm text-muted">Sin oportunidades vinculadas.</p> : (
-          <ul className="mt-3 flex flex-col gap-2 text-sm">
-            {leads.map((l) => (
-              <li key={l.id} className="rounded-kv-sm border border-border p-3">
-                <Link href={`/admin/leads/${l.id}`} className="font-medium underline">{l.name}</Link>
-                <span className="text-muted"> · {STATUS_LABEL[l.status as LeadStatus]} · {formatDate(l.created_at)}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+        <aside className="lg:sticky lg:top-20">
+          <Panel title="Contacto">
+            <Facts items={[
+              ["Empresa", c.company_name],
+              ["Contacto", c.main_contact],
+              ["Correo", c.email ? <a key="e" href={`mailto:${c.email}`} className="underline">{c.email}</a> : null],
+              ["Teléfono", c.phone],
+            ]} />
+          </Panel>
+        </aside>
+      </div>
     </main>
   );
 }

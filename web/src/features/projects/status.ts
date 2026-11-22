@@ -32,3 +32,44 @@ export function nextStatuses(s: ProjectStatus): ProjectStatus[] {
   out.push("cancelado");
   return out;
 }
+
+import type { Tone } from "@/components/admin/ui";
+import type { TabDef } from "@/lib/tabs";
+
+export const PROJECT_TONE: Record<ProjectStatus, Tone> = {
+  pendiente_inicio: "neutral", en_descubrimiento: "info", en_diseno: "info", en_desarrollo: "info",
+  en_revision: "info", entregado: "success", cerrado: "neutral", bloqueado: "warning", cancelado: "danger",
+};
+
+export const PROJECT_TABS: TabDef[] = [
+  { key: "activos", label: "Activos", statuses: ["pendiente_inicio", "en_descubrimiento", "en_diseno", "en_desarrollo", "en_revision", "bloqueado"] },
+  { key: "entregados", label: "Entregados", statuses: ["entregado"] },
+  { key: "cerrados", label: "Cerrados", statuses: ["cerrado", "cancelado"] },
+  { key: "todos", label: "Todos", statuses: null },
+];
+
+export const PROJECT_STAGES = ACTIVE;
+
+// Paso natural hacia adelante (acción de un clic en la ficha)
+export const PROJECT_NEXT: Partial<Record<ProjectStatus, ProjectStatus>> = {
+  pendiente_inicio: "en_descubrimiento", en_descubrimiento: "en_diseno", en_diseno: "en_desarrollo",
+  en_desarrollo: "en_revision", en_revision: "entregado", entregado: "cerrado",
+};
+
+// Etapas que se muestran en el indicador de avance
+export const STEPPER: ProjectStatus[] = ["pendiente_inicio", "en_descubrimiento", "en_diseno", "en_desarrollo", "en_revision", "entregado"];
+export function stepIndex(s: ProjectStatus) {
+  if (s === "cerrado") return STEPPER.length;
+  return STEPPER.indexOf(s); // -1 si está bloqueado o cancelado
+}
+
+export const STEPPER_LABEL: Record<string, string> = {
+  pendiente_inicio: "Inicio", en_descubrimiento: "Descubrimiento", en_diseno: "Diseño",
+  en_desarrollo: "Desarrollo", en_revision: "Revisión", entregado: "Entregado",
+};
+
+// Texto del botón de un clic: verbos naturales en vez de «Pasar a en revisión»
+export const PROJECT_NEXT_LABEL: Partial<Record<ProjectStatus, string>> = {
+  pendiente_inicio: "Iniciar descubrimiento", en_descubrimiento: "Pasar a diseño", en_diseno: "Pasar a desarrollo",
+  en_desarrollo: "Enviar a revisión", en_revision: "Marcar como entregado", entregado: "Cerrar proyecto",
+};

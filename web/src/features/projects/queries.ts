@@ -1,19 +1,27 @@
 import "server-only";
+import { countByStatus } from "@/lib/tabs";
 import { createClient } from "@/lib/supabase/server";
 
 export const PROJECTS_PAGE_SIZE = 25;
 
-export async function listProjects(status: string | null, page: number) {
+export async function listProjects(statuses: readonly string[] | null, page: number) {
   const from = (page - 1) * PROJECTS_PAGE_SIZE;
   let q = (await createClient())
     .from("projects")
     .select("id,name,status,due_at,created_at,clients(id,name)", { count: "exact" })
     .order("created_at", { ascending: false })
     .range(from, from + PROJECTS_PAGE_SIZE - 1);
-  if (status) q = q.eq("status", status);
+  if (statuses) q = q.in("status", [...statuses]);
   const { data, count, error } = await q;
   if (error) throw new Error(`No se pudo listar proyectos (${error.code})`);
   return { rows: data ?? [], total: count ?? 0 };
+}
+
+// shortcut: conteos en memoria sobre un máximo de 1000 filas; pasar a una consulta agrupada si el volumen lo exige.
+export async function projectStatusCounts() {
+  const { data, error } = await (await createClient()).from("projects").select("status").limit(1000);
+  if (error) throw new Error(`No se pudo contar proyectos (${error.code})`);
+  return countByStatus(data ?? []);
 }
 
 export async function getProject(id: string) {
