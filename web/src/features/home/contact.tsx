@@ -7,8 +7,8 @@ import type { LeadFormState } from "@/features/leads/validation";
 
 /* eslint-disable @next/next/no-img-element */
 const initial: LeadFormState = { status: "idle" };
-const control = "w-full rounded-[10px] border border-border bg-white px-3.5 text-base text-graphite placeholder:text-muted focus-visible:outline-2 focus-visible:outline-iris aria-[invalid=true]:border-red-600";
-const input = `min-h-[50px] ${control}`;
+const control = "w-full rounded-[10px] border border-border bg-white px-3.5 text-base text-graphite placeholder:text-muted focus-visible:outline-2 focus-visible:outline-iris aria-invalid:border-red-600";
+const input = `min-h-12.5 ${control}`;
 const titleLines = ["Hablemos de", "lo que sigue."] as const;
 const titleLength = titleLines[0].length + titleLines[1].length;
 
@@ -98,15 +98,15 @@ export function Contact() {
 
   return (
     <section id="contacto" aria-labelledby="contacto-title" className="scroll-mt-24 bg-night text-white">
-      <div className="mx-auto grid max-w-[584px] gap-9 px-6 py-20 sm:max-w-[616px] sm:gap-12 sm:px-10 sm:py-24 lg:max-w-[1316px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-center lg:gap-[clamp(48px,7vw,112px)] lg:px-12 lg:py-28">
+      <div className="mx-auto grid max-w-146 gap-9 px-6 py-20 sm:max-w-154 sm:gap-12 sm:px-10 sm:py-24 lg:max-w-329 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-center lg:gap-[clamp(48px,7vw,112px)] lg:px-12 lg:py-28">
         <div>
           <ContactHeading />
-          <p className="mt-5 max-w-[430px] text-[16px] leading-relaxed text-iris-soft sm:text-[17px] lg:mt-6">
+          <p className="mt-5 max-w-107.5 text-[16px] leading-relaxed text-iris-soft sm:text-[17px] lg:mt-6">
             Cuéntanos qué quieres construir o mejorar. Te ayudamos a definir un camino claro, desde la primera conversación.
           </p>
         </div>
 
-        <div className="w-full min-w-0 max-w-[536px] rounded-[20px] bg-white p-5 text-graphite sm:p-8 lg:justify-self-end lg:p-9">
+        <div className="w-full min-w-0 max-w-134 rounded-[20px] bg-white p-5 text-graphite sm:p-8 lg:justify-self-end lg:p-9">
           {state.status === "success" ? (
             <div role="status">
               <h3 className="font-display text-[22px] font-semibold">Recibimos tu solicitud</h3>
@@ -135,7 +135,7 @@ export function Contact() {
               </div>
               <div>
                 <label className="flex min-h-11 cursor-pointer items-start gap-3 text-[13px] leading-5 text-muted">
-                  <input {...fieldProps("consent_contact")} type="checkbox" required defaultChecked={value("consent_contact") === "on"} className="mt-0.5 size-[18px] shrink-0 accent-iris focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris" />
+                  <input {...fieldProps("consent_contact")} type="checkbox" required defaultChecked={value("consent_contact") === "on"} className="mt-0.5 size-4.5 shrink-0 accent-iris focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris" />
                   <span>
                     He leído el <Link href="/privacidad" className="rounded-sm font-medium text-iris underline underline-offset-2 hover:text-graphite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">aviso de privacidad</Link> y autorizo que me contacten para responder a esta solicitud.
                   </span>
@@ -143,7 +143,7 @@ export function Contact() {
                 {errors.consent_contact && <p id="consent_contact-error" className="mt-1.5 text-[13px] text-red-700">{errors.consent_contact}</p>}
               </div>
 
-              <button type="submit" disabled={pending} className="flex min-h-[52px] w-full items-center justify-between gap-4 rounded-full bg-graphite px-5 text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-graphite/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris disabled:opacity-60 motion-reduce:transition-none sm:w-auto sm:justify-self-center">
+              <button type="submit" disabled={pending} className="flex min-h-13 w-full items-center justify-between gap-4 rounded-full bg-graphite px-5 text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-graphite/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris disabled:opacity-60 motion-reduce:transition-none sm:w-auto sm:justify-self-center">
                 {pending ? "Enviando…" : "Iniciar conversación"}
                 <img src="/home/flecha-lavanda.svg" alt="" width={19} height={19} className="shrink-0" />
               </button>

@@ -15,12 +15,12 @@ export function Manifesto() {
         style={{ background: "radial-gradient(ellipse 48% 50% at 76% 50%, rgb(93 75 224 / 4%), transparent)" }}
       />
 
-      <div className="mx-auto grid max-w-[1316px] gap-10 px-6 py-20 sm:gap-12 sm:px-10 sm:py-24 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)] lg:items-center lg:gap-[clamp(56px,8vw,112px)] lg:px-12 lg:py-28">
+      <div className="mx-auto grid max-w-329 gap-10 px-6 py-20 sm:gap-12 sm:px-10 sm:py-24 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)] lg:items-center lg:gap-[clamp(56px,8vw,112px)] lg:px-12 lg:py-28">
         <ScrollReveal>
-          <h2 id="nosotros-title" className="max-w-[660px] text-balance font-display text-[34px] leading-[1.12] font-semibold tracking-[-0.04em] sm:text-[44px] lg:text-[clamp(40px,3.7vw,54px)]">
+          <h2 id="nosotros-title" className="max-w-165 text-balance font-display text-[34px] leading-[1.12] font-semibold tracking-[-0.04em] sm:text-[44px] lg:text-[clamp(40px,3.7vw,54px)]">
             Un gran producto no se define por la cantidad de funciones.
           </h2>
-          <p className="mt-5 max-w-[490px] text-pretty text-[18px] leading-[1.5] text-muted sm:mt-6 sm:text-[21px]">
+          <p className="mt-5 max-w-122.5 text-pretty text-[18px] leading-normal text-muted sm:mt-6 sm:text-[21px]">
             Se define por lo sencillo que hace aquello que antes era difícil.
           </p>
         </ScrollReveal>

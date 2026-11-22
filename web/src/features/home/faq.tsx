@@ -63,8 +63,8 @@ export function Faq() {
 
   return (
     <section id="faq" aria-label="Preguntas frecuentes" className="scroll-mt-24 bg-surface">
-      <ScrollReveal className="mx-auto max-w-[1316px] px-6 py-20 sm:px-10 sm:py-24 lg:px-12 lg:py-28">
-        <div role="tablist" aria-label="Temas de ayuda" className="mx-auto grid max-w-[338px] grid-cols-2 gap-2">
+      <ScrollReveal className="mx-auto max-w-329 px-6 py-20 sm:px-10 sm:py-24 lg:px-12 lg:py-28">
+        <div role="tablist" aria-label="Temas de ayuda" className="mx-auto grid max-w-84.5 grid-cols-2 gap-2">
           {VIEWS.map(({ id, label }, index) => {
             const active = view === id;
             return (
@@ -100,7 +100,7 @@ export function Faq() {
             {view === id && (
               <div className="mt-10 grid gap-y-8 motion-safe:animate-[faq-view-enter_420ms_cubic-bezier(0.22,1,0.36,1)_both] sm:mt-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-[auto_1fr] lg:gap-x-[clamp(48px,8vw,112px)]">
                 <div className="lg:pt-4">
-                  <h2 className="max-w-[460px] text-balance font-display text-[34px] leading-[1.13] font-semibold tracking-[-0.035em] sm:text-[44px]">
+                  <h2 className="max-w-115 text-balance font-display text-[34px] leading-[1.13] font-semibold tracking-[-0.035em] sm:text-[44px]">
                     {title}
                   </h2>
                 </div>
@@ -116,7 +116,7 @@ export function Faq() {
                             aria-expanded={expanded}
                             aria-controls={`faq-answer-${index}`}
                             onClick={() => setOpen(expanded ? null : index)}
-                            className="flex min-h-16 w-full items-center justify-between gap-4 px-1 py-4 text-left text-[15px] leading-6 font-semibold transition-colors duration-300 hover:text-iris focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-iris motion-reduce:transition-none sm:min-h-[72px] sm:gap-6 sm:px-4"
+                            className="flex min-h-16 w-full items-center justify-between gap-4 px-1 py-4 text-left text-[15px] leading-6 font-semibold transition-colors duration-300 hover:text-iris focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-iris motion-reduce:transition-none sm:min-h-18 sm:gap-6 sm:px-4"
                           >
                             {question}
                             <span aria-hidden="true" className="relative grid size-4 shrink-0 place-items-center">
@@ -128,7 +128,7 @@ export function Faq() {
                         <div
                           id={`faq-answer-${index}`}
                           aria-hidden={!expanded}
-                          className={`grid transition-[grid-template-rows,opacity] duration-[440ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                          className={`grid transition-[grid-template-rows,opacity] duration-440 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                         >
                           <div className="min-h-0 overflow-hidden">
                             <p className="max-w-[59ch] px-1 pb-5 text-[15px] leading-relaxed text-muted sm:px-4 sm:pb-6">{answer}</p>

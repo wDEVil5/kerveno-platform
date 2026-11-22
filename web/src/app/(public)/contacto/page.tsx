@@ -14,7 +14,7 @@ const STEPS = [
 
 function NextSteps() {
   return (
-    <aside aria-labelledby="project-next-heading" className="max-w-[400px] border-t border-border pt-7 lg:sticky lg:top-28 lg:col-start-1 lg:row-start-2 lg:self-start">
+    <aside aria-labelledby="project-next-heading" className="max-w-100 border-t border-border pt-7 lg:sticky lg:top-28 lg:col-start-1 lg:row-start-2 lg:self-start">
       <h2 id="project-next-heading" className="font-display text-[22px] leading-tight font-semibold tracking-[-0.02em]">
         Qué pasa después
       </h2>
@@ -23,9 +23,9 @@ function NextSteps() {
         {STEPS.map(([title, description], index) => (
           <li key={title} className="relative grid grid-cols-[18px_minmax(0,1fr)] gap-x-3 not-last:pb-5">
             {index < STEPS.length - 1 && (
-              <span aria-hidden="true" className="absolute top-3 bottom-[-12px] left-[8.5px] w-px bg-iris-soft/45" />
+              <span aria-hidden="true" className="absolute top-3 -bottom-3 left-[8.5px] w-px bg-iris-soft/45" />
             )}
-            <span aria-hidden="true" className="relative mt-[3px] grid size-[18px] place-items-center rounded-full border border-iris-soft/60 bg-surface">
+            <span aria-hidden="true" className="relative mt-0.75 grid size-4.5 place-items-center rounded-full border border-iris-soft/60 bg-surface">
               <span className="size-1.5 rounded-full bg-iris" />
             </span>
             <div>
@@ -48,7 +48,7 @@ async function ProjectRequest({ searchParams }: Pick<PageProps<"/contacto">, "se
 export default function Page({ searchParams }: PageProps<"/contacto">) {
   return (
     <PageFrame>
-      <div className="mx-auto grid max-w-[680px] gap-y-10 lg:max-w-none lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-[clamp(48px,6vw,96px)]">
+      <div className="mx-auto grid max-w-170 gap-y-10 lg:max-w-none lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-[clamp(48px,6vw,96px)]">
         <div className="lg:pt-5">
           <p className="mb-4 text-[14px] font-semibold text-iris">Nuevo proyecto</p>
           <PageIntro
@@ -58,7 +58,7 @@ export default function Page({ searchParams }: PageProps<"/contacto">) {
         </div>
 
         <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <Suspense fallback={<p role="status" className="min-h-[260px] rounded-[24px] border border-border bg-surface p-6 text-muted sm:p-9">Preparando el formulario…</p>}>
+          <Suspense fallback={<p role="status" className="min-h-65 rounded-3xl border border-border bg-surface p-6 text-muted sm:p-9">Preparando el formulario…</p>}>
             <ProjectRequest searchParams={searchParams} />
           </Suspense>
         </div>

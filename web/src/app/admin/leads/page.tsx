@@ -62,7 +62,7 @@ export default async function Page({ searchParams }: PageProps<"/admin/leads">) 
             </thead>
             <tbody className="divide-y divide-border">
               {rows.map((l) => (
-                <tr key={l.id} className="hover:bg-foreground/[0.03]">
+                <tr key={l.id} className="hover:bg-foreground/3">
                   <td className={`${td} max-w-xs`}>
                     <Link href={`/admin/leads/${l.id}`} className="block font-medium hover:underline">{l.name}</Link>
                     <span className="block truncate text-muted">{l.organization_name ? `${l.organization_name} · ` : ""}{l.need}</span>

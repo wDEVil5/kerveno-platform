@@ -61,7 +61,7 @@ export default async function Page({ params }: PageProps<"/admin/leads/[id]">) {
                   <li key={e.id} className="text-sm">
                     <p className="text-xs text-muted">{formatDate(e.created_at)} · {e.actor_id === userId ? displayName : "Otro administrador"}</p>
                     {e.type === "status_change" && <p className="mt-0.5 font-medium">{label(e.old_status)} → {label(e.new_status)}</p>}
-                    {e.note && <p className="mt-0.5 whitespace-pre-wrap break-words text-muted">{e.note}</p>}
+                    {e.note && <p className="mt-0.5 whitespace-pre-wrap wrap-break-word text-muted">{e.note}</p>}
                   </li>
                 ))}
               </ol>

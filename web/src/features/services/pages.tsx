@@ -34,7 +34,7 @@ function ServiceArtwork({ service }: { service: Service }) {
 
   return (
     <div
-      className="relative isolate grid aspect-[16/10] w-full place-items-center overflow-hidden rounded-[16px]"
+      className="relative isolate grid aspect-16/10 w-full place-items-center overflow-hidden rounded-2xl"
       style={{ background: "radial-gradient(ellipse at center, rgb(93 75 224 / 9%), transparent 69%)" }}
     >
       <div className="service-visual-frame" style={{ width: `${width}%` }}>
@@ -107,7 +107,7 @@ export function ServicePage({ service }: { service: Service }) {
         <PageIntro title={service.title} lead={service.intro}>
           <ButtonLink href={contact}>{service.action} <span aria-hidden="true">↗</span></ButtonLink>
         </PageIntro>
-        <div aria-hidden="true" className="service-visual-frame relative aspect-[3/2] w-full min-w-0">
+        <div aria-hidden="true" className="service-visual-frame relative aspect-3/2 w-full min-w-0">
           <Image src={service.image.src} alt="" fill priority sizes="(min-width: 1024px) 600px, 100vw" className="object-contain" />
         </div>
       </div>
@@ -122,11 +122,11 @@ export function ServicePage({ service }: { service: Service }) {
         ))}
       </nav>
 
-      <section id="ejemplo" aria-labelledby="service-preview-title" className="grid min-w-0 scroll-mt-28 items-center gap-7 border-b border-border py-10 sm:gap-9 sm:py-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-[clamp(36px,5vw,76px)] lg:py-[72px]">
+      <section id="ejemplo" aria-labelledby="service-preview-title" className="grid min-w-0 scroll-mt-28 items-center gap-7 border-b border-border py-10 sm:gap-9 sm:py-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-[clamp(36px,5vw,76px)] lg:py-18">
         <div className="min-w-0 lg:col-start-2 lg:row-start-1">
           <h2 id="service-preview-title" className="max-w-[15ch] text-balance font-display text-[clamp(1.8rem,3.2vw,2.75rem)] leading-[1.12] font-semibold tracking-[-0.04em]">{preview.title}</h2>
           <p className="mt-4 max-w-[40ch] text-[15px] leading-relaxed text-muted sm:text-[16px]">{preview.lead}</p>
-          <ul role="list" className="mt-6 hidden max-w-[300px] divide-y divide-border border-y border-border text-[14px] font-medium lg:block">
+          <ul role="list" className="mt-6 hidden max-w-75 divide-y divide-border border-y border-border text-[14px] font-medium lg:block">
             {preview.features.map((feature) => <li key={feature} className="py-2.5">{feature}</li>)}
           </ul>
         </div>
@@ -135,7 +135,7 @@ export function ServicePage({ service }: { service: Service }) {
         </div>
       </section>
 
-      <div id="alcance" className="grid scroll-mt-28 gap-10 border-b border-border py-10 sm:py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-[clamp(40px,6vw,88px)] lg:py-[72px]">
+      <div id="alcance" className="grid scroll-mt-28 gap-10 border-b border-border py-10 sm:py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-[clamp(40px,6vw,88px)] lg:py-18">
         <section aria-labelledby="service-audience" className="lg:pt-1">
           <p className="text-[13px] font-semibold tracking-[0.08em] text-iris uppercase">Para quién</p>
           <h2 id="service-audience" className="mt-3 max-w-[14ch] text-balance font-display text-[clamp(1.8rem,3.2vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.04em]">
@@ -161,7 +161,7 @@ export function ServicePage({ service }: { service: Service }) {
         </section>
       </div>
 
-      <section id="entregables" aria-labelledby="service-deliverables" className="grid scroll-mt-28 items-start gap-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-[clamp(40px,6vw,88px)] lg:py-[72px]">
+      <section id="entregables" aria-labelledby="service-deliverables" className="grid scroll-mt-28 items-start gap-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-[clamp(40px,6vw,88px)] lg:py-18">
         <div>
           <h2 id="service-deliverables" className={sectionTitle}>Qué entregamos</h2>
           <ol role="list" className="mt-7 grid">
@@ -169,13 +169,13 @@ export function ServicePage({ service }: { service: Service }) {
               <li key={item} className="relative grid grid-cols-[32px_minmax(0,1fr)] gap-4 pb-6 last:pb-0">
                 {index < service.deliverables.length - 1 && <span aria-hidden="true" className="absolute top-8 bottom-1 left-4 w-px -translate-x-1/2 bg-border" />}
                 <span aria-hidden="true" className="relative grid size-8 place-items-center rounded-full border border-iris-soft bg-iris-pale font-display text-[12px] font-semibold text-iris">{index + 1}</span>
-                <p className="pt-[3px] text-[16px] leading-relaxed text-graphite">{item}</p>
+                <p className="pt-0.75 text-[16px] leading-relaxed text-graphite">{item}</p>
               </li>
             ))}
           </ol>
         </div>
 
-        <aside aria-labelledby="service-scope" className="rounded-[24px] bg-night p-6 text-white sm:p-8">
+        <aside aria-labelledby="service-scope" className="rounded-3xl bg-night p-6 text-white sm:p-8">
           <p className="text-[13px] font-semibold tracking-[0.08em] text-iris-soft uppercase">Alcance</p>
           <h3 id="service-scope" className="mt-3 font-display text-[26px] leading-tight font-semibold tracking-[-0.03em]">Qué incluye y qué no.</h3>
           <p className="mt-3 text-[15px] leading-relaxed text-white/70 sm:text-[16px]">{service.scope}</p>

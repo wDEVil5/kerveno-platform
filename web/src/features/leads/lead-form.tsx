@@ -7,7 +7,7 @@ import { submitLead } from "./actions";
 import { TIMELINES, type LeadFormState } from "./validation";
 
 const initial: LeadFormState = { status: "idle" };
-const control = "w-full scroll-mt-28 rounded-[12px] border border-border bg-white px-3.5 text-base text-graphite placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-iris aria-[invalid=true]:border-red-600";
+const control = "w-full scroll-mt-28 rounded-xl border border-border bg-white px-3.5 text-base text-graphite placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-iris aria-invalid:border-red-600";
 const input = `min-h-12 ${control}`;
 const options = ["Desarrollo web", "Software a medida", "Automatización", "Necesito orientación"] as const;
 const optionalFields = ["organization_name", "phone", "timeline", "budget_range"] as const;
@@ -58,7 +58,7 @@ export function LeadForm({ defaultObjective }: { defaultObjective?: string }) {
 
   if (state.status === "success") {
     return (
-      <section aria-labelledby="project-confirmation-title" className="relative isolate flex min-h-[320px] flex-col items-start justify-center overflow-hidden rounded-[24px] border border-border bg-white p-6 shadow-[0_12px_40px_rgba(34,29,63,0.045)] sm:min-h-[390px] sm:p-10 lg:p-12">
+      <section aria-labelledby="project-confirmation-title" className="relative isolate flex min-h-80 flex-col items-start justify-center overflow-hidden rounded-3xl border border-border bg-white p-6 shadow-[0_12px_40px_rgba(34,29,63,0.045)] sm:min-h-97.5 sm:p-10 lg:p-12">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(ellipse at top left, rgb(93 75 224 / 7%), transparent 62%)" }} />
         <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-iris-pale">
           <span className="grid size-8 place-items-center rounded-full bg-iris">
@@ -88,8 +88,8 @@ export function LeadForm({ defaultObjective }: { defaultObjective?: string }) {
   const fieldProps = (key: string) => ({ id: key, name: key, ...errorAttributes(key) });
 
   return (
-    <form ref={form} action={action} noValidate aria-labelledby="project-form-title" aria-busy={pending} className="relative min-w-0 rounded-[24px] border border-border bg-white p-5 shadow-[0_12px_40px_rgba(34,29,63,0.045)] sm:p-8 lg:p-10">
-      <h2 id="project-form-title" className="font-display text-[27px] leading-tight font-semibold tracking-[-0.025em] sm:text-[30px]">Tu solicitud</h2>
+    <form ref={form} action={action} noValidate aria-labelledby="project-form-title" aria-busy={pending} className="relative min-w-0 rounded-3xl border border-border bg-white p-5 shadow-[0_12px_40px_rgba(34,29,63,0.045)] sm:p-8 lg:p-10">
+      <h2 id="project-form-title" className="font-display text-[27px] leading-tight font-semibold tracking-tight sm:text-[30px]">Tu solicitud</h2>
 
       {state.message && (
         <p role="alert" tabIndex={-1} className="mt-5 scroll-mt-28 rounded-[10px] border border-red-600 p-3 text-[13px] leading-5 text-red-700">
@@ -123,7 +123,7 @@ export function LeadForm({ defaultObjective }: { defaultObjective?: string }) {
               </legend>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {options.map((option) => (
-                  <label key={option} className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-[11px] border border-border px-3 py-2 text-[14px] leading-snug text-graphite hover:border-iris-soft has-[:checked]:border-iris-soft has-[:checked]:bg-iris-pale/60 motion-safe:transition-colors">
+                  <label key={option} className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-[11px] border border-border px-3 py-2 text-[14px] leading-snug text-graphite hover:border-iris-soft has-checked:border-iris-soft has-checked:bg-iris-pale/60 motion-safe:transition-colors">
                     <input type="radio" name="objective" value={option} defaultChecked={objective === option} {...errorAttributes("objective")} className="size-4 shrink-0 scroll-mt-28 accent-iris focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris" />
                     {option}
                   </label>
@@ -132,8 +132,8 @@ export function LeadForm({ defaultObjective }: { defaultObjective?: string }) {
               {errors.objective && <p id="objective-error" className="mt-2 text-[13px] text-red-700">{errors.objective}</p>}
             </fieldset>
 
-            <details ref={optionalDetails} className="group rounded-[12px] border border-border">
-              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-[12px] px-3.5 py-2.5 text-[14px] font-semibold text-graphite hover:bg-iris-pale/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris motion-safe:transition-colors [&::-webkit-details-marker]:hidden">
+            <details ref={optionalDetails} className="group rounded-xl border border-border">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-[14px] font-semibold text-graphite hover:bg-iris-pale/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris motion-safe:transition-colors [&::-webkit-details-marker]:hidden">
                 <span>Empresa, teléfono, plazo y presupuesto <span className="font-normal text-muted">(opcional)</span></span>
                 <span aria-hidden="true" className="relative grid size-4 shrink-0 place-items-center text-muted">
                   <span className="h-px w-3 rounded-full bg-current" />
@@ -166,13 +166,13 @@ export function LeadForm({ defaultObjective }: { defaultObjective?: string }) {
       <div className="mt-7 grid gap-4 border-t border-border pt-5">
         <div>
           <label className="flex min-h-11 cursor-pointer items-start gap-2.5 text-[13px] leading-5 text-muted">
-            <input {...fieldProps("consent_contact")} type="checkbox" required defaultChecked={value("consent_contact") === "on"} className="mt-0.5 size-[18px] shrink-0 scroll-mt-28 accent-iris focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris" />
+            <input {...fieldProps("consent_contact")} type="checkbox" required defaultChecked={value("consent_contact") === "on"} className="mt-0.5 size-4.5 shrink-0 scroll-mt-28 accent-iris focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris" />
             <span>He leído el <Link href="/privacidad" className="font-medium text-iris underline underline-offset-2 hover:text-graphite">aviso de privacidad</Link>. Autorizo el uso de estos datos para que me contacten en relación con mi solicitud.</span>
           </label>
           {errors.consent_contact && <p id="consent_contact-error" className="mt-1 text-[13px] text-red-700">{errors.consent_contact}</p>}
         </div>
         <label className="flex min-h-11 cursor-pointer items-start gap-2.5 text-[13px] leading-5 text-muted">
-          <input type="checkbox" name="consent_marketing" defaultChecked={value("consent_marketing") === "on"} className="mt-0.5 size-[18px] shrink-0 accent-iris focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris" />
+          <input type="checkbox" name="consent_marketing" defaultChecked={value("consent_marketing") === "on"} className="mt-0.5 size-4.5 shrink-0 accent-iris focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris" />
           <span>Quiero recibir novedades de Kerveno (opcional).</span>
         </label>
       </div>
@@ -181,7 +181,7 @@ export function LeadForm({ defaultObjective }: { defaultObjective?: string }) {
       <div aria-hidden="true" className="sr-only">
         <label>No completar<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
-      <button type="submit" disabled={pending} className="mt-3 flex min-h-[52px] w-full items-center justify-between gap-4 rounded-full bg-graphite px-5 text-[14px] font-semibold text-white hover:bg-graphite/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris disabled:opacity-60 motion-safe:transition-colors motion-safe:duration-300">
+      <button type="submit" disabled={pending} className="mt-3 flex min-h-13 w-full items-center justify-between gap-4 rounded-full bg-graphite px-5 text-[14px] font-semibold text-white hover:bg-graphite/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris disabled:opacity-60 motion-safe:transition-colors motion-safe:duration-300">
         {pending ? "Enviando…" : "Enviar solicitud"}<span aria-hidden="true" className="text-[17px]">↗</span>
       </button>
     </form>

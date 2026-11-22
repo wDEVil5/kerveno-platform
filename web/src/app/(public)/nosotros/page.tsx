@@ -31,7 +31,7 @@ export default function Page() {
             <ButtonLink href="#como-trabajamos" secondary>Conoce nuestro proceso <span aria-hidden="true">↓</span></ButtonLink>
           </PageIntro>
         </div>
-        <div className="relative isolate grid min-h-[216px] place-items-center overflow-hidden rounded-[26px] border border-border bg-surface sm:min-h-[280px]">
+        <div className="relative isolate grid min-h-54 place-items-center overflow-hidden rounded-[26px] border border-border bg-surface sm:min-h-70">
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-10"
@@ -43,7 +43,7 @@ export default function Page() {
               ].join(", "),
             }}
           />
-          <Image src="/home/hero-isotipo.svg" alt="" width={104} height={104} className="h-auto w-[84px] sm:w-[104px]" />
+          <Image src="/home/hero-isotipo.svg" alt="" width={104} height={104} className="h-auto w-21 sm:w-26" />
         </div>
       </div>
 

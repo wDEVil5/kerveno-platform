@@ -72,7 +72,7 @@ export default async function Page({ searchParams }: PageProps<"/admin/cotizacio
                 const client = Array.isArray(r.clients) ? r.clients[0] : r.clients;
                 const v = validity(r.status, r.valid_until, now);
                 return (
-                  <tr key={r.id} className="hover:bg-foreground/[0.03]">
+                  <tr key={r.id} className="hover:bg-foreground/3">
                     <td className={`${td} max-w-xs`}>
                       <Link href={`/admin/cotizaciones/${r.id}`} className="block truncate font-medium hover:underline">{r.title}</Link>
                       <span className="block truncate text-muted">{client?.name ?? "—"}{r.revision > 1 ? ` · rev. ${r.revision}` : ""}</span>

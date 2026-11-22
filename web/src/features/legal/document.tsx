@@ -26,10 +26,10 @@ export function LegalDocument({ title, lead, sections, related }: {
       <div className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-[clamp(44px,6vw,96px)]">
         <DocumentIndex sections={sections.map(({ id, title: heading }) => ({ id, title: heading }))} />
 
-        <article aria-label={title} className="min-w-0 max-w-[790px] border-t border-border">
+        <article aria-label={title} className="min-w-0 max-w-197.5 border-t border-border">
           {sections.map(({ id, title: heading, content }) => (
             <section key={id} id={id} aria-labelledby={`${id}-titulo`} className="w-full scroll-mt-28 border-b border-border py-7 target:border-iris-soft sm:py-8">
-              <h2 id={`${id}-titulo`} className="font-display text-[24px] leading-tight font-semibold tracking-[-0.025em] sm:text-[28px]">{heading}</h2>
+              <h2 id={`${id}-titulo`} className="font-display text-[24px] leading-tight font-semibold tracking-tight sm:text-[28px]">{heading}</h2>
               <div className="mt-3.5 grid max-w-[70ch] gap-3 text-[16px] leading-[1.75] wrap-break-word text-muted [&_a]:text-iris [&_a]:underline-offset-3 [&_a:hover]:text-graphite">
                 {content}
               </div>

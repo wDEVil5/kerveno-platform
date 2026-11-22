@@ -70,7 +70,7 @@ export default async function Page({ params }: PageProps<"/admin/proyectos/[id]"
                   {e.event_type === "status_change" && (
                     <p className="mt-0.5 font-medium">{e.old_status ? `${label(e.old_status)} → ` : "Estado inicial: "}{label(e.new_status)}</p>
                   )}
-                  {e.note && <p className="mt-0.5 whitespace-pre-wrap break-words text-muted">{e.note}</p>}
+                  {e.note && <p className="mt-0.5 whitespace-pre-wrap wrap-break-word text-muted">{e.note}</p>}
                 </li>
               ))}
             </ol>

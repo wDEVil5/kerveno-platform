@@ -83,22 +83,22 @@ export function Process() {
         style={{ background: "radial-gradient(ellipse 70% 42% at 50% 56%, rgb(93 75 224 / 5%), transparent)" }}
       />
 
-      <div className="mx-auto max-w-[1380px] px-6 py-20 sm:px-10 sm:py-24 lg:px-12 lg:py-[112px]">
-        <ScrollReveal delay={140} className="mx-auto max-w-[880px] text-center">
+      <div className="mx-auto max-w-345 px-6 py-20 sm:px-10 sm:py-24 lg:px-12 lg:py-28">
+        <ScrollReveal delay={140} className="mx-auto max-w-220 text-center">
           <h2 id="proceso-title" className="text-balance font-display text-[34px] leading-[1.12] font-semibold tracking-[-0.035em] sm:text-[48px]">
             Un proceso simple y colaborativo<span aria-hidden="true" className="text-iris">.</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-[590px] text-pretty text-[17px] leading-relaxed text-muted sm:text-[19px]">
+          <p className="mx-auto mt-5 max-w-147.5 text-pretty text-[17px] leading-relaxed text-muted sm:text-[19px]">
             Del diagnóstico a la puesta en marcha, revisamos contigo las decisiones y los avances.
           </p>
         </ScrollReveal>
 
-        <div ref={flowRef} className="relative mx-auto mt-12 max-w-[520px] sm:mt-16 lg:mt-[72px] lg:max-w-[1220px]">
+        <div ref={flowRef} className="relative mx-auto mt-12 max-w-130 sm:mt-16 lg:mt-18 lg:max-w-305">
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-[12.5%] top-8 hidden h-px bg-iris-soft/55 lg:block">
             <span data-process-track className="absolute inset-0 origin-left bg-iris opacity-0" />
           </span>
 
-          <ol className="relative grid gap-y-[30px] lg:grid-cols-4 lg:gap-y-0">
+          <ol className="relative grid gap-y-7.5 lg:grid-cols-4 lg:gap-y-0">
             {STEPS.map(([title, description, icon], index) => (
               <li
                 key={title}
@@ -106,15 +106,15 @@ export function Process() {
                 className="relative grid min-w-0 grid-cols-[54px_minmax(0,1fr)] items-start gap-5 lg:flex lg:flex-col lg:items-center lg:gap-0 lg:px-[clamp(12px,2vw,29px)] lg:text-center"
               >
                 {index < STEPS.length - 1 && (
-                  <span aria-hidden="true" className="pointer-events-none absolute top-[27px] bottom-[-57px] left-[26.5px] w-px bg-iris-soft/50 lg:hidden" />
+                  <span aria-hidden="true" className="pointer-events-none absolute top-6.75 -bottom-14.25 left-[26.5px] w-px bg-iris-soft/50 lg:hidden" />
                 )}
-                <span className="relative z-10 flex size-[54px] items-center justify-center rounded-full border border-iris-soft/45 bg-white bg-linear-to-br from-white to-iris-pale shadow-[0_5px_15px_rgba(93,75,224,0.07)] lg:size-16">
+                <span className="relative z-10 flex size-13.5 items-center justify-center rounded-full border border-iris-soft/45 bg-white bg-linear-to-br from-white to-iris-pale shadow-[0_5px_15px_rgba(93,75,224,0.07)] lg:size-16">
                   <span aria-hidden="true" data-process-ring className="pointer-events-none absolute -inset-1.5 rounded-full border border-iris-soft opacity-0" />
                   <Ico src={icon} size={31} />
                 </span>
                 <div data-process-content className="pt-1 lg:pt-7">
-                  <h3 className="font-display text-[23px] leading-tight font-semibold tracking-[-0.025em] xl:text-[26px]">{title}</h3>
-                  <p className="mt-2 max-w-[240px] text-pretty text-[15px] leading-[1.6] text-muted sm:text-[16px]">{description}</p>
+                  <h3 className="font-display text-[23px] leading-tight font-semibold tracking-tight xl:text-[26px]">{title}</h3>
+                  <p className="mt-2 max-w-60 text-pretty text-[15px] leading-[1.6] text-muted sm:text-[16px]">{description}</p>
                 </div>
               </li>
             ))}

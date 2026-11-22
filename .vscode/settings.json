@@ -1,0 +1,4 @@
+{
+  // Tailwind 4: @theme, @apply y similares no son CSS estándar; el linter de VS Code los marcaba como desconocidos.
+  "css.lint.unknownAtRules": "ignore"
+}

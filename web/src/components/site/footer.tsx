@@ -10,7 +10,7 @@ const COLUMNS = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-surface text-foreground">
-      <div className="mx-auto max-w-[1316px] px-6 pt-12 pb-8 sm:px-10 lg:px-12 lg:pt-16">
+      <div className="mx-auto max-w-329 px-6 pt-12 pb-8 sm:px-10 lg:px-12 lg:pt-16">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
           <div className="grid justify-items-start gap-2.5">
             <Brand large />

@@ -235,7 +235,7 @@ export function PortfolioForm({ project, imageUrl }: { project?: Project; imageU
       <p className="mt-1 text-xs text-muted">Así se verá en el sitio. Se actualiza mientras escribes.</p>
       <div className="mt-4 rounded-kv-md border border-border bg-surface p-4 sm:p-5">
         <p className="mb-3 text-xs font-medium text-muted">Tarjeta</p>
-        <ul role="list" className="max-w-[660px]"><ProjectCard project={preview} /></ul>
+        <ul role="list" className="max-w-165"><ProjectCard project={preview} /></ul>
         <p className="mt-6 mb-3 border-t border-border pt-5 text-xs font-medium text-muted">Detalle al abrir</p>
         <ProjectDetail project={preview} animate={false} stacked />
       </div>

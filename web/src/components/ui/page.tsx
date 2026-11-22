@@ -12,7 +12,7 @@ export function PageFrame({ children }: { children: ReactNode }) {
           maskImage: "linear-gradient(transparent, #000 140px)",
         }}
       />
-      <div className="mx-auto max-w-[1316px] px-6 pt-12 pb-20 sm:px-10 sm:pt-16 sm:pb-24 lg:px-12 lg:pt-[84px] lg:pb-28">
+      <div className="mx-auto max-w-329 px-6 pt-12 pb-20 sm:px-10 sm:pt-16 sm:pb-24 lg:px-12 lg:pt-21 lg:pb-28">
         {children}
       </div>
     </main>
@@ -22,7 +22,7 @@ export function PageFrame({ children }: { children: ReactNode }) {
 export function PageIntro({ id, title, lead, children }: { id?: string; title: string; lead?: string; children?: ReactNode }) {
   return (
     <header className="min-w-0">
-      <h1 id={id} className="max-w-[800px] text-balance font-display text-[clamp(2.4rem,5.25vw,4.75rem)] leading-[1.05] font-semibold tracking-[-0.05em]">
+      <h1 id={id} className="max-w-200 text-balance font-display text-[clamp(2.4rem,5.25vw,4.75rem)] leading-[1.05] font-semibold tracking-tighter">
         {title}
       </h1>
       {lead && <p className="mt-5 max-w-[60ch] text-pretty text-[17px] leading-relaxed text-muted sm:text-[19px]">{lead}</p>}

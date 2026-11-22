@@ -55,8 +55,8 @@ export function DocumentIndex({ sections }: { sections: readonly SectionLink[] }
         <p className="px-3 pt-2 pb-3 text-[14px] font-semibold">En esta página</p>
         {list}
       </nav>
-      <details className="group rounded-[16px] border border-border bg-surface lg:hidden">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-[16px] px-4 py-2.5 text-[14px] font-semibold focus-visible:outline-2 focus-visible:outline-iris [&::-webkit-details-marker]:hidden">
+      <details className="group rounded-2xl border border-border bg-surface lg:hidden">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-[14px] font-semibold focus-visible:outline-2 focus-visible:outline-iris [&::-webkit-details-marker]:hidden">
           En esta página <span aria-hidden="true" className="text-lg leading-none text-iris group-open:rotate-45 motion-safe:transition-transform">+</span>
         </summary>
         <nav aria-label="En esta página" className="border-t border-border p-2">{list}</nav>

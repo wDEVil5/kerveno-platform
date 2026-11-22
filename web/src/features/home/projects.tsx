@@ -28,7 +28,7 @@ function ProjectVisual({ project, decorative = false }: { project: PortfolioProj
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-[15px] ${tone === "dark" ? "bg-graphite" : "bg-soft"} ${decorative ? "aspect-[638/209]" : "aspect-video"}`}
+      className={`relative w-full overflow-hidden rounded-[15px] ${tone === "dark" ? "bg-graphite" : "bg-soft"} ${decorative ? "aspect-638/209" : "aspect-video"}`}
       style={crop ? { aspectRatio: `${crop.width} / ${crop.height}` } : undefined}
     >
       {!src && <span className="absolute inset-0 grid place-items-center text-[13px] text-muted">Sin imagen</span>}
@@ -52,12 +52,12 @@ function ProjectVisual({ project, decorative = false }: { project: PortfolioProj
 export function ProjectCard({ project, archive = false, onOpen }: { project: PortfolioProject; archive?: boolean; onOpen?: () => void }) {
   const Title = archive ? "h2" : "h3";
   return (
-    <li className={`group relative flex w-full min-w-0 flex-col rounded-[22px] border border-border bg-white p-3.5 transition-colors duration-300 hover:border-iris/40 motion-reduce:transition-none sm:p-4 ${archive ? "max-w-[680px] shadow-[0_10px_35px_rgba(34,29,63,0.04)]" : "max-w-[660px] justify-self-center"}`}>
+    <li className={`group relative flex w-full min-w-0 flex-col rounded-[22px] border border-border bg-white p-3.5 transition-colors duration-300 hover:border-iris/40 motion-reduce:transition-none sm:p-4 ${archive ? "max-w-170 shadow-[0_10px_35px_rgba(34,29,63,0.04)]" : "max-w-165 justify-self-center"}`}>
       <ProjectVisual project={project} decorative />
       <div className="flex flex-1 flex-col px-2 pt-5 pb-2 sm:px-3 sm:pt-6 sm:pb-3">
         <p className="text-[13px] text-muted">{projectContext(project)} · {project.categoryLabel}</p>
         <Title className={`mt-1.5 font-display text-[29px] leading-[1.12] font-semibold tracking-[-0.03em] ${archive ? "sm:text-[38px]" : "sm:text-[34px]"}`}>{project.name}</Title>
-        <p className="mt-2.5 max-w-[430px] text-[15px] leading-relaxed text-muted sm:text-[16px]">{project.summary}</p>
+        <p className="mt-2.5 max-w-107.5 text-[15px] leading-relaxed text-muted sm:text-[16px]">{project.summary}</p>
         <div className="mt-auto pt-5">
           <button
             type="button"
@@ -80,7 +80,7 @@ export function ProjectDetail({ project, animate = true, stacked = false }: { pr
     <div className={`grid gap-7 ${animate ? "motion-safe:animate-[faq-view-enter_300ms_cubic-bezier(0.22,1,0.36,1)] " : ""}${stacked ? "" : "md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-start md:gap-9"}`}>
           <div>
             <ProjectVisual project={project} />
-            <p className="mt-4 max-w-[420px] text-[15px] leading-relaxed text-muted">{project.summary}</p>
+            <p className="mt-4 max-w-105 text-[15px] leading-relaxed text-muted">{project.summary}</p>
             {project.kind === "client" && project.website && (
               <a href={project.website} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-iris focus-visible:outline-2 focus-visible:outline-iris">
                 Ver sitio publicado <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75" />
@@ -142,7 +142,7 @@ function ProjectModal({ project, onClose, onSwitch, contactHref }: {
     <dialog
       ref={dialogRef}
       aria-labelledby="project-dialog-title"
-      className="fixed inset-0 m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[1000px] flex-col overflow-hidden rounded-[22px] border border-border bg-white p-0 text-graphite shadow-[0_24px_80px_rgba(17,19,24,0.16)] open:flex backdrop:bg-graphite/40 backdrop:backdrop-blur-[3px] sm:max-h-[calc(100dvh-56px)] sm:w-[calc(100%-56px)]"
+      className="fixed inset-0 m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-250 flex-col overflow-hidden rounded-[22px] border border-border bg-white p-0 text-graphite shadow-[0_24px_80px_rgba(17,19,24,0.16)] open:flex backdrop:bg-graphite/40 backdrop:backdrop-blur-[3px] sm:max-h-[calc(100dvh-56px)] sm:w-[calc(100%-56px)]"
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -215,18 +215,18 @@ export function Projects({ projects, archive = false, hasMore = false }: {
 
   return (
     <section id="proyectos" aria-labelledby="projects-title" className={archive ? "scroll-mt-24" : "scroll-mt-24 bg-surface"}>
-      <ScrollReveal className={archive ? "" : "mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-[clamp(32px,5vw,80px)]"}>
+      <ScrollReveal className={archive ? "" : "mx-auto max-w-360 px-5 py-16 sm:px-8 sm:py-24 lg:px-[clamp(32px,5vw,80px)]"}>
         {archive ? (
           <PageIntro id="projects-title" title="Portafolio de Kerveno" lead={description} />
         ) : (
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-[clamp(32px,6vw,86px)]">
             <div>
               <p className="mb-4 text-[13px] font-semibold text-iris">Proyectos</p>
-              <h2 id="projects-title" className="max-w-[680px] text-balance font-display text-[34px] leading-[1.12] font-semibold tracking-[-0.035em] sm:text-[48px]">
+              <h2 id="projects-title" className="max-w-170 text-balance font-display text-[34px] leading-[1.12] font-semibold tracking-[-0.035em] sm:text-[48px]">
                 Diseño y tecnología en práctica.
               </h2>
             </div>
-            <p className="max-w-[410px] text-[16px] leading-[1.65] text-pretty text-muted sm:text-[18px] lg:pb-1">
+            <p className="max-w-102.5 text-[16px] leading-[1.65] text-pretty text-muted sm:text-[18px] lg:pb-1">
               {description}
             </p>
           </div>

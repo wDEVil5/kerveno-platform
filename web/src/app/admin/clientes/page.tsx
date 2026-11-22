@@ -44,7 +44,7 @@ export default async function Page({ searchParams }: PageProps<"/admin/clientes"
             </thead>
             <tbody className="divide-y divide-border">
               {clients.map((c) => (
-                <tr key={c.id} className="hover:bg-foreground/[0.03]">
+                <tr key={c.id} className="hover:bg-foreground/3">
                   <td className={td}>
                     <Link href={`/admin/clientes/${c.id}`} className="block font-medium hover:underline">{c.name}</Link>
                     {c.company_name && c.company_name !== c.name && <span className="block text-muted">{c.company_name}</span>}
