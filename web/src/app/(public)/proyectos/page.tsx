@@ -8,10 +8,10 @@ export const metadata: Metadata = {
   description: "Casos y proyectos de Kerveno.",
 };
 
-export default function Page() {
+export default async function Page() {
   return (
     <PageFrame>
-      <Projects projects={getPublicPortfolio()} archive />
+      <Projects projects={await getPublicPortfolio()} archive />
     </PageFrame>
   );
 }
