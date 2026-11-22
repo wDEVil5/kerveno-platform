@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Inter } from "next/font/google";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -17,9 +18,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Kerveno",
-  manifest: "/manifest.webmanifest",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
   description: "Tecnología bien diseñada. Negocios mejor preparados.",
+  manifest: "/manifest.webmanifest",
+  openGraph: { siteName: SITE_NAME, locale: "es_CL", type: "website" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
