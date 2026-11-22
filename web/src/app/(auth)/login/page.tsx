@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LoginForm } from "@/features/auth/login-form";
 
-export const metadata: Metadata = { title: "Acceso · Kerveno", robots: { index: false } };
+export const metadata: Metadata = { title: "Acceso", robots: { index: false } };
 
 export default function Page() {
   return (

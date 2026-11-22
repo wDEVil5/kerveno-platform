@@ -5,7 +5,7 @@ import { AdminShell } from "@/components/layout/admin-shell";
 // Panel autenticado: cada ruta lee la sesión, así que no puede ser una navegación instantánea.
 export const instant = false;
 
-export const metadata: Metadata = { title: "Panel · Kerveno", robots: { index: false } };
+export const metadata: Metadata = { title: "Panel", robots: { index: false } };
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (

@@ -22,6 +22,13 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         </nav>
       </header>
       {children}
+      <footer className="mx-auto mt-16 flex max-w-5xl flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-6 text-sm text-muted">
+        <span>© Kerveno</span>
+        <nav className="flex gap-5" aria-label="Legal">
+          <Link href="/privacidad">Privacidad</Link>
+          <Link href="/terminos">Términos</Link>
+        </nav>
+      </footer>
     </>
   );
 }

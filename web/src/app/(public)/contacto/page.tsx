@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LeadForm } from "@/features/leads/lead-form";
 
-export const metadata: Metadata = { title: "Cuéntanos tu proyecto · Kerveno" };
+export const metadata: Metadata = { title: "Cuéntanos tu proyecto" };
 
 export default function Page() {
   return (
