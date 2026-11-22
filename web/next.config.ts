@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   devIndicators: false,
+  experimental: { serverActions: { bodySizeLimit: "6mb" } }, // subida de imágenes del portafolio (máx. 5 MB)
+  images: { formats: ["image/avif", "image/webp"] },
   async headers() {
     return [{
       source: "/:path*",

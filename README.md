@@ -18,6 +18,7 @@ visitante → solicitud de diagnóstico (lead) → calificación → cotización
 - Formulario de diagnóstico con validación, consentimiento de privacidad y protección anti-spam.
 - Panel privado para el administrador: bandeja de oportunidades, ficha de lead, notas, estados e historial.
 - Registro básico de clientes, cotizaciones versionadas y proyectos.
+- Portafolio público administrable desde el panel (textos, enlaces e imagen por proyecto).
 - SEO técnico, accesibilidad y analítica respetuosa de la privacidad.
 
 ### Fuera del MVP
@@ -87,7 +88,7 @@ La aplicación queda disponible en <http://localhost:3000>.
 | `/proyectos`, `/nosotros`, `/contacto` | Contenido corporativo y formulario |
 | `/privacidad`, `/terminos` | Documentos legales |
 | `/login` | Acceso del administrador |
-| `/admin`, `/admin/leads/[id]`, `/admin/cotizaciones`, `/admin/proyectos` | Panel privado |
+| `/admin`, `/admin/leads/[id]`, `/admin/cotizaciones`, `/admin/proyectos`, `/admin/portafolio` | Panel privado |
 
 
 ## Despliegue
