@@ -109,7 +109,7 @@ export function Tech() {
           {DISTANT_LOGOS.map(([slug, left, top, size]) => (
             <img
               key={`${slug}-${left}`}
-              src={`https://cdn.simpleicons.org/${slug}/111318`}
+              src={`/home/tech/${slug}.svg`}
               alt=""
               width={size}
               height={size}
@@ -167,7 +167,7 @@ export function Tech() {
                 <span className="tech-button-content flex flex-col items-center gap-2">
                   <span aria-hidden="true" className="tech-tile">
                     {slug ? (
-                      <img src={`https://cdn.simpleicons.org/${slug}/111318`} alt="" width={23} height={23} loading="lazy" decoding="async" />
+                      <img src={`/home/tech/${slug}.svg`} alt="" width={23} height={23} loading="lazy" decoding="async" />
                     ) : (
                       <span className="font-display text-[11px] font-bold">SQL</span>
                     )}

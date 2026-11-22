@@ -21,7 +21,7 @@ export const services = {
     intro: "Sitios y aplicaciones web pensados para que quien te visite entienda qué haces y pueda escribirte.",
     summary: "Presenta tu negocio con claridad y recibe consultas en un solo lugar.",
     examples: "Sitios corporativos · Catálogos · Formularios",
-    image: { src: "/home/exp-visual-4k.png", width: 3840, height: 2160 },
+    image: { src: "/home/exp-visual.webp", width: 1600, height: 900 },
     action: "Cotizar un sitio web",
     audience: [
       "Negocios que necesitan una presencia web clara o quieren renovar su sitio.",
@@ -48,7 +48,7 @@ export const services = {
     intro: "Diseñamos sistemas internos que se adaptan a tu forma de trabajar y te ayudan a ordenar información, tareas y responsables.",
     summary: "Centraliza la información y el seguimiento de los procesos de tu equipo.",
     examples: "Paneles internos · Inventario · Seguimiento",
-    image: { src: "/home/exp-software-4k.png", width: 3840, height: 2560 },
+    image: { src: "/home/exp-software.webp", width: 1600, height: 1067 },
     action: "Conversar sobre tu sistema",
     audience: [
       "Negocios con procesos propios difíciles de gestionar con herramientas existentes.",
@@ -74,7 +74,7 @@ export const services = {
     intro: "Conectamos tus herramientas para que los datos, avisos y reportes circulen sin que tu equipo tenga que moverlos a mano.",
     summary: "Conecta tus herramientas y reduce el trabajo manual que se repite cada día.",
     examples: "Registros · Notificaciones · Reportes",
-    image: { src: "/home/exp-automation-4k.png", width: 3840, height: 2560 },
+    image: { src: "/home/exp-automation.webp", width: 1600, height: 1067 },
     action: "Describir un proceso",
     audience: [
       "Equipos que copian datos entre planillas, correos y sistemas.",
