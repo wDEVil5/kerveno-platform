@@ -39,6 +39,6 @@ jobs:
       - name: Migraciones pendientes (simulación)
         run: supabase db push --remote --dry-run
       - name: Aplicar migraciones
-        run: supabase db push --remote
+        run: supabase db push --remote --yes # sin terminal la CLI exige --yes para confirmar
       - name: Verificar historial remoto
         run: supabase migration list --remote
