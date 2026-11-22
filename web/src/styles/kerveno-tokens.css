@@ -1,0 +1,96 @@
+/* Kerveno Brand Tokens v0.3 — transcribed from official Figma variables */
+:root {
+  --kv-white: #FFFFFF;
+  --kv-canvas: #FAFAF9;
+  --kv-soft: #F6F7F9;
+  --kv-line: #E5E7EB;
+  --kv-graphite: #111318;
+  --kv-gray: #606775;
+  --kv-night: #090B12;
+  --kv-night-surface: #151827;
+  --kv-night-line: #303447;
+  --kv-iris: #5D4BE0;
+  --kv-iris-soft: #A89DFF;
+  --kv-iris-pale: #F1EFFF;
+  --kv-background: var(--kv-canvas);
+  --kv-surface: var(--kv-white);
+  --kv-text-primary: var(--kv-graphite);
+  --kv-text-secondary: var(--kv-gray);
+  --kv-border: var(--kv-line);
+  --kv-action-primary: var(--kv-graphite);
+  --kv-accent: var(--kv-iris);
+  --kv-space-8: 8px;
+  --kv-space-12: 12px;
+  --kv-space-16: 16px;
+  --kv-space-20: 20px;
+  --kv-space-24: 24px;
+  --kv-space-32: 32px;
+  --kv-space-40: 40px;
+  --kv-space-48: 48px;
+  --kv-radius-10: 10px;
+  --kv-radius-16: 16px;
+  --kv-radius-20: 20px;
+  --kv-radius-pill: 999px;
+  --kv-font-display: "Manrope", system-ui, sans-serif;
+  --kv-font-body: "Inter", system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  --kv-background: var(--kv-night);
+  --kv-surface: var(--kv-night-surface);
+  --kv-text-primary: var(--kv-white);
+  --kv-text-secondary: var(--kv-iris-soft);
+  --kv-border: var(--kv-night-line);
+  --kv-action-primary: var(--kv-white);
+  --kv-accent: var(--kv-iris-soft);
+}
+
+/* Text styles, aligned with Figma */
+.kv-display-desktop {
+  font-family: var(--kv-font-display);
+  font-size: 48px;
+  line-height: 58px;
+  font-weight: 700;
+}
+.kv-display-mobile {
+  font-family: var(--kv-font-display);
+  font-size: 35px;
+  line-height: 45px;
+  font-weight: 700;
+}
+.kv-heading-desktop {
+  font-family: var(--kv-font-display);
+  font-size: 40px;
+  line-height: 49px;
+  font-weight: 700;
+}
+.kv-heading-mobile {
+  font-family: var(--kv-font-display);
+  font-size: 31px;
+  line-height: 40px;
+  font-weight: 700;
+}
+.kv-heading-card {
+  font-family: var(--kv-font-display);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+.kv-body {
+  font-family: var(--kv-font-body);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+}
+.kv-body-small {
+  font-family: var(--kv-font-body);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.kv-eyebrow {
+  font-family: var(--kv-font-body);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+}

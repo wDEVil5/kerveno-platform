@@ -1,0 +1,3 @@
+# Copia local de skills con symlinks (no portable)
+/skills/
+.DS_Store

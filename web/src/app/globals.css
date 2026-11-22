@@ -1,26 +1,24 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "../styles/kerveno-tokens.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-manrope);
-  --font-body: var(--font-inter);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--kv-background);
+  --color-surface: var(--kv-surface);
+  --color-foreground: var(--kv-text-primary);
+  --color-muted: var(--kv-text-secondary);
+  --color-border: var(--kv-border);
+  --color-accent: var(--kv-accent);
+  --color-action: var(--kv-action-primary);
+  --color-iris-pale: var(--kv-iris-pale);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-manrope);
+  --radius-kv-sm: var(--kv-radius-10);
+  --radius-kv-md: var(--kv-radius-16);
+  --radius-kv-lg: var(--kv-radius-20);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--kv-background);
+  color: var(--kv-text-primary);
   font-family: var(--font-inter), system-ui, sans-serif;
 }
