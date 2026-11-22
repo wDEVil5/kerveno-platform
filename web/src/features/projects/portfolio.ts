@@ -1,4 +1,7 @@
 import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { portfolioImageUrl } from "@/features/portfolio/image";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export type PortfolioCategory = "web" | "software" | "diseno" | "automatizacion";
 
@@ -32,9 +35,6 @@ type PortfolioCase = PortfolioEntry & {
 
 export type PortfolioProject = PortfolioConcept | PortfolioCase;
 
-// Solo los casos con autorización de publicación se incorporan a este catálogo.
-const publishedCases: readonly PortfolioCase[] = [];
-
 const conceptCrop = { sourceWidth: 1536, y: 521, width: 638, height: 209 };
 const concepts: readonly PortfolioConcept[] = [
   {
@@ -45,7 +45,7 @@ const concepts: readonly PortfolioConcept[] = [
     categoryLabel: "Producto digital · Web app",
     categories: ["software"],
     artwork: {
-      src: "/home/proj-visual.jpg",
+      src: "/home/proj-visual.webp",
       alt: "Ilustración arquitectónica en tonos lavanda para Nexo.",
       crop: { ...conceptCrop, x: 111 },
     },
@@ -60,7 +60,7 @@ const concepts: readonly PortfolioConcept[] = [
     categoryLabel: "Diseño web · Desarrollo",
     categories: ["web", "diseno"],
     artwork: {
-      src: "/home/proj-visual.jpg",
+      src: "/home/proj-visual.webp",
       alt: "Horizonte oscuro con un arco de luz violeta para Forma.",
       tone: "dark",
       crop: { ...conceptCrop, x: 796 },
@@ -70,6 +70,37 @@ const concepts: readonly PortfolioConcept[] = [
   },
 ];
 
-export function getPublicPortfolio(): readonly PortfolioProject[] {
-  return publishedCases.length > 0 ? publishedCases : concepts;
+type PublishedRow = {
+  id: string; name: string; summary: string; category_label: string; categories: PortfolioCategory[];
+  kind: "client" | "concept"; client_name: string | null; year: number | null; challenge: string; solution: string;
+  outcome: string | null; website_url: string | null; image_path: string; image_alt: string; tone: "light" | "dark";
+};
+
+// Solo se leen proyectos publicados (con imagen, y con autorización si son casos reales: lo exige la base de datos).
+async function fetchPublished(): Promise<PublishedRow[]> {
+  "use cache";
+  cacheTag("portfolio");
+  cacheLife("hours");
+  const { data, error } = await createAdminClient().from("portfolio_projects")
+    .select("id,name,summary,category_label,categories,kind,client_name,year,challenge,solution,outcome,website_url,image_path,image_alt,tone")
+    .eq("status", "publicado").order("sort_order").order("published_at", { ascending: false });
+  if (error) throw new Error(`portafolio no disponible (${error.code})`);
+  return (data ?? []) as PublishedRow[];
+}
+
+function toProject(r: PublishedRow): PortfolioProject {
+  const base = {
+    id: r.id, name: r.name, summary: r.summary, categoryLabel: r.category_label, categories: r.categories,
+    artwork: { src: portfolioImageUrl(r.image_path), alt: r.image_alt || r.name, tone: r.tone },
+    challenge: r.challenge, solution: r.solution,
+  };
+  return r.kind === "concept"
+    ? { ...base, kind: "concept" }
+    : { ...base, kind: "client", client: r.client_name ?? undefined, year: r.year ?? undefined, outcome: r.outcome ?? undefined, website: (r.website_url ?? undefined) as `https://${string}` | undefined };
+}
+
+export async function getPublicPortfolio(): Promise<readonly PortfolioProject[]> {
+  // Sin base de datos (build sin secretos) o sin proyectos publicados, se muestran los conceptos de ejemplo.
+  const rows = await fetchPublished().catch(() => []);
+  return rows.length > 0 ? rows.map(toProject) : concepts;
 }

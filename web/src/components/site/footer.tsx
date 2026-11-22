@@ -15,7 +15,6 @@ export function SiteFooter() {
           <div className="grid justify-items-start gap-2.5">
             <Brand large />
             <p className="text-[15px] font-medium text-muted">Digital Engineering &amp; Software</p>
-            <p className="text-[15px] font-semibold">Tecnología con criterio.</p>
             <p className="text-[14px] text-muted">Chile</p>
           </div>
           <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 sm:gap-x-8">

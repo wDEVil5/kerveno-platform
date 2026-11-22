@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState, type KeyboardEvent } from "react";
 import { Ico } from "./ico";
@@ -9,7 +10,7 @@ import { ScrollReveal } from "@/components/site/scroll-reveal";
 const SERVICES = [
   {
     key: "web",
-    visual: "/home/exp-visual-4k.png",
+    visual: "/home/exp-visual.webp",
     icon: "/home/tab-capas.svg",
     title: "Desarrollo web",
     text: "Sitios y plataformas web modernas, rápidas y escalables, diseñadas para convertir y crecer.",
@@ -18,7 +19,7 @@ const SERVICES = [
   },
   {
     key: "software",
-    visual: "/home/exp-software-4k.png",
+    visual: "/home/exp-software.webp",
     icon: "/home/tab-codigo.svg",
     title: "Software a medida",
     text: "Sistemas internos y aplicaciones pensadas para operar mejor cuando una planilla ya no alcanza.",
@@ -27,7 +28,7 @@ const SERVICES = [
   },
   {
     key: "auto",
-    visual: "/home/exp-automation-4k.png",
+    visual: "/home/exp-automation.webp",
     icon: "/home/tab-rayo.svg",
     title: "Automatización",
     text: "Menos tareas repetitivas: conectamos tus herramientas y ordenamos los procesos que hoy haces a mano.",
@@ -167,7 +168,7 @@ function ServiceContent({ service }: { service: (typeof SERVICES)[number] }) {
       </div>
 
       <div aria-hidden="true" className="service-visual-frame relative mx-auto aspect-[731.25/478.125] w-full max-w-[731px] min-w-0 lg:col-start-1 lg:row-start-1">
-        <img src={service.visual} alt="" className="absolute inset-0 size-full object-contain" decoding="async" />
+        <Image src={service.visual} alt="" fill sizes="(min-width: 1024px) 731px, 100vw" className="object-contain" />
       </div>
     </div>
   );

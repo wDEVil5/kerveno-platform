@@ -16,6 +16,7 @@ export async function AdminShell({ children }: { children: React.ReactNode }) {
     { href: "/admin/cotizaciones", label: "Cotizaciones" },
     { href: "/admin/clientes", label: "Clientes" },
     { href: "/admin/proyectos", label: "Proyectos" },
+    { href: "/admin/portafolio", label: "Portafolio" },
   ];
 
   return (

@@ -31,18 +31,79 @@ function ProjectVisual({ project, decorative = false }: { project: PortfolioProj
       className={`relative w-full overflow-hidden rounded-[15px] ${tone === "dark" ? "bg-graphite" : "bg-soft"} ${decorative ? "aspect-[638/209]" : "aspect-video"}`}
       style={crop ? { aspectRatio: `${crop.width} / ${crop.height}` } : undefined}
     >
-      <img
-        src={src}
-        alt={decorative ? "" : alt}
-        className={crop ? "pointer-events-none absolute h-auto max-w-none" : `size-full ${decorative ? "object-cover" : "object-contain"}`}
-        style={crop ? {
-          width: `${(crop.sourceWidth / crop.width) * 100}%`,
-          left: `${(-crop.x / crop.width) * 100}%`,
-          top: `${(-crop.y / crop.height) * 100}%`,
-        } : undefined}
-        decoding="async"
-      />
+      {!src && <span className="absolute inset-0 grid place-items-center text-[13px] text-muted">Sin imagen</span>}
+      {src && (
+        <img
+          src={src}
+          alt={decorative ? "" : alt}
+          className={crop ? "pointer-events-none absolute h-auto max-w-none" : `size-full ${decorative ? "object-cover" : "object-contain"}`}
+          style={crop ? {
+            width: `${(crop.sourceWidth / crop.width) * 100}%`,
+            left: `${(-crop.x / crop.width) * 100}%`,
+            top: `${(-crop.y / crop.height) * 100}%`,
+          } : undefined}
+          decoding="async"
+        />
+      )}
     </div>
+  );
+}
+
+export function ProjectCard({ project, archive = false, onOpen }: { project: PortfolioProject; archive?: boolean; onOpen?: () => void }) {
+  const Title = archive ? "h2" : "h3";
+  return (
+    <li className={`group relative flex w-full min-w-0 flex-col rounded-[22px] border border-border bg-white p-3.5 transition-colors duration-300 hover:border-iris/40 motion-reduce:transition-none sm:p-4 ${archive ? "max-w-[680px] shadow-[0_10px_35px_rgba(34,29,63,0.04)]" : "max-w-[660px] justify-self-center"}`}>
+      <ProjectVisual project={project} decorative />
+      <div className="flex flex-1 flex-col px-2 pt-5 pb-2 sm:px-3 sm:pt-6 sm:pb-3">
+        <p className="text-[13px] text-muted">{projectContext(project)} · {project.categoryLabel}</p>
+        <Title className={`mt-1.5 font-display text-[29px] leading-[1.12] font-semibold tracking-[-0.03em] ${archive ? "sm:text-[38px]" : "sm:text-[34px]"}`}>{project.name}</Title>
+        <p className="mt-2.5 max-w-[430px] text-[15px] leading-relaxed text-muted sm:text-[16px]">{project.summary}</p>
+        <div className="mt-auto pt-5">
+          <button
+            type="button"
+            onClick={onOpen}
+            aria-label={`${project.kind === "concept" ? "Ver concepto de" : "Ver proyecto"} ${project.name}`}
+            aria-haspopup="dialog"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-display text-[14px] font-semibold transition-colors after:absolute after:inset-0 after:rounded-[22px] after:content-[''] group-hover:text-iris focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-iris motion-reduce:transition-none"
+          >
+            {project.kind === "concept" ? "Ver concepto" : "Ver proyecto"}{" "}
+            <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75" />
+          </button>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+export function ProjectDetail({ project, animate = true, stacked = false }: { project: PortfolioProject; animate?: boolean; stacked?: boolean }) {
+  return (
+    <div className={`grid gap-7 ${animate ? "motion-safe:animate-[faq-view-enter_300ms_cubic-bezier(0.22,1,0.36,1)] " : ""}${stacked ? "" : "md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-start md:gap-9"}`}>
+          <div>
+            <ProjectVisual project={project} />
+            <p className="mt-4 max-w-[420px] text-[15px] leading-relaxed text-muted">{project.summary}</p>
+            {project.kind === "client" && project.website && (
+              <a href={project.website} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-iris focus-visible:outline-2 focus-visible:outline-iris">
+                Ver sitio publicado <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75" />
+              </a>
+            )}
+          </div>
+          <dl className="grid gap-5">
+            <div>
+              <dt className="font-display text-[17px] font-semibold">El desafío</dt>
+              <dd className="mt-2 text-[15px] leading-relaxed text-muted">{project.challenge}</dd>
+            </div>
+            <div className="border-t border-border/75 pt-5">
+              <dt className="font-display text-[17px] font-semibold">{project.kind === "concept" ? "La propuesta" : "La solución"}</dt>
+              <dd className="mt-2 text-[15px] leading-relaxed text-muted">{project.solution}</dd>
+            </div>
+            {project.kind === "client" && project.outcome && (
+              <div className="border-t border-border/75 pt-5">
+                <dt className="font-display text-[17px] font-semibold">El resultado</dt>
+                <dd className="mt-2 text-[15px] leading-relaxed text-muted">{project.outcome}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
   );
 }
 
@@ -107,33 +168,7 @@ function ProjectModal({ project, onClose, onSwitch, contactHref }: {
       </header>
 
       <div ref={contentRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-8 sm:py-8">
-        <div key={project.id} className="grid gap-7 motion-safe:animate-[faq-view-enter_300ms_cubic-bezier(0.22,1,0.36,1)] md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-start md:gap-9">
-          <div>
-            <ProjectVisual project={project} />
-            <p className="mt-4 max-w-[420px] text-[15px] leading-relaxed text-muted">{project.summary}</p>
-            {project.kind === "client" && project.website && (
-              <a href={project.website} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-iris focus-visible:outline-2 focus-visible:outline-iris">
-                Ver sitio publicado <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75" />
-              </a>
-            )}
-          </div>
-          <dl className="grid gap-5">
-            <div>
-              <dt className="font-display text-[17px] font-semibold">El desafío</dt>
-              <dd className="mt-2 text-[15px] leading-relaxed text-muted">{project.challenge}</dd>
-            </div>
-            <div className="border-t border-border/75 pt-5">
-              <dt className="font-display text-[17px] font-semibold">{project.kind === "concept" ? "La propuesta" : "La solución"}</dt>
-              <dd className="mt-2 text-[15px] leading-relaxed text-muted">{project.solution}</dd>
-            </div>
-            {project.kind === "client" && project.outcome && (
-              <div className="border-t border-border/75 pt-5">
-                <dt className="font-display text-[17px] font-semibold">El resultado</dt>
-                <dd className="mt-2 text-[15px] leading-relaxed text-muted">{project.outcome}</dd>
-              </div>
-            )}
-          </dl>
-        </div>
+        <ProjectDetail key={project.id} project={project} />
       </div>
 
       <footer className="flex shrink-0 flex-wrap items-center justify-center gap-2.5 border-t border-border/75 bg-white px-4 py-4 sm:gap-3 sm:px-8">
@@ -158,7 +193,6 @@ export function Projects({ projects, archive = false, hasMore = false }: {
 }) {
   const [filter, setFilter] = useState<Filter>("todos");
   const [selected, setSelected] = useState<PortfolioProject | null>(null);
-  const ProjectTitle = archive ? "h2" : "h3";
   const hasClientCases = projects.some((project) => project.kind === "client");
   const description = hasClientCases
     ? "Una selección de proyectos desarrollados para clientes de Kerveno."
@@ -220,26 +254,7 @@ export function Projects({ projects, archive = false, hasMore = false }: {
 
         <ul id="projects-list" className={`mt-6 grid gap-6 sm:mt-8 lg:gap-8 ${hasTwoColumns ? "md:grid-cols-2" : ""}`}>
           {shown.map((project) => (
-            <li key={project.id} className={`group relative flex w-full min-w-0 flex-col rounded-[22px] border border-border bg-white p-3.5 transition-colors duration-300 hover:border-iris/40 motion-reduce:transition-none sm:p-4 ${archive ? "max-w-[680px] shadow-[0_10px_35px_rgba(34,29,63,0.04)]" : "max-w-[660px] justify-self-center"}`}>
-              <ProjectVisual project={project} decorative />
-              <div className="flex flex-1 flex-col px-2 pt-5 pb-2 sm:px-3 sm:pt-6 sm:pb-3">
-                <p className="text-[13px] text-muted">{projectContext(project)} · {project.categoryLabel}</p>
-                <ProjectTitle className={`mt-1.5 font-display text-[29px] leading-[1.12] font-semibold tracking-[-0.03em] ${archive ? "sm:text-[38px]" : "sm:text-[34px]"}`}>{project.name}</ProjectTitle>
-                <p className="mt-2.5 max-w-[430px] text-[15px] leading-relaxed text-muted sm:text-[16px]">{project.summary}</p>
-                <div className="mt-auto pt-5">
-                  <button
-                    type="button"
-                    onClick={() => setSelected(project)}
-                    aria-label={`${project.kind === "concept" ? "Ver concepto de" : "Ver proyecto"} ${project.name}`}
-                    aria-haspopup="dialog"
-                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-display text-[14px] font-semibold transition-colors after:absolute after:inset-0 after:rounded-[22px] after:content-[''] group-hover:text-iris focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-iris motion-reduce:transition-none"
-                  >
-                    {project.kind === "concept" ? "Ver concepto" : "Ver proyecto"}{" "}
-                    <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75" />
-                  </button>
-                </div>
-              </div>
-            </li>
+            <ProjectCard key={project.id} project={project} archive={archive} onOpen={() => setSelected(project)} />
           ))}
         </ul>
         {hasMore && (

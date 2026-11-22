@@ -45,6 +45,17 @@ export function Hero() {
             </Link>
           </div>
         </div>
+        <div aria-hidden className="relative h-12 lg:hidden">
+          {/* eslint-disable @next/next/no-img-element */}
+          <div aria-hidden className="home-light-fade pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[716px] w-[1440px] max-w-none -translate-x-1/2 -translate-y-1/2 scale-[0.85] lg:hidden">
+        <img src="/home/hero-luz-1.svg" alt="" className="absolute" style={{ inset: "5.59% 28.47% 17.32% 29.31%", width: "42.22%", height: "77.09%" }} />
+        <img src="/home/hero-luz-2.svg" alt="" className="absolute" style={{ inset: "23.6% 44.38% 22.77% 30.49%", width: "25.13%", height: "53.63%" }} />
+        <img src="/home/hero-luz-3.svg" alt="" className="absolute" style={{ inset: "44.69% 28.68% 12.85% 28.68%", width: "42.64%", height: "42.46%" }} />
+        <img src="/home/hero-luz-4.svg" alt="" className="absolute opacity-40" style={{ left: 385, top: -25, width: 673, height: 346 }} />
+        <img src="/home/hero-isotipo.svg" alt="" width={77} height={81} className="absolute left-[50.4%] top-[44.1%] -translate-x-1/2 -translate-y-1/2 opacity-60 blur-[2px]" />
+          </div>
+          {/* eslint-enable @next/next/no-img-element */}
+        </div>
         <div aria-hidden className="hidden lg:block" />
         <ul className="relative z-10 lg:ml-0">
           {SERVICES.map(([label, description, icon], i) => (

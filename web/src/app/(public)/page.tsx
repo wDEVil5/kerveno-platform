@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   description: "Diseño, desarrollo y tecnología a medida para convertir ideas en productos reales: desarrollo web, software a medida y automatización de procesos.",
 };
 
-export default function Page() {
-  const portfolio = getPublicPortfolio();
+export default async function Page() {
+  const portfolio = await getPublicPortfolio();
 
   return (
     <main>
