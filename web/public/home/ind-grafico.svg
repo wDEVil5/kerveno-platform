@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="302" height="76" viewBox="0 0 302 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ventas / Gr&#195;&#161;fico de &#195;&#161;rea editable" clip-path="url(#clip0_0_10)">
+<path id="Vector" d="M0 68C16 57 25 56 40 59C55 62 68 65 86 52C104 39 115 35 137 43C159 51 168 58 189 44C210 30 218 29 238 30C258 31 272 15 286 6C300 -3 298 5 302 10V76H0V68Z" fill="url(#paint0_linear_0_10)" fill-opacity="0.18"/>
+<path id="Vector_2" d="M0 68C16 57 25 56 40 59C55 62 68 65 86 52C104 39 115 35 137 43C159 51 168 58 189 44C210 30 218 29 238 30C258 31 272 15 286 6C300 -3 298 5 302 10" stroke-width="1.5" stroke="#5D4BE0"/>
+<path id="Vector_3" d="M291 8.3C293.099 8.3 294.8 6.59868 294.8 4.5C294.8 2.40132 293.099 0.7 291 0.7C288.901 0.7 287.2 2.40132 287.2 4.5C287.2 6.59868 288.901 8.3 291 8.3Z" fill="#5D4BE0"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_10" x1="0" y1="1.92503" x2="0" y2="76" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5D4BE0"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<clipPath id="clip0_0_10">
+<rect width="302" height="76" fill="white"/>
+</clipPath>
+</defs>
+</svg>
