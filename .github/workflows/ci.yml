@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call: # lo reutiliza deploy-db.yml antes de tocar producción
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Web (lint, tipos, tests, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      # tsc va después del build: Next genera los tipos de rutas al compilar
+      - run: npx tsc --noEmit
+
+  database:
+    name: Base de datos (migraciones y tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.2.0 # misma versión con la que se desarrolló; en otras, `db push` apunta a otro destino por defecto
+      - name: Levantar Supabase local (aplica migraciones y seed)
+        run: supabase start
+      - name: Tests de base de datos (pgTAP)
+        run: supabase test db
