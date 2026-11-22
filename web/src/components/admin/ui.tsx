@@ -115,7 +115,7 @@ export function Facts({ items }: { items: [string, React.ReactNode][] }) {
       {items.map(([k, v]) => (
         <div key={k} className="grid gap-1 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[9.5rem_1fr]">
           <dt className="text-muted">{k}</dt>
-          <dd className="min-w-0 whitespace-pre-wrap break-words">{v || <span className="text-muted">—</span>}</dd>
+          <dd className="min-w-0 whitespace-pre-wrap wrap-break-word">{v || <span className="text-muted">—</span>}</dd>
         </div>
       ))}
     </dl>

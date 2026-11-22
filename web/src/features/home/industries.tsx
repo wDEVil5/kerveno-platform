@@ -17,10 +17,10 @@ const TASKS = [
 
 function Card({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   return (
-    <li className="flex min-w-0 flex-col rounded-[24px] border border-border bg-surface p-[18px] sm:p-6 xl:p-7">
-      <h3 className="font-display text-[28px] leading-tight font-semibold tracking-[-0.025em] xl:text-[33px]">{title}</h3>
-      <p className="mt-2.5 mb-6 max-w-[310px] text-[16px] leading-relaxed text-muted xl:text-[17px]">{text}</p>
-      <div data-industry-preview className="mt-auto flex min-h-[152px] min-w-0 flex-col overflow-hidden rounded-[15px] border border-border bg-surface sm:min-h-[166px] xl:min-h-[175px]">
+    <li className="flex min-w-0 flex-col rounded-3xl border border-border bg-surface p-4.5 sm:p-6 xl:p-7">
+      <h3 className="font-display text-[28px] leading-tight font-semibold tracking-tight xl:text-[33px]">{title}</h3>
+      <p className="mt-2.5 mb-6 max-w-77.5 text-[16px] leading-relaxed text-muted xl:text-[17px]">{text}</p>
+      <div data-industry-preview className="mt-auto flex min-h-38 min-w-0 flex-col overflow-hidden rounded-[15px] border border-border bg-surface sm:min-h-41.5 xl:min-h-43.75">
         {children}
       </div>
     </li>
@@ -119,17 +119,17 @@ export function Industries() {
     <section id="industrias" aria-labelledby="industrias-title" className="relative isolate scroll-mt-24 overflow-hidden bg-surface">
       <img src="/home/ind-luz.svg" alt="" aria-hidden="true" width={1440} height={846} className="home-light-fade pointer-events-none absolute inset-0 -z-10 hidden h-full w-full object-cover lg:block" />
 
-      <div className="mx-auto max-w-[1316px] px-6 py-20 sm:px-10 sm:py-24 lg:px-12 lg:py-[104px]">
+      <div className="mx-auto max-w-329 px-6 py-20 sm:px-10 sm:py-24 lg:px-12 lg:py-26">
         <ScrollReveal className="grid gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.85fr)] lg:items-center lg:gap-[clamp(36px,5vw,72px)]">
           <h2 id="industrias-title" className="font-display text-[34px] leading-[1.12] font-semibold tracking-[-0.035em] sm:text-[45px] lg:text-[clamp(40px,3.8vw,54px)]">
             Software para personas.<br />Impacto en operaciones.
           </h2>
-          <p className="max-w-[390px] text-pretty text-[17px] leading-relaxed text-muted sm:text-[18px] lg:border-l lg:border-border lg:pl-7">
+          <p className="max-w-97.5 text-pretty text-[17px] leading-relaxed text-muted sm:text-[18px] lg:border-l lg:border-border lg:pl-7">
             Soluciones digitales que simplifican procesos, conectan equipos y generan resultados reales.
           </p>
         </ScrollReveal>
 
-        <ul ref={cards} role="list" className="mx-auto mt-10 grid max-w-[460px] gap-5 sm:mt-12 lg:max-w-none lg:grid-cols-3 xl:gap-6">
+        <ul ref={cards} role="list" className="mx-auto mt-10 grid max-w-115 gap-5 sm:mt-12 lg:max-w-none lg:grid-cols-3 xl:gap-6">
           <Card title="Comercio" text="Experiencias de compra claras, ágiles y efectivas.">
             <div role="img" aria-label={`Ventas de ejemplo: ${salesLabel}, tendencia positiva del 18 por ciento`} className="flex flex-1 flex-col justify-between gap-2 px-3.5 py-3 sm:px-4 sm:py-3.5 xl:px-5">
               <div data-industry-item>
@@ -137,14 +137,14 @@ export function Industries() {
                   <p className="text-[14px] font-medium text-muted sm:text-[15px]">Ventas</p>
                   <span className="shrink-0 rounded-[9px] bg-iris-pale px-2.5 py-1 text-[12px] leading-4 font-semibold text-accent">↑ +18%</span>
                 </div>
-                <p data-industry-amount className="font-display text-[24px] leading-[1.25] font-bold tracking-[-0.02em] tabular-nums xl:text-[26px]">{salesLabel}</p>
+                <p data-industry-amount className="font-display text-[24px] leading-tight font-bold tracking-[-0.02em] tabular-nums xl:text-[26px]">{salesLabel}</p>
               </div>
-              <img data-industry-chart src="/home/ind-grafico.svg" alt="" width={302} height={76} className="mx-auto h-auto w-full max-w-[302px]" />
+              <img data-industry-chart src="/home/ind-grafico.svg" alt="" width={302} height={76} className="mx-auto h-auto w-full max-w-75.5" />
             </div>
           </Card>
 
           <Card title="Servicios" text="Solicitudes, reservas y flujos que convierten el interés en acción.">
-            <div className="flex min-h-[52px] items-center justify-between gap-2 border-b border-border px-3.5 sm:px-4 xl:px-5">
+            <div className="flex min-h-13 items-center justify-between gap-2 border-b border-border px-3.5 sm:px-4 xl:px-5">
               <span className="flex min-w-0 items-center gap-2.5">
                 <Ico src="/home/ind-calendario.svg" size={23} />
                 <span className="font-display text-[14px] leading-tight font-semibold sm:text-[15px]">Reservar servicio</span>
@@ -153,7 +153,7 @@ export function Industries() {
             </div>
             <div className="grid flex-1 grid-cols-4 gap-1.5 p-2.5 sm:gap-2">
               {DAYS.map(([day, date]) => (
-                <div key={date} data-industry-item className={`flex min-h-[64px] min-w-0 flex-col items-center justify-center gap-1 rounded-[10px] ${date === "25" ? "bg-iris-pale text-accent" : "border border-border text-muted"}`}>
+                <div key={date} data-industry-item className={`flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-[10px] ${date === "25" ? "bg-iris-pale text-accent" : "border border-border text-muted"}`}>
                   <span className="text-[11px] leading-4 sm:text-[12px]">{day}</span>
                   <span className="font-display text-[19px] leading-6 font-bold">{date}</span>
                 </div>
@@ -165,15 +165,15 @@ export function Industries() {
             <ul role="list" className="grid flex-1 grid-rows-3 divide-y divide-border">
               {TASKS.map(([name, status, done]) => (
                 <li key={name} data-industry-item className="flex min-h-12 items-center gap-2 px-3.5 sm:gap-2.5 sm:px-4 xl:gap-3 xl:px-5">
-                  <span aria-hidden="true" className="relative size-[18px] shrink-0 rounded-[4px] border border-muted bg-surface">
+                  <span aria-hidden="true" className="relative size-4.5 shrink-0 rounded-sm border border-muted bg-surface">
                     {done && (
-                      <span data-industry-check className="absolute -inset-px grid place-items-center rounded-[4px] bg-accent">
+                      <span data-industry-check className="absolute -inset-px grid place-items-center rounded-sm bg-accent">
                         <img src="/home/ind-check.svg" alt="" width={16} height={16} />
                       </span>
                     )}
                   </span>
                   <span className="min-w-0 flex-1 font-display text-[14px] font-semibold sm:text-[15px]">{name}</span>
-                  <span className={`shrink-0 rounded-[8px] px-2 py-1 text-[12px] leading-4 font-medium xl:px-2.5 ${done ? "bg-[#e9f8eb] text-[#2e7545]" : "bg-soft text-muted"}`}>{status}</span>
+                  <span className={`shrink-0 rounded-lg px-2 py-1 text-[12px] leading-4 font-medium xl:px-2.5 ${done ? "bg-[#e9f8eb] text-[#2e7545]" : "bg-soft text-muted"}`}>{status}</span>
                 </li>
               ))}
             </ul>

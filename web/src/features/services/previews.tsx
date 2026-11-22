@@ -9,7 +9,7 @@ const selector = "inline-flex flex-wrap items-center rounded-lg bg-soft p-1";
 function Preview({ label, controls, children }: { label: string; controls?: ReactNode; children: ReactNode }) {
   return (
     <div className="min-w-0 rounded-[14px] border border-border bg-surface shadow-[0_12px_36px_-20px_rgba(17,19,24,0.22)]">
-      <div className="flex min-h-[68px] flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3 sm:px-6">
+      <div className="flex min-h-17 flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3 sm:px-6">
         <p className="flex items-center gap-2.5 text-[14px] font-semibold">
           <span aria-hidden="true" className="size-3 shrink-0 rounded-[3px] border border-muted/65 bg-soft" />
           {label}
@@ -40,8 +40,8 @@ export function WebPreview() {
         </div>
       )}
     >
-      <div className="service-demo-grid grid min-h-[342px] place-items-center rounded-b-[13px] p-3.5 sm:min-h-[388px] sm:p-7">
-        <div className={`@container w-full rounded-[10px] border border-border bg-surface shadow-[0_10px_28px_-20px_rgba(17,19,24,0.32)] motion-safe:transition-[max-width] motion-safe:duration-[480ms] motion-safe:ease-out ${mobile ? "max-w-[250px]" : "max-w-[640px]"}`}>
+      <div className="service-demo-grid grid min-h-85.5 place-items-center rounded-b-[13px] p-3.5 sm:min-h-97 sm:p-7">
+        <div className={`@container w-full rounded-[10px] border border-border bg-surface shadow-[0_10px_28px_-20px_rgba(17,19,24,0.32)] motion-safe:transition-[max-width] motion-safe:duration-480 motion-safe:ease-out ${mobile ? "max-w-62.5" : "max-w-160"}`}>
           <div className="relative flex min-h-12 flex-wrap items-center justify-between gap-2 border-b border-border px-3 sm:px-4">
             <p className="font-display text-[14px] font-bold tracking-tight">Estudio Linde<span className="text-iris">.</span></p>
             <button type="button" aria-expanded={menuOpen} aria-controls="sample-site-nav" onClick={() => setMenuOpen(!menuOpen)} className={`min-h-9 rounded-sm px-1 text-[12px] font-medium text-muted @min-[370px]:hidden ${focus}`}>
@@ -59,7 +59,7 @@ export function WebPreview() {
               <p className="font-display text-[clamp(1.3rem,3.05cqw,1.9rem)] leading-[1.12] font-semibold tracking-[-0.04em]">Arquitectura para habitar mejor.</p>
               <p className="mt-2 text-[12px] leading-relaxed text-muted">Diseño de viviendas y espacios de trabajo.</p>
             </div>
-            <div aria-hidden="true" className="relative grid min-h-[94px] place-items-center overflow-hidden rounded-md border border-border bg-soft @min-[370px]:min-h-[142px]">
+            <div aria-hidden="true" className="relative grid min-h-23.5 place-items-center overflow-hidden rounded-md border border-border bg-soft @min-[370px]:min-h-35.5">
               <div className="absolute inset-x-0 bottom-[23%] border-t border-border" />
               <div className="absolute bottom-[23%] flex h-[55%] w-[68%] items-end">
                 <span className="h-[72%] flex-1 border border-muted/35 bg-surface" />
@@ -108,14 +108,14 @@ export function SoftwarePreview() {
         </div>
       )}
     >
-      <div className="min-h-[300px] px-4 pb-5 sm:px-6">
+      <div className="min-h-75 px-4 pb-5 sm:px-6">
         <div className="flex justify-between gap-3 border-b border-border py-3 text-[12px] font-medium text-muted">
           <span>Tarea y equipo responsable</span>
           <span>Estado</span>
         </div>
         <ul role="list" className="divide-y divide-border">
           {visible.map(({ id, title, owner, done }) => (
-            <li key={id} className="flex min-h-[67px] items-center justify-between gap-3 py-3">
+            <li key={id} className="flex min-h-16.75 items-center justify-between gap-3 py-3">
               <div className="min-w-0">
                 <p className="text-[14px] leading-tight font-semibold">{title}</p>
                 <p className="mt-1 text-[12px] text-muted">{owner}</p>
@@ -208,7 +208,7 @@ export function AutomationPreview() {
               <li
                 key={label}
                 aria-current={active ? "step" : undefined}
-                className={`relative flex min-h-14 items-center gap-2.5 rounded-[10px] border bg-surface px-3 py-2.5 @min-[420px]:min-h-[103px] @min-[420px]:flex-col @min-[420px]:items-start @min-[420px]:justify-center last:after:hidden after:pointer-events-none after:absolute after:left-[25px] after:top-full after:h-[13px] after:w-px after:bg-border @min-[420px]:after:top-1/2 @min-[420px]:after:left-full @min-[420px]:after:h-px @min-[420px]:after:w-[13px] motion-safe:transition-colors motion-safe:duration-400 ${active ? "border-iris/60 bg-iris-pale/60" : "border-border"} ${complete ? "after:bg-iris/70" : ""}`}
+                className={`relative flex min-h-14 items-center gap-2.5 rounded-[10px] border bg-surface px-3 py-2.5 @min-[420px]:min-h-25.75 @min-[420px]:flex-col @min-[420px]:items-start @min-[420px]:justify-center last:after:hidden after:pointer-events-none after:absolute after:left-6.25 after:top-full after:h-3.25 after:w-px after:bg-border @min-[420px]:after:top-1/2 @min-[420px]:after:left-full @min-[420px]:after:h-px @min-[420px]:after:w-3.25 motion-safe:transition-colors motion-safe:duration-400 ${active ? "border-iris/60 bg-iris-pale/60" : "border-border"} ${complete ? "after:bg-iris/70" : ""}`}
               >
                 <span aria-hidden="true" className={`grid size-6 shrink-0 place-items-center rounded-md border text-[12px] font-semibold tabular-nums motion-safe:transition-colors motion-safe:duration-400 ${review ? "border-warning/35 bg-warning/10 text-warning" : complete ? "border-iris/25 bg-iris-pale text-iris" : "border-border bg-soft text-muted"}`}>
                   {review ? "!" : complete ? "✓" : skipped ? "–" : index + 1}
@@ -222,7 +222,7 @@ export function AutomationPreview() {
           })}
         </ol>
 
-        <div className="mt-5 flex min-h-[62px] items-center gap-3 border-t border-border pt-3 sm:mt-6">
+        <div className="mt-5 flex min-h-15.5 items-center gap-3 border-t border-border pt-3 sm:mt-6">
           <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${finished && needsReview ? "bg-warning" : stage >= 0 ? "bg-iris" : "bg-muted/55"}`} />
           <p role="status" className="text-[13px] leading-relaxed text-muted">
             {finished ? result : running ? `${FLOW[stage]} · Paso ${stage + 1} de ${FLOW.length}` : "A la espera de una solicitud."}
@@ -237,7 +237,7 @@ export function AutomationPreview() {
           onClick={run}
           className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-action px-4 text-[13px] font-semibold text-white hover:bg-graphite/90 aria-disabled:cursor-default aria-disabled:opacity-60 motion-safe:transition-colors ${focus}`}
         >
-          <span aria-hidden="true" className="ml-0.5 inline-block border-y-[4px] border-l-[6px] border-y-transparent border-l-current" />
+          <span aria-hidden="true" className="ml-0.5 inline-block border-y-4 border-l-[6px] border-y-transparent border-l-current" />
           {running ? "Ejecutando…" : finished ? "Volver a ejecutar" : "Ejecutar simulación"}
         </button>
       </div>

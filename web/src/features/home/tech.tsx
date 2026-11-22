@@ -104,7 +104,7 @@ export function Tech() {
 
   return (
     <section ref={sectionRef} id="stack" aria-labelledby="stack-title" className="tech-section relative isolate scroll-mt-24 overflow-hidden bg-surface">
-      <ScrollReveal className="relative mx-auto max-w-[760px] px-6 pt-16 lg:aspect-[1440/746.4] lg:max-w-[1440px] lg:p-0">
+      <ScrollReveal className="relative mx-auto max-w-190 px-6 pt-16 lg:aspect-[1440/746.4] lg:max-w-360 lg:p-0">
         <div aria-hidden="true" className="tech-distant-layer pointer-events-none absolute inset-0 hidden lg:block">
           {DISTANT_LOGOS.map(([slug, left, top, size]) => (
             <img
@@ -126,7 +126,7 @@ export function Tech() {
             La tecnología correcta.
             <span className="block text-muted">Para cada gran idea.</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-[680px] text-[16px] leading-[1.45] text-muted lg:mt-[clamp(14px,1.6vw,24px)] lg:text-[clamp(14px,1.18vw,17px)]">
+          <p className="mx-auto mt-5 max-w-170 text-[16px] leading-[1.45] text-muted lg:mt-[clamp(14px,1.6vw,24px)] lg:text-[clamp(14px,1.18vw,17px)]">
             Elegimos herramientas por lo que pueden resolver, no por su popularidad. Diseño, desarrollo y sistemas pensados para funcionar juntos.
           </p>
         </div>
@@ -153,7 +153,7 @@ export function Tech() {
                 aria-pressed={selected === name}
                 aria-controls="stack-detail"
                 data-active={active === name}
-                className="tech-button flex min-h-[76px] w-full items-center justify-center rounded-xl px-1 py-1.5 text-center text-[11px] font-medium leading-4 sm:text-xs lg:w-[92px]"
+                className="tech-button flex min-h-19 w-full items-center justify-center rounded-xl px-1 py-1.5 text-center text-[11px] font-medium leading-4 sm:text-xs lg:w-23"
                 onPointerEnter={(event) => {
                   if (event.pointerType === "mouse") setHovered(name);
                 }}
@@ -189,7 +189,7 @@ export function Tech() {
           ))}
         </ul>
 
-        <div id="stack-detail" role="status" aria-atomic="true" className="relative mx-auto mt-5 grid min-h-[76px] max-w-[420px] place-items-center text-center lg:absolute lg:inset-x-[28%] lg:top-[73.5%] lg:mt-0 lg:min-h-[64px] lg:max-w-none">
+        <div id="stack-detail" role="status" aria-atomic="true" className="relative mx-auto mt-5 grid min-h-19 max-w-105 place-items-center text-center lg:absolute lg:inset-x-[28%] lg:top-[73.5%] lg:mt-0 lg:min-h-16 lg:max-w-none">
           {technology && (
             <p key={technology[0]} className="tech-detail">
               <strong className="block font-display text-sm font-semibold text-iris">{technology[0]}</strong>

@@ -58,7 +58,7 @@ export default async function Page({ searchParams }: PageProps<"/admin/proyectos
                   const client = Array.isArray(p.clients) ? p.clients[0] : p.clients;
                   const d = p.due_at && !DONE.includes(p.status) ? daysUntil(p.due_at, now) : null;
                   return (
-                    <tr key={p.id} className="hover:bg-foreground/[0.03]">
+                    <tr key={p.id} className="hover:bg-foreground/3">
                       <td className={`${td} max-w-xs`}>
                         <Link href={`/admin/proyectos/${p.id}`} className="block truncate font-medium hover:underline">{p.name}</Link>
                         <span className="block truncate text-muted">{client?.name ?? "—"}</span>
