@@ -35,10 +35,10 @@ export function Hero() {
             Diseño, desarrollo y tecnología a medida para convertir ideas en productos reales.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link href="/#contacto" className="inline-flex h-11 items-center gap-2.5 rounded-full bg-action pl-5 pr-4.5 font-display text-[15px] tracking-[-0.027em] text-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">
+            <Link href="/#contacto" className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-action pl-5 pr-4.5 font-display text-[15px] tracking-[-0.027em] text-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">
               Hablemos de tu proyecto
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/home/arrow-ne.svg" alt="" width={16} height={16} />
+              <img src="/home/arrow-ne.svg" alt="" width={16} height={16} className="kv-arrow kv-arrow-ne" />
             </Link>
             <Link href="/#servicios" className="inline-flex h-11 items-center rounded-full border border-border bg-surface px-4.75 font-display text-[15px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">
               Explorar servicios

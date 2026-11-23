@@ -57,7 +57,7 @@ export function ServicesPage() {
           title="Servicios digitales"
           lead="Presenta tu negocio, ordena tu operación o reduce tareas manuales."
         />
-        <ButtonLink href="/contacto" secondary>Necesito orientación <span aria-hidden="true">↗</span></ButtonLink>
+        <ButtonLink href="/contacto" secondary>Necesito orientación <span aria-hidden="true" className="kv-arrow kv-arrow-ne">↗</span></ButtonLink>
       </div>
 
       <ul role="list" className="mt-9 divide-y divide-border border-y border-border sm:mt-12">
@@ -79,7 +79,7 @@ export function ServicesPage() {
                 <p className="mt-2 hidden text-[13px] leading-relaxed text-muted lg:block">{service.examples}</p>
               </div>
               <span aria-hidden="true" className="flex items-center gap-2 text-[14px] font-semibold text-iris">
-                <span className="hidden sm:inline">Explorar</span> <span className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-0.5">↗</span>
+                <span className="hidden sm:inline">Explorar</span> <span className="kv-arrow kv-arrow-ne">↗</span>
               </span>
             </Link>
           </li>
@@ -98,14 +98,14 @@ export function ServicePage({ service }: { service: Service }) {
   return (
     <PageFrame>
       <nav aria-label="Ruta de navegación">
-        <Link href="/servicios" className={`inline-flex min-h-10 items-center gap-2 rounded-sm text-[14px] font-semibold text-muted hover:text-iris ${linkFocus}`}>
-          <span aria-hidden="true">←</span> Todos los servicios
+        <Link href="/servicios" className={`group inline-flex min-h-10 items-center gap-2 rounded-sm text-[14px] font-semibold text-muted hover:text-iris ${linkFocus}`}>
+          <span aria-hidden="true" className="kv-arrow kv-arrow-w">←</span> Todos los servicios
         </Link>
       </nav>
 
       <div className="mt-5 grid items-center gap-8 lg:mt-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-[clamp(32px,4vw,64px)]">
         <PageIntro title={service.title} lead={service.intro}>
-          <ButtonLink href={contact}>{service.action} <span aria-hidden="true">↗</span></ButtonLink>
+          <ButtonLink href={contact}>{service.action} <span aria-hidden="true" className="kv-arrow kv-arrow-ne">↗</span></ButtonLink>
         </PageIntro>
         <div aria-hidden="true" className="service-visual-frame relative aspect-3/2 w-full min-w-0">
           <Image src={service.image.src} alt="" fill priority sizes="(min-width: 1024px) 600px, 100vw" className="object-contain" />
@@ -180,7 +180,7 @@ export function ServicePage({ service }: { service: Service }) {
           <h3 id="service-scope" className="mt-3 font-display text-[26px] leading-tight font-semibold tracking-[-0.03em]">Qué incluye y qué no.</h3>
           <p className="mt-3 text-[15px] leading-relaxed text-white/70 sm:text-[16px]">{service.scope}</p>
           <Link href={contact} className="mt-7 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-white px-5 text-[14px] font-semibold text-graphite hover:bg-iris-pale focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris-soft motion-safe:transition-colors motion-safe:duration-250">
-            {service.action} <span aria-hidden="true">↗</span>
+            {service.action} <span aria-hidden="true" className="kv-arrow kv-arrow-ne">↗</span>
           </Link>
         </aside>
       </section>
@@ -190,8 +190,8 @@ export function ServicePage({ service }: { service: Service }) {
         <ul role="list" className="flex flex-wrap gap-x-5 gap-y-1">
           {related.map((item) => (
             <li key={item.slug}>
-              <Link href={serviceHref(item)} className={`inline-flex min-h-11 items-center gap-2 rounded-sm text-[14px] font-medium text-iris underline-offset-4 hover:underline ${linkFocus}`}>
-                {item.title}<span aria-hidden="true">↗</span>
+              <Link href={serviceHref(item)} className={`group inline-flex min-h-11 items-center gap-2 rounded-sm text-[14px] font-medium text-iris underline-offset-4 hover:underline ${linkFocus}`}>
+                {item.title}<span aria-hidden="true" className="kv-arrow kv-arrow-ne">↗</span>
               </Link>
             </li>
           ))}

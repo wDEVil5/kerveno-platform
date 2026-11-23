@@ -158,8 +158,8 @@ function ServiceContent({ service }: { service: (typeof SERVICES)[number] }) {
           ))}
         </ul>
         <div className="mt-8 flex flex-wrap gap-3.5">
-          <Link href={service.cta[1]} className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-action px-5 font-display text-[14px] text-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">
-            {service.cta[0]} <img src="/home/arrow-ne.svg" alt="" width={16} height={16} className="shrink-0 brightness-0 invert" />
+          <Link href={service.cta[1]} className="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-action px-5 font-display text-[14px] text-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">
+            {service.cta[0]} <img src="/home/arrow-ne.svg" alt="" width={16} height={16} className="shrink-0 brightness-0 invert kv-arrow kv-arrow-ne" />
           </Link>
           <Link href="/#proyectos" className="inline-flex min-h-12 items-center rounded-full border border-border bg-surface px-5 font-display text-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">
             Ver proyectos

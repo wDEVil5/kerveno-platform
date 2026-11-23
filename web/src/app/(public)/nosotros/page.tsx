@@ -74,7 +74,7 @@ export default function Page() {
       </section>
 
       <div className="mt-8">
-        <ButtonLink href="/contacto">Cuéntanos tu proyecto <span aria-hidden="true">↗</span></ButtonLink>
+        <ButtonLink href="/contacto">Cuéntanos tu proyecto <span aria-hidden="true" className="kv-arrow kv-arrow-ne">↗</span></ButtonLink>
       </div>
     </PageFrame>
   );

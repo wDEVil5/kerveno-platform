@@ -35,7 +35,7 @@ export function ButtonLink({ href, children, secondary = false }: { href: string
   return (
     <Link
       href={href}
-      className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border px-5 py-2.5 text-[14px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris motion-safe:transition-colors motion-safe:duration-250 ${
+      className={`group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border px-5 py-2.5 text-[14px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris motion-safe:transition-colors motion-safe:duration-250 ${
         secondary ? "border-border bg-surface text-foreground hover:bg-soft" : "border-transparent bg-action text-white hover:bg-graphite/90"
       }`}
     >
