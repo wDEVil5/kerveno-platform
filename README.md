@@ -114,6 +114,9 @@ El sitio es una app Next.js estándar; funciona en Vercel o en cualquier hosting
    | `SUPABASE_SECRET_KEY` | Solo servidor; nunca con prefijo `NEXT_PUBLIC_` |
    | `NEXT_PUBLIC_SITE_URL` | URL pública canónica (sitemap, Open Graph) |
    | `NEXT_PUBLIC_CONTACT_EMAIL` | Opcional; correo para solicitudes de privacidad |
+   | `BREVO_API_KEY` | Opcional; API key de Brevo, solo servidor. Sin ella no se envían avisos |
+   | `BREVO_SENDER_EMAIL` / `BREVO_SENDER_NAME` | Remitente verificado en Brevo (y nombre visible) |
+   | `LEAD_NOTIFY_EMAIL` | Quién recibe el aviso de cada solicitud nueva |
 
 4. **Build:** directorio raíz `web`, comando `npm run build`.
 5. Configura la URL del sitio en *Authentication → URL Configuration* de Supabase.
@@ -152,7 +155,7 @@ La versión de la CLI de Supabase está fijada (3.2.0) a propósito: en otras ve
 - [x] Contenido del sitio público (pendiente de revisión legal y de casos reales)
 - [x] Panel de administración
 - [x] Cotizaciones y proyectos
-- [ ] Notificación por correo al recibir una solicitud
+- [ ] Notificación por correo al recibir una solicitud (código con Brevo listo; falta configurar cuenta y variables)
 - [x] Integración continua (CI) y migraciones automáticas
 - [ ] Pruebas e2e
 - [ ] Despliegue en producción
