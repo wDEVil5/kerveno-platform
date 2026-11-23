@@ -288,3 +288,20 @@ body {
   from { opacity: 0.55; transform: translateY(3px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Flechas de enlaces y botones: se desplazan un poco hacia donde apuntan al pasar el cursor o enfocar el enlace.
+   El elemento interactivo lleva la clase `group` y la flecha `kv-arrow` + su dirección (ne, e, w, n). */
+.kv-arrow {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kv-arrow {
+    transition: translate 300ms ease-out;
+  }
+
+  .group:is(:hover, :focus-visible) .kv-arrow-ne { translate: 2px -2px; }
+  .group:is(:hover, :focus-visible) .kv-arrow-e { translate: 3px 0; }
+  .group:is(:hover, :focus-visible) .kv-arrow-w { translate: -3px 0; }
+  .group:is(:hover, :focus-visible) .kv-arrow-n { translate: 0 -3px; }
+}

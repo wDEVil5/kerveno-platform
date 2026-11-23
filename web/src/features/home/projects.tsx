@@ -67,7 +67,7 @@ export function ProjectCard({ project, archive = false, onOpen }: { project: Por
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-display text-[14px] font-semibold transition-colors after:absolute after:inset-0 after:rounded-[22px] after:content-[''] group-hover:text-iris focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-iris motion-reduce:transition-none"
           >
             {project.kind === "concept" ? "Ver concepto" : "Ver proyecto"}{" "}
-            <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75" />
+            <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75 kv-arrow kv-arrow-ne" />
           </button>
         </div>
       </div>
@@ -82,8 +82,8 @@ export function ProjectDetail({ project, animate = true, stacked = false }: { pr
             <ProjectVisual project={project} />
             <p className="mt-4 max-w-105 text-[15px] leading-relaxed text-muted">{project.summary}</p>
             {project.kind === "client" && project.website && (
-              <a href={project.website} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-iris focus-visible:outline-2 focus-visible:outline-iris">
-                Ver sitio publicado <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75" />
+              <a href={project.website} className="group mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-iris focus-visible:outline-2 focus-visible:outline-iris">
+                Ver sitio publicado <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75 kv-arrow kv-arrow-ne" />
               </a>
             )}
           </div>
@@ -259,8 +259,8 @@ export function Projects({ projects, archive = false, hasMore = false }: {
         </ul>
         {hasMore && (
           <div className="mt-8 flex justify-center">
-            <Link href="/proyectos" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-iris">
-              Ver portafolio completo <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75" />
+            <Link href="/proyectos" className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-iris">
+              Ver portafolio completo <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75 kv-arrow kv-arrow-ne" />
             </Link>
           </div>
         )}

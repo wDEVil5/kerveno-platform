@@ -37,11 +37,11 @@ export function LegalDocument({ title, lead, sections, related }: {
           ))}
 
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-1">
-            <Link href={related.href} className="inline-flex min-h-11 items-center gap-2 rounded-sm text-[14px] font-semibold text-iris underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-iris">
-              {related.label} <span aria-hidden="true">↗</span>
+            <Link href={related.href} className="group inline-flex min-h-11 items-center gap-2 rounded-sm text-[14px] font-semibold text-iris underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-iris">
+              {related.label} <span aria-hidden="true" className="kv-arrow kv-arrow-ne">↗</span>
             </Link>
-            <a href="#indice-del-documento" className="inline-flex min-h-11 items-center gap-2 rounded-sm text-[14px] font-semibold text-muted underline-offset-4 hover:text-iris hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-iris lg:hidden">
-              Volver al índice <span aria-hidden="true">↑</span>
+            <a href="#indice-del-documento" className="group inline-flex min-h-11 items-center gap-2 rounded-sm text-[14px] font-semibold text-muted underline-offset-4 hover:text-iris hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-iris lg:hidden">
+              Volver al índice <span aria-hidden="true" className="kv-arrow kv-arrow-n">↑</span>
             </a>
           </div>
         </article>

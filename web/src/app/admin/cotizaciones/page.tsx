@@ -92,9 +92,9 @@ export default async function Page({ searchParams }: PageProps<"/admin/cotizacio
 
       {pages > 1 && (
         <nav aria-label="Paginación" className="mt-4 flex items-center gap-4 text-sm">
-          {page > 1 && <Link href={href(tab.key, page - 1)} className="underline">← Anterior</Link>}
+          {page > 1 && <Link href={href(tab.key, page - 1)} className="group underline"><span aria-hidden="true" className="kv-arrow kv-arrow-w">←</span> Anterior</Link>}
           <span className="text-muted">Página {page} de {pages}</span>
-          {page < pages && <Link href={href(tab.key, page + 1)} className="underline">Siguiente →</Link>}
+          {page < pages && <Link href={href(tab.key, page + 1)} className="group underline">Siguiente <span aria-hidden="true" className="kv-arrow kv-arrow-e">→</span></Link>}
         </nav>
       )}
     </main>

@@ -2,7 +2,9 @@
 
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { POLICY_VERSION } from "@/features/legal/policy";
+import { notifyNewLead } from "@/features/notifications/brevo";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { validateLead, type LeadFormState } from "./validation";
 
@@ -41,7 +43,7 @@ export async function submitLead(_prev: LeadFormState, formData: FormData): Prom
   if (!parsed.ok) return { status: "error", errors: parsed.errors, values: raw };
 
   const d = parsed.data;
-  const { error } = await createAdminClient().rpc("create_lead", {
+  const { data: leadId, error } = await createAdminClient().rpc("create_lead", {
     p_name: d.name,
     p_email: d.email,
     p_phone: d.phone,
@@ -59,5 +61,7 @@ export async function submitLead(_prev: LeadFormState, formData: FormData): Prom
     console.error("create_lead falló", error.code); // sin PII
     return { status: "error", message: SEND_ERROR, values: raw };
   }
+  // Después de responder: el aviso por correo nunca retrasa ni rompe el envío del formulario.
+  if (typeof leadId === "string") after(() => notifyNewLead(leadId, d.name));
   return { status: "success" };
 }

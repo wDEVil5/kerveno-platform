@@ -144,8 +144,8 @@ export function Faq() {
                   ))}
                 </ul>
 
-                <Link href="/#contacto" className="justify-self-start rounded-sm text-[14px] leading-relaxed font-semibold text-iris transition-colors duration-300 hover:text-graphite focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-iris motion-reduce:transition-none lg:col-start-1 lg:row-start-2 lg:self-start">
-                  ¿Tienes otra pregunta? Escríbenos <span aria-hidden="true" className="ml-1">→</span>
+                <Link href="/#contacto" className="group justify-self-start rounded-sm text-[14px] leading-relaxed font-semibold text-iris transition-colors duration-300 hover:text-graphite focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-iris motion-reduce:transition-none lg:col-start-1 lg:row-start-2 lg:self-start">
+                  ¿Tienes otra pregunta? Escríbenos <span aria-hidden="true" className="ml-1 kv-arrow kv-arrow-e">→</span>
                 </Link>
               </div>
             )}

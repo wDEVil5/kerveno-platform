@@ -143,15 +143,15 @@ export function Contact() {
                 {errors.consent_contact && <p id="consent_contact-error" className="mt-1.5 text-[13px] text-red-700">{errors.consent_contact}</p>}
               </div>
 
-              <button type="submit" disabled={pending} className="flex min-h-13 w-full items-center justify-between gap-4 rounded-full bg-graphite px-5 text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-graphite/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris disabled:opacity-60 motion-reduce:transition-none sm:w-auto sm:justify-self-center">
+              <button type="submit" disabled={pending} className="group flex min-h-13 w-full items-center justify-between gap-4 rounded-full bg-graphite px-5 text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-graphite/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris disabled:opacity-60 motion-reduce:transition-none sm:w-auto sm:justify-self-center">
                 {pending ? "Enviando…" : "Iniciar conversación"}
-                <img src="/home/flecha-lavanda.svg" alt="" width={19} height={19} className="shrink-0" />
+                <img src="/home/flecha-lavanda.svg" alt="" width={19} height={19} className="shrink-0 kv-arrow kv-arrow-e" />
               </button>
 
               <p className="text-center text-[13px] leading-relaxed text-muted">
                 ¿Ya tienes un proyecto definido?{" "}
-                <Link href="/contacto" className="inline-block rounded-sm font-semibold text-iris transition-colors duration-300 hover:text-graphite hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris motion-reduce:transition-none">
-                  Cuéntanos más <span aria-hidden="true" className="ml-0.5">→</span>
+                <Link href="/contacto" className="group inline-block rounded-sm font-semibold text-iris transition-colors duration-300 hover:text-graphite hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris motion-reduce:transition-none">
+                  Cuéntanos más <span aria-hidden="true" className="ml-0.5 kv-arrow kv-arrow-e">→</span>
                 </Link>
               </p>
             </form>

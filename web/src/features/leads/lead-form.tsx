@@ -181,8 +181,8 @@ export function LeadForm({ defaultObjective }: { defaultObjective?: string }) {
       <div aria-hidden="true" className="sr-only">
         <label>No completar<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
-      <button type="submit" disabled={pending} className="mt-3 flex min-h-13 w-full items-center justify-between gap-4 rounded-full bg-graphite px-5 text-[14px] font-semibold text-white hover:bg-graphite/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris disabled:opacity-60 motion-safe:transition-colors motion-safe:duration-300">
-        {pending ? "Enviando…" : "Enviar solicitud"}<span aria-hidden="true" className="text-[17px]">↗</span>
+      <button type="submit" disabled={pending} className="group mt-3 flex min-h-13 w-full items-center justify-between gap-4 rounded-full bg-graphite px-5 text-[14px] font-semibold text-white hover:bg-graphite/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris disabled:opacity-60 motion-safe:transition-colors motion-safe:duration-300">
+        {pending ? "Enviando…" : "Enviar solicitud"}<span aria-hidden="true" className="text-[17px] kv-arrow kv-arrow-ne">↗</span>
       </button>
     </form>
   );
