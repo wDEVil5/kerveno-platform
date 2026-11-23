@@ -1,0 +1,274 @@
+.manifesto-visual-illustration {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 580px;
+  margin-inline: auto;
+}
+
+.manifesto-visual-scene {
+  position: relative;
+  isolation: isolate;
+  display: flow-root;
+  padding-bottom: 2cqw;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 10cqw), rgb(0 0 0 / 96%) calc(100% - 7cqw), rgb(0 0 0 / 55%) calc(100% - 3cqw), transparent 100%);
+}
+
+.manifesto-visual-request,
+.manifesto-visual-workspace {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--kv-border);
+  border-radius: 2.8cqw;
+  background: var(--kv-surface);
+}
+
+.manifesto-visual-request {
+  margin: 11cqw 0 0 1cqw;
+  overflow: visible;
+  width: 72cqw;
+  color: var(--kv-gray);
+}
+
+.manifesto-visual-brandBadge {
+  position: absolute;
+  top: -7cqw;
+  left: 5cqw;
+  display: grid;
+  place-items: center;
+  width: 14cqw;
+  height: 14cqw;
+  padding: 3cqw;
+  border: 1px solid var(--kv-border);
+  border-radius: 3cqw;
+  background: var(--kv-surface);
+  box-shadow: 0 8px 20px -7px rgb(17 19 24 / 17%), 0 2px 4px rgb(17 19 24 / 4%);
+  transform: rotate(-6deg);
+}
+
+.manifesto-visual-windowHeader {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  min-height: 11cqw;
+  padding: 2cqw 4cqw;
+  border-bottom: 1px solid var(--kv-border);
+  font-size: 2.6cqw;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.manifesto-visual-request > .manifesto-visual-windowHeader {
+  padding-left: 23cqw;
+}
+
+.manifesto-visual-requestBody {
+  padding: 5cqw;
+}
+
+.manifesto-visual-requestTitle,
+.manifesto-visual-workspaceTitle {
+  font-family: var(--font-manrope), sans-serif;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+}
+
+.manifesto-visual-requestTitle {
+  font-size: 4.4cqw;
+}
+
+.manifesto-visual-requestText {
+  margin-top: 4cqw;
+  font-size: 3cqw;
+  line-height: 1.6;
+}
+
+.manifesto-visual-documentLines {
+  display: grid;
+  gap: 2.5cqw;
+  width: 43%;
+  margin-top: 5cqw;
+}
+
+.manifesto-visual-documentLines span {
+  height: 1cqw;
+  border-radius: 1cqw;
+  background: var(--kv-soft);
+}
+
+.manifesto-visual-documentLines span:last-child {
+  width: 60%;
+}
+
+.manifesto-visual-workspace {
+  /* Overlap only the decorative lines, after the request text in normal flow. */
+  margin: -13cqw 1cqw 0 auto;
+  width: 73cqw;
+  min-height: 70cqw;
+  box-shadow: -2cqw 2cqw 7cqw -3cqw rgb(17 19 24 / 10%);
+}
+
+.manifesto-visual-mark {
+  width: 100%;
+  height: auto;
+}
+
+.manifesto-visual-workspaceBody {
+  padding: 4cqw 5cqw 7cqw;
+}
+
+.manifesto-visual-workspaceTitle {
+  font-size: 5.6cqw;
+}
+
+.manifesto-visual-tasks {
+  display: grid;
+  margin-top: 3cqw;
+}
+
+.manifesto-visual-task {
+  display: flex;
+  align-items: center;
+  gap: 2.8cqw;
+  padding-block: 2.5cqw;
+}
+
+.manifesto-visual-task + .manifesto-visual-task {
+  border-top: 1px solid var(--kv-border);
+}
+
+.manifesto-visual-done,
+.manifesto-visual-pending {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 4.8cqw;
+  height: 4.8cqw;
+  border: 1px solid var(--kv-border);
+  border-radius: 50%;
+}
+
+.manifesto-visual-done {
+  color: var(--kv-iris);
+  border-color: color-mix(in srgb, var(--kv-iris) 22%, transparent);
+  background: color-mix(in srgb, var(--kv-iris-pale) 65%, transparent);
+}
+
+.manifesto-visual-check {
+  width: 2cqw;
+  height: 1.1cqw;
+  margin-top: -0.5cqw;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.manifesto-visual-taskTitle {
+  font-size: 3cqw;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.manifesto-visual-team {
+  margin-top: 0.4cqw;
+  color: var(--kv-gray);
+  font-size: 2.4cqw;
+}
+
+@container (max-width: 380px) {
+  .manifesto-visual-request {
+    margin-top: 40px;
+    width: 85cqw;
+  }
+  .manifesto-visual-brandBadge {
+    top: -28px;
+    left: 18px;
+    width: 56px;
+    height: 56px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .manifesto-visual-request > .manifesto-visual-windowHeader {
+    padding-left: 88px;
+  }
+  .manifesto-visual-windowHeader {
+    min-height: 44px;
+    padding: 10px 14px;
+    gap: 8px;
+    font-size: 11px;
+  }
+  .manifesto-visual-requestBody {
+    padding: 18px;
+  }
+  .manifesto-visual-requestTitle {
+    font-size: 19px;
+  }
+  .manifesto-visual-requestText {
+    font-size: 12px;
+  }
+  .manifesto-visual-workspace {
+    width: 88cqw;
+    min-height: 330px;
+  }
+  .manifesto-visual-workspaceBody {
+    padding: 18px 16px 32px;
+  }
+  .manifesto-visual-workspaceTitle {
+    font-size: 24px;
+  }
+  .manifesto-visual-task {
+    gap: 10px;
+    padding-block: 11px;
+  }
+  .manifesto-visual-done,
+  .manifesto-visual-pending {
+    width: 20px;
+    height: 20px;
+  }
+  .manifesto-visual-check {
+    width: 8px;
+    height: 4px;
+    margin-top: -2px;
+  }
+  .manifesto-visual-taskTitle {
+    font-size: 12px;
+  }
+  .manifesto-visual-team {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-scroll-reveal="shown"] .manifesto-visual-workspace {
+    animation: manifesto-assemble 1100ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  }
+
+  [data-scroll-reveal="shown"] .manifesto-visual-check {
+    animation: manifesto-confirm 650ms ease-out 750ms both;
+  }
+
+  [data-scroll-reveal="shown"] .manifesto-visual-task:nth-child(2) .manifesto-visual-check {
+    animation-delay: 1150ms;
+  }
+}
+
+@keyframes manifesto-assemble {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes manifesto-confirm {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
