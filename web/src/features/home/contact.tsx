@@ -150,7 +150,7 @@ export function Contact() {
 
               <p className="text-center text-[13px] leading-relaxed text-muted">
                 ¿Ya tienes un proyecto definido?{" "}
-                <Link href="/contacto" className="group inline-block rounded-sm font-semibold text-iris transition-colors duration-300 hover:text-graphite hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris motion-reduce:transition-none">
+                <Link href="/contacto" className="group inline-flex min-h-11 items-center rounded-sm font-semibold text-iris transition-colors duration-300 hover:text-graphite hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris motion-reduce:transition-none">
                   Cuéntanos más <span aria-hidden="true" className="ml-0.5 kv-arrow kv-arrow-e">→</span>
                 </Link>
               </p>

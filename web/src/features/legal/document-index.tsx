@@ -40,7 +40,7 @@ export function DocumentIndex({ sections }: { sections: readonly SectionLink[] }
           <a
             href={`#${id}`}
             aria-current={current === id ? "location" : undefined}
-            className="block rounded-lg px-3 py-2.5 text-[14px] leading-snug text-muted hover:bg-iris-pale/45 hover:text-iris focus-visible:outline-2 focus-visible:outline-iris aria-[current=location]:bg-iris-pale/70 aria-[current=location]:font-semibold aria-[current=location]:text-iris"
+            className="flex min-h-11 items-center rounded-lg px-3 py-2.5 text-[14px] leading-snug text-muted hover:bg-iris-pale/45 hover:text-iris focus-visible:outline-2 focus-visible:outline-iris aria-[current=location]:bg-iris-pale/70 aria-[current=location]:font-semibold aria-[current=location]:text-iris"
           >
             {title}
           </a>

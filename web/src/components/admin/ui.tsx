@@ -2,11 +2,11 @@ import Link from "next/link";
 
 // ───────── estilos compartidos (una sola fuente para todo el panel) ─────────
 export const field =
-  "w-full rounded-kv-sm border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent";
+  "min-h-11 w-full rounded-kv-sm border border-border bg-surface px-3 py-2 text-base text-foreground md:min-h-0 md:text-sm placeholder:text-muted focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent";
 export const btn =
-  "inline-flex items-center justify-center rounded-kv-sm border border-border px-3.5 py-2 text-sm font-medium hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center rounded-kv-sm border border-border px-3.5 py-2 text-sm md:min-h-0 font-medium hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50";
 export const btnPrimary =
-  "inline-flex items-center justify-center rounded-kv-sm bg-action px-3.5 py-2 text-sm font-medium text-surface hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center rounded-kv-sm bg-action px-3.5 py-2 text-sm md:min-h-0 font-medium text-surface hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50";
 export const card = "rounded-kv-md border border-border bg-surface";
 export const th = "px-4 py-2.5 text-xs font-medium text-muted";
 export const td = "px-4 py-3";

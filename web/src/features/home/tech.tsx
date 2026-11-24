@@ -153,7 +153,7 @@ export function Tech() {
                 aria-pressed={selected === name}
                 aria-controls="stack-detail"
                 data-active={active === name}
-                className="tech-button flex min-h-19 w-full items-center justify-center rounded-xl px-1 py-1.5 text-center text-[11px] font-medium leading-4 sm:text-xs lg:w-23"
+                className="tech-button flex min-h-19 w-full items-center justify-center rounded-xl px-1 py-1.5 text-center text-xs font-medium leading-4 lg:w-23"
                 onPointerEnter={(event) => {
                   if (event.pointerType === "mouse") setHovered(name);
                 }}
@@ -184,7 +184,7 @@ export function Tech() {
             <li key={title} className="flex flex-col items-center gap-1.5 px-1">
               <Ico src={icon} size={19} />
               <span className="font-display text-[13px] font-semibold leading-4">{title}</span>
-              <span className="text-[11px] leading-[1.35] text-muted">{description}</span>
+              <span className="text-xs leading-[1.35] text-muted">{description}</span>
             </li>
           ))}
         </ul>
@@ -199,7 +199,7 @@ export function Tech() {
         </div>
       </ScrollReveal>
 
-      <p className="mx-auto px-6 pb-12 pt-5 text-center text-[11.5px] leading-4 text-muted lg:pb-16 lg:pt-0">
+      <p className="mx-auto px-6 pb-12 pt-5 text-center text-xs leading-4 text-muted lg:pb-16 lg:pt-0">
         Tecnologías de referencia, no alianzas ni certificaciones oficiales
       </p>
     </section>
