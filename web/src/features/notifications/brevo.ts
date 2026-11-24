@@ -1,8 +1,8 @@
 import "server-only";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 import { deliver } from "./deliver";
 import type { Email } from "./payload";
-import { newLeadEmail } from "./templates";
+import { leadAckEmail, newLeadEmail } from "./templates";
 
 // Sin API key o sin remitente el envío se omite: el sitio funciona igual (útil en local y en el CI).
 function config() {
@@ -25,4 +25,11 @@ export async function sendEmail(mail: Email): Promise<boolean> {
 export async function notifyNewLead(leadId: string, name: string) {
   const to = process.env.LEAD_NOTIFY_EMAIL;
   if (to) await sendEmail(newLeadEmail(to, leadId, name, SITE_URL));
+}
+
+// Acuse de recibo a quien envió el formulario. Apagado por defecto (LEAD_ACK_ENABLED=true lo activa): el correo de esa
+// persona pasa por Brevo, así que antes hay que reflejarlo en el aviso de privacidad. Las respuestas llegan a CONTACT_EMAIL.
+export async function acknowledgeLead(email: string, name: string) {
+  if (process.env.LEAD_ACK_ENABLED !== "true") return;
+  await sendEmail(leadAckEmail(email, name, SITE_URL, new Date(), CONTACT_EMAIL ?? undefined));
 }
