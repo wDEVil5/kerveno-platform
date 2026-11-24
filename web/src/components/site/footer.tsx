@@ -24,7 +24,7 @@ export function SiteFooter() {
                 <ul role="list">
                   {links.map(([label, href]) => (
                     <li key={label}>
-                      <Link href={href} className="inline-flex min-h-9 w-fit items-center rounded-sm text-[14px] leading-snug text-muted underline-offset-3 hover:text-iris hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">{label}</Link>
+                      <Link href={href} className="inline-flex min-h-11 w-fit items-center rounded-sm text-[14px] leading-snug text-muted underline-offset-3 hover:text-iris hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">{label}</Link>
                     </li>
                   ))}
                 </ul>

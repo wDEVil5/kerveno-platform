@@ -28,7 +28,7 @@ export function Hero() {
       </div>
       <div className="relative mx-auto grid w-full max-w-360 flex-1 items-center gap-10 px-6 py-16 lg:grid-cols-[480px_1fr_312px] lg:gap-0 lg:px-21 lg:py-20">
         <div className="relative z-10">
-          <h1 className="font-display text-[40px] font-medium leading-[1.12] tracking-[-0.02em] sm:text-[48px] sm:leading-13.5">
+          <h1 className="text-balance font-display text-[40px] font-medium leading-[1.12] tracking-[-0.02em] sm:text-[48px] sm:leading-13.5">
             Soluciones digitales que hacen crecer<span className="block text-muted">tu negocio.</span>
           </h1>
           <p className="mt-8 max-w-105 text-[17.5px] leading-5.75 tracking-[-0.02em] text-muted">
