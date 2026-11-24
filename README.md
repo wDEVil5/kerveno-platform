@@ -116,7 +116,7 @@ El sitio es una app Next.js estándar; funciona en Vercel o en cualquier hosting
    | `NEXT_PUBLIC_CONTACT_EMAIL` | Opcional; correo para solicitudes de privacidad |
    | `BREVO_API_KEY` | Opcional; API key de Brevo, solo servidor. Sin ella no se envían avisos |
    | `BREVO_SENDER_EMAIL` / `BREVO_SENDER_NAME` | Remitente verificado en Brevo (y nombre visible) |
-   | `LEAD_NOTIFY_EMAIL` | Quién recibe el aviso de cada solicitud nueva |
+   | `LEAD_NOTIFY_EMAIL` | Quién recibe el aviso de cada solicitud nueva. Para probar la configuración: `npm run email:test` (desde `web/`); `npm run email:preview` previsualiza las plantillas |
 
 4. **Build:** directorio raíz `web`, comando `npm run build`.
 5. Configura la URL del sitio en *Authentication → URL Configuration* de Supabase.
