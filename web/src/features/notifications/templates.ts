@@ -147,3 +147,36 @@ export function newLeadEmail(to: string, leadId: string, name: string, siteUrl: 
     ].join("\n"),
   };
 }
+
+// Acuse de recibo para quien envía el formulario. Solo usa lo que esa persona escribió (su nombre de pila) y no promete plazos.
+export function leadAckEmail(to: string, name: string, siteUrl: string, receivedAt = new Date(), replyTo?: string): Email {
+  const base = siteUrl.replace(/\/$/, "");
+  const first = name.replace(/\s+/g, " ").trim().split(" ")[0].slice(0, 40);
+  const title = "Recibimos tu solicitud";
+  const paragraph = `Hola ${first}, gracias por escribirnos. Revisaremos tu solicitud y te responderemos a este correo para acordar el siguiente paso.`;
+  const details = [
+    ["Siguiente paso", "Te escribimos a este correo"],
+    ["Recibida", when(receivedAt)],
+  ] as const;
+  const footerNote = "Recibes este correo porque alguien envió una solicitud en nuestro sitio con esta dirección. Si no fuiste tú, puedes ignorarlo: no se hará nada más.";
+  const servicios = `${base}/servicios`;
+  const privacidad = `${base}/privacidad`;
+  return {
+    to,
+    subject: title,
+    tag: "lead-acuse",
+    ...(replyTo && { replyTo }),
+    html: layout({
+      preheader: "Tu solicitud llegó a Kerveno. Te escribiremos a este correo.",
+      siteUrl: base, title: "Recibimos\ntu solicitud.", paragraph, details,
+      cta: { label: "Conocer nuestros servicios", href: servicios }, links: [["Aviso de privacidad", privacidad]], footerNote,
+    }),
+    text: [
+      "KERVENO · SOLICITUD RECIBIDA", "", title, "", paragraph, "",
+      ...details.map(([k, v]) => `${k}: ${v}`), "",
+      "Conocer nuestros servicios:", servicios, "",
+      "Aviso de privacidad:", privacidad, "",
+      "Kerveno · Digital Engineering & Software · Chile", base, "", footerNote, "",
+    ].join("\n"),
+  };
+}

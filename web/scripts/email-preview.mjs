@@ -4,11 +4,15 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFile } from "node:child_process";
-import { newLeadEmail } from "../src/features/notifications/templates.ts";
+import { leadAckEmail, newLeadEmail } from "../src/features/notifications/templates.ts";
 
 const dir = join(tmpdir(), "kerveno-email-preview");
 mkdirSync(dir, { recursive: true });
-const mails = { "nueva-solicitud": newLeadEmail("equipo@ejemplo.cl", "00000000-0000-0000-0000-000000000000", "Camila Rojas", "https://kerveno.cl", new Date("2026-11-24T20:00:00Z")) };
+const sample = new Date("2026-11-24T20:00:00Z");
+const mails = {
+  "nueva-solicitud": newLeadEmail("equipo@ejemplo.cl", "00000000-0000-0000-0000-000000000000", "Camila Rojas", "https://kerveno.cl", sample),
+  "acuse-de-recibo": leadAckEmail("camila@ejemplo.cl", "Camila Rojas", "https://kerveno.cl", sample),
+};
 
 for (const [name, mail] of Object.entries(mails)) {
   const file = join(dir, `${name}.html`);

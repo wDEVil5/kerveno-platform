@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { after } from "next/server";
 import { POLICY_VERSION } from "@/features/legal/policy";
-import { notifyNewLead } from "@/features/notifications/brevo";
+import { acknowledgeLead, notifyNewLead } from "@/features/notifications/brevo";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { validateLead, type LeadFormState } from "./validation";
 
@@ -62,6 +62,6 @@ export async function submitLead(_prev: LeadFormState, formData: FormData): Prom
     return { status: "error", message: SEND_ERROR, values: raw };
   }
   // Después de responder: el aviso por correo nunca retrasa ni rompe el envío del formulario.
-  if (typeof leadId === "string") after(() => notifyNewLead(leadId, d.name));
+  if (typeof leadId === "string") after(() => Promise.all([notifyNewLead(leadId, d.name), acknowledgeLead(d.email, d.name)]));
   return { status: "success" };
 }

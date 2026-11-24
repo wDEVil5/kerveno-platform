@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildBrevoPayload } from "../../src/features/notifications/payload.ts";
-import { escapeHtml, newLeadEmail } from "../../src/features/notifications/templates.ts";
+import { escapeHtml, leadAckEmail, newLeadEmail } from "../../src/features/notifications/templates.ts";
 
 test("arma el cuerpo que espera la API transaccional de Brevo", () => {
   const body = buildBrevoPayload({ to: "equipo@ejemplo.cl", subject: "Asunto", text: "Hola" }, { name: "Kerveno", email: "avisos@ejemplo.cl" });
@@ -44,4 +44,21 @@ test("la plantilla trae HTML y texto plano con el mismo enlace al panel y se env
   const body = buildBrevoPayload(mail, { name: "K", email: "k@x.cl" });
   assert.equal(body.htmlContent, mail.html);
   assert.equal(body.textContent, mail.text);
+});
+
+test("el acuse usa solo el nombre de pila, escapado, no promete plazos y enlaza el aviso de privacidad", () => {
+  const mail = leadAckEmail("p@x.cl", `<b>Ana</b> María Pérez`, "https://kerveno.cl", new Date("2026-11-24T20:00:00Z"));
+  assert.equal(mail.tag, "lead-acuse");
+  assert.ok(mail.html && !mail.html.includes("<b>Ana"));
+  assert.match(mail.text, /Hola <b>Ana<\/b>,/); // nombre de pila tal cual en texto plano, que no interpreta HTML
+  assert.doesNotMatch(mail.text, /María|Pérez/);
+  assert.ok(mail.html.includes("https://kerveno.cl/privacidad"));
+  assert.doesNotMatch(mail.text + mail.html, /\b\d+\s*(horas|h|días)\b/i);
+});
+
+test("el acuse puede llevar responder-a y se envía como replyTo de Brevo", () => {
+  const mail = leadAckEmail("p@x.cl", "Ana", "https://kerveno.cl", new Date(), "contacto@kerveno.cl");
+  const body = buildBrevoPayload(mail, { name: "K", email: "k@x.cl" });
+  assert.deepEqual(body.replyTo, { email: "contacto@kerveno.cl" });
+  assert.equal(buildBrevoPayload(leadAckEmail("p@x.cl", "Ana", "https://kerveno.cl"), { name: "K", email: "k@x.cl" }).replyTo, undefined);
 });
