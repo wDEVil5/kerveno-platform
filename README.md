@@ -51,6 +51,8 @@ npm run dev
 
 La aplicación queda disponible en <http://localhost:3000>.
 
+Copia `web/.env.example` a `web/.env.local` y completa las variables (ver [Despliegue](#despliegue)). Para una base de datos local: `npx supabase start` desde la raíz aplica las migraciones y el seed de desarrollo.
+
 ### Scripts (desde `web/`)
 
 | Comando | Descripción |
@@ -59,6 +61,9 @@ La aplicación queda disponible en <http://localhost:3000>.
 | `npm run build` | Compilación de producción |
 | `npm run start` | Sirve la compilación de producción |
 | `npm run lint` | Análisis estático con ESLint |
+| `npm test` | Pruebas unitarias (`tests/unit`) |
+| `npm run email:preview` | Genera las plantillas de correo con datos de ejemplo y las abre en el navegador (no envía nada) |
+| `npm run email:test` | Envía un correo de prueba con Brevo usando `web/.env.local` |
 | `npx tsc --noEmit` | Comprobación de tipos |
 
 ## Estructura del repositorio
@@ -75,8 +80,13 @@ La aplicación queda disponible en <http://localhost:3000>.
 │   ├── src/lib/            Utilidades y proveedores
 │   ├── src/styles/         Tokens de diseño
 │   ├── public/             Recursos estáticos
+│   ├── scripts/            Vista previa y prueba de correos
 │   └── tests/              Pruebas unitarias y e2e
-└── supabase/migrations/    Esquema y políticas de base de datos
+├── supabase/migrations/    Esquema y políticas de base de datos
+├── supabase/tests/         Pruebas pgTAP de RLS y funciones
+├── brand/                  Kit de marca (fuente de verdad)
+├── docs/                   Decisiones (ADR) y contratos
+└── .github/workflows/      CI y despliegue de migraciones
 ```
 
 ## Rutas
@@ -156,7 +166,10 @@ La versión de la CLI de Supabase está fijada (3.2.0) a propósito: en otras ve
 - [x] Contenido del sitio público (pendiente de revisión legal y de casos reales)
 - [x] Panel de administración
 - [x] Cotizaciones y proyectos
-- [ ] Notificación por correo al recibir una solicitud (código con Brevo listo; falta configurar cuenta y variables)
+- [x] Notificación por correo al recibir una solicitud y plantillas (Brevo probado; acuse de recibo apagado hasta actualizar el aviso de privacidad)
+- [x] Revisión móvil y tablet
+- [ ] Aviso de privacidad actualizado (proveedor de correo y retención de datos)
+- [ ] Dominio propio y autenticación del remitente (SPF, DKIM, DMARC)
 - [x] Integración continua (CI) y migraciones automáticas
 - [ ] Pruebas e2e
 - [ ] Despliegue en producción
