@@ -171,6 +171,7 @@ La versión de la CLI de Supabase está fijada (3.2.0) a propósito: en otras ve
 - [ ] Aviso de privacidad actualizado (proveedor de correo y retención de datos)
 - [ ] Dominio propio y autenticación del remitente (SPF, DKIM, DMARC)
 - [x] Integración continua (CI) y migraciones automáticas
+- [x] Protección de `main`: solo se integra por pull request con los checks en verde
 - [ ] Pruebas e2e
 - [ ] Despliegue en producción
 
