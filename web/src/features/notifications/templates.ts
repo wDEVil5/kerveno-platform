@@ -151,9 +151,12 @@ export function newLeadEmail(to: string, leadId: string, name: string, siteUrl: 
 // Acuse de recibo para quien envía el formulario. Solo usa lo que esa persona escribió (su nombre de pila) y no promete plazos.
 export function leadAckEmail(to: string, name: string, siteUrl: string, receivedAt = new Date(), replyTo?: string): Email {
   const base = siteUrl.replace(/\/$/, "");
-  const first = name.replace(/\s+/g, " ").trim().split(" ")[0].slice(0, 40);
+  // El formulario es público y este correo sale a la dirección que escriban: solo se saluda con algo que parezca un nombre,
+  // para que nadie use el acuse para hacer llegar enlaces o texto propio a terceros.
+  const word = name.trim().split(/\s+/)[0];
+  const first = /^\p{L}[\p{L}\p{M}'’-]{0,39}$/u.test(word) ? word : "";
   const title = "Recibimos tu solicitud";
-  const paragraph = `Hola ${first}, gracias por escribirnos. Revisaremos tu solicitud y te responderemos a este correo para acordar el siguiente paso.`;
+  const paragraph = `${first ? `Hola ${first}` : "Hola"}, gracias por escribirnos. Revisaremos tu solicitud y te responderemos a este correo para acordar el siguiente paso.`;
   const details = [
     ["Siguiente paso", "Te escribimos a este correo"],
     ["Recibida", when(receivedAt)],
