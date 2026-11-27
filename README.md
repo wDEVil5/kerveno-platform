@@ -175,6 +175,12 @@ La versión de la CLI de Supabase está fijada (3.2.0) a propósito: en otras ve
 - [ ] Pruebas e2e
 - [ ] Despliegue en producción
 
+## Datos curiosos
+
+- Los correos usan tablas HTML y estilos en línea, como en 2005, porque así se ven bien en cualquier cliente de correo.
+- Las flechas de botones y enlaces comparten una sola animación en CSS (`.kv-arrow`).
+- La imagen de cada proyecto del portafolio se convierte a WebP (máximo 1600 px) al subirla.
+
 ## Contribución
 
 Proyecto privado en etapa inicial; por ahora no acepta contribuciones externas.
