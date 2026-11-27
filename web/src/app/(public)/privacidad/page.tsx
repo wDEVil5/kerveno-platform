@@ -9,25 +9,36 @@ export const metadata: Metadata = {
   description: "Cómo Kerveno trata los datos personales que recibe por este sitio.",
 };
 
+// Cubre lo que pide el art. 14 ter de la Ley 21.719. Si cambias proveedores, datos o plazos, actualiza este texto y POLICY_VERSION.
+const contact = CONTACT_EMAIL
+  ? <>Escríbenos a <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></>
+  : <>Escríbenos a través del <Link className="underline" href="/contacto">formulario de contacto</Link>, indicando que se trata de una solicitud de privacidad</>;
+
 const sections: readonly DocumentSection[] = [
   {
     id: "responsable",
     title: "Quién es responsable",
-    content: <p>Kerveno es responsable del tratamiento de los datos personales que recibe a través de este sitio.</p>,
+    content: (
+      <>
+        <p>Kerveno, desde Chile, es responsable del tratamiento de los datos personales que recibe a través de este sitio.</p>
+        <p>{contact}.</p>
+      </>
+    ),
   },
   {
     id: "datos-que-recibimos",
     title: "Qué datos recibimos",
     content: (
       <>
-        <p>Solo los que tú nos envías en el formulario de contacto:</p>
+        <p>Tratamos datos de las personas que nos escriben por este sitio o por correo. Nos los entregas tú; no los obtenemos de otras fuentes.</p>
         <LegalBullets items={[
           "Nombre y correo de contacto.",
           "Teléfono y empresa, si decides indicarlos.",
           "La descripción de lo que necesitas, lo que quieres lograr, un plazo y un presupuesto orientativos, si decides indicarlos.",
+          "Tus autorizaciones, con su fecha y la versión de este aviso.",
         ]} />
         <p>No te pedimos RUT ni datos financieros para un primer contacto.</p>
-        <p>Para limitar el abuso del formulario guardamos temporalmente un código derivado de tu conexión (no tu dirección IP en claro). Se elimina automáticamente en pocas horas.</p>
+        <p>Para limitar el abuso del formulario guardamos temporalmente un código derivado de tu conexión (no tu dirección IP en claro). Se elimina automáticamente en pocas horas. Además, los proveedores que alojan el sitio pueden mantener registros técnicos de las visitas, como la dirección IP.</p>
       </>
     ),
   },
@@ -37,34 +48,55 @@ const sections: readonly DocumentSection[] = [
     content: (
       <>
         <LegalBullets items={[
-          "Responder tu solicitud y evaluar cómo podemos ayudarte. Esta autorización es obligatoria para enviar el formulario.",
-          "Enviarte novedades de Kerveno, solo si marcas la casilla aparte. Es opcional y puedes retirarla cuando quieras.",
+          "Responder tu solicitud, evaluar cómo podemos ayudarte y confirmarte por correo que la recibimos. Se basa en tu consentimiento, obligatorio para enviar el formulario.",
+          "Enviarte novedades de Kerveno, solo si marcas la casilla aparte. Es opcional y se basa en ese consentimiento.",
+          "Proteger el formulario contra el abuso y mantener la seguridad del sitio, por nuestro interés legítimo en que funcione correctamente.",
         ]} />
-        <p>No vendemos tus datos ni los usamos para publicidad de terceros.</p>
+        <p>Puedes retirar tu consentimiento en cualquier momento. Eso no afecta lo hecho antes de retirarlo.</p>
+        <p>No vendemos tus datos ni los usamos para publicidad de terceros. No tomamos decisiones automatizadas sobre ti ni elaboramos perfiles.</p>
       </>
     ),
   },
   {
     id: "proveedores",
     title: "Con quién los compartimos",
-    content: <p>Con los proveedores de infraestructura que usamos para operar el sitio y guardar la información (alojamiento y base de datos), que tratan los datos solo para prestarnos ese servicio.</p>,
+    content: (
+      <>
+        <p>Usamos proveedores que tratan datos para prestarnos un servicio:</p>
+        <LegalBullets items={[
+          "Supabase: base de datos y acceso del equipo, en servidores ubicados en América.",
+          "Vercel: alojamiento del sitio.",
+          "Brevo: envío de correos. Recibe tu nombre y, para confirmarte la recepción, tu correo. Puede registrar si un mensaje se entregó, se abrió o se hizo clic en sus enlaces.",
+          "Cloudflare: administración del dominio y reenvío de los correos que nos envías.",
+          "Google (Gmail): casilla donde el equipo recibe avisos y correos.",
+        ]} />
+        <p>Son empresas extranjeras y pueden tratar datos fuera de Chile. No afirmamos que todos esos países ofrezcan un nivel de protección equivalente al chileno; cada proveedor trata los datos según sus propias condiciones de protección de datos.</p>
+      </>
+    ),
   },
   {
     id: "conservacion",
     title: "Cuánto tiempo los conservamos",
-    content: <p>Solo el tiempo necesario para atender tu solicitud y, si trabajamos juntos, la relación comercial. Puedes pedir que eliminemos tus datos en cualquier momento.</p>,
+    content: (
+      <>
+        <p>Si tu solicitud no termina en un trabajo en conjunto, eliminamos tus datos a más tardar 12 meses después del último contacto.</p>
+        <p>Si trabajamos juntos, los conservamos mientras dure la relación y, después, solo durante los plazos que exija la ley. Puedes pedir que los eliminemos antes.</p>
+      </>
+    ),
+  },
+  {
+    id: "seguridad",
+    title: "Cómo los protegemos",
+    content: <p>El sitio usa conexiones cifradas (HTTPS). Las solicitudes solo se ven en un panel privado, con inicio de sesión y reglas de acceso en la base de datos, y las claves con privilegios se mantienen en el servidor.</p>,
   },
   {
     id: "tus-derechos",
     title: "Tus derechos",
     content: (
       <>
-        <p>Puedes pedirnos acceso a tus datos, que los corrijamos o eliminemos, y oponerte a su uso, conforme a la normativa chilena de protección de datos personales.</p>
-        <p>
-          {CONTACT_EMAIL
-            ? <>Escríbenos a <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>
-            : <>Escríbenos a través del <Link className="underline" href="/contacto">formulario de contacto</Link> indicando que se trata de una solicitud de privacidad.</>}
-        </p>
+        <p>Puedes pedirnos acceso a tus datos, que los corrijamos o eliminemos, oponerte a su uso y solicitar su portabilidad, conforme a la normativa chilena de protección de datos personales.</p>
+        <p>{contact}.</p>
+        <p>Cuando la Ley 21.719 esté vigente, si rechazamos tu solicitud o no la respondemos oportunamente, podrás reclamar ante la Agencia de Protección de Datos Personales.</p>
       </>
     ),
   },
@@ -76,7 +108,7 @@ const sections: readonly DocumentSection[] = [
   {
     id: "cambios",
     title: "Cambios",
-    content: <p>Si modificamos este aviso, actualizaremos la fecha y la versión indicadas arriba.</p>,
+    content: <p>Si modificamos este aviso, actualizaremos la fecha y la versión indicadas al final de esta página.</p>,
   },
 ];
 
@@ -84,9 +116,9 @@ export default function Page() {
   return (
     <LegalDocument
       title="Aviso de privacidad"
-      lead={`Última actualización: ${POLICY_UPDATED} · versión ${POLICY_VERSION}`}
       sections={sections}
       related={{ href: "/terminos", label: "Ver términos de uso" }}
+      note={`Última actualización: ${POLICY_UPDATED} · versión ${POLICY_VERSION}`}
     />
   );
 }

@@ -50,10 +50,19 @@ test("el acuse usa solo el nombre de pila, escapado, no promete plazos y enlaza 
   const mail = leadAckEmail("p@x.cl", `<b>Ana</b> María Pérez`, "https://kerveno.cl", new Date("2026-11-24T20:00:00Z"));
   assert.equal(mail.tag, "lead-acuse");
   assert.ok(mail.html && !mail.html.includes("<b>Ana"));
-  assert.match(mail.text, /Hola <b>Ana<\/b>,/); // nombre de pila tal cual en texto plano, que no interpreta HTML
-  assert.doesNotMatch(mail.text, /María|Pérez/);
+  assert.match(mail.text, /Hola, gracias/); // lo que no parece un nombre no entra al correo
+  assert.doesNotMatch(mail.text, /Ana|María|Pérez/);
   assert.ok(mail.html.includes("https://kerveno.cl/privacidad"));
   assert.doesNotMatch(mail.text + mail.html, /\b\d+\s*(horas|h|días)\b/i);
+});
+
+test("el acuse saluda por el nombre de pila y descarta enlaces", () => {
+  const text = (name: string) => leadAckEmail("p@x.cl", name, "https://kerveno.cl").text;
+  assert.match(text("  José-María O’Higgins "), /Hola José-María, gracias/);
+  for (const name of ["http://malo.example", "malo.example gana", "gana@malo.example", "x".repeat(41)]) {
+    assert.match(text(name), /Hola, gracias/);
+    assert.ok(!text(name).includes(name.split(" ")[0]));
+  }
 });
 
 test("el acuse puede llevar responder-a y se envía como replyTo de Brevo", () => {

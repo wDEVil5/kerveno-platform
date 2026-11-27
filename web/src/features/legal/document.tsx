@@ -13,11 +13,12 @@ export function LegalBullets({ items }: { items: readonly string[] }) {
   );
 }
 
-export function LegalDocument({ title, lead, sections, related }: {
+export function LegalDocument({ title, lead, sections, related, note }: {
   title: string;
-  lead: string;
+  lead?: string;
   sections: readonly DocumentSection[];
   related: { href: string; label: string };
+  note?: string;
 }) {
   return (
     <PageFrame>
@@ -46,6 +47,7 @@ export function LegalDocument({ title, lead, sections, related }: {
           </div>
         </article>
       </div>
+      {note && <p className="mt-14 text-center text-xs text-muted sm:mt-20">{note}</p>}
     </PageFrame>
   );
 }
