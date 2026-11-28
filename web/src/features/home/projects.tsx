@@ -24,24 +24,18 @@ function projectContext(project: PortfolioProject) {
 }
 
 function ProjectVisual({ project, decorative = false }: { project: PortfolioProject; decorative?: boolean }) {
-  const { src, alt, tone, crop } = project.artwork;
+  const { src, alt, tone } = project.artwork;
 
   return (
     <div
       className={`relative w-full overflow-hidden rounded-[15px] ${tone === "dark" ? "bg-graphite" : "bg-soft"} ${decorative ? "aspect-638/209" : "aspect-video"}`}
-      style={crop ? { aspectRatio: `${crop.width} / ${crop.height}` } : undefined}
     >
       {!src && <span className="absolute inset-0 grid place-items-center text-[13px] text-muted">Sin imagen</span>}
       {src && (
         <img
           src={src}
           alt={decorative ? "" : alt}
-          className={crop ? "pointer-events-none absolute h-auto max-w-none" : `size-full ${decorative ? "object-cover" : "object-contain"}`}
-          style={crop ? {
-            width: `${(crop.sourceWidth / crop.width) * 100}%`,
-            left: `${(-crop.x / crop.width) * 100}%`,
-            top: `${(-crop.y / crop.height) * 100}%`,
-          } : undefined}
+          className={`size-full ${decorative ? "object-cover" : "object-contain"}`}
           decoding="async"
         />
       )}

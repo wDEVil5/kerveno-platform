@@ -1,22 +1,41 @@
 import Link from "next/link";
-import { btnPrimary, card, EmptyState, PageHeader, StatusBadge, td, th } from "@/components/admin/ui";
+import { btn, btnPrimary, card, EmptyState, PageHeader, StatusBadge, td, th } from "@/components/admin/ui";
 import { requireAdmin } from "@/features/auth/session";
-import { listPortfolio } from "@/features/portfolio/queries";
+import { setPortfolioVisibilityAction } from "@/features/portfolio/actions";
+import { getPortfolioVisibility, listPortfolio } from "@/features/portfolio/queries";
 
 export const instant = false;
 
-export default async function Page() {
+export default async function Page({ searchParams }: PageProps<"/admin/portafolio">) {
   await requireAdmin();
-  const projects = await listPortfolio();
+  const [projects, visible, { error }] = await Promise.all([listPortfolio(), getPortfolioVisibility(), searchParams]);
+  const published = projects.filter((p) => p.status === "publicado").length;
   return (
     <main>
       <PageHeader
         title="Portafolio"
-        description="Los proyectos publicados aparecen en la portada y en /proyectos. Los borradores quedan ocultos."
+        description="Con la sección visible, los proyectos publicados aparecen en la portada y en /proyectos. Los borradores quedan ocultos."
         actions={<Link href="/admin/portafolio/nuevo" className={btnPrimary}>Nuevo proyecto</Link>}
       />
+      <section aria-label="Sección en el sitio" className={`${card} mb-6 flex flex-wrap items-center justify-between gap-4 p-4`}>
+        <div className="grid gap-1 text-sm">
+          <h2 className="font-medium">Sección «Proyectos» en el sitio</h2>
+          <StatusBadge tone={!visible ? "neutral" : published ? "success" : "warning"}>
+            {!visible ? "Oculta" : published ? "Visible" : "Activada, sin proyectos publicados"}
+          </StatusBadge>
+          <p className="text-muted">
+            {!visible
+              ? "No aparece en el menú, el pie, la portada ni en /proyectos."
+              : published ? "Aparece en el menú, el pie, la portada y en /proyectos." : "Seguirá oculta hasta que publiques al menos un proyecto."}
+          </p>
+          {error && <p role="alert" className="text-danger">No se pudo cambiar la visibilidad. Inténtalo de nuevo.</p>}
+        </div>
+        <form action={setPortfolioVisibilityAction.bind(null, !visible)}>
+          <button type="submit" className={btn}>{visible ? "Ocultar sección" : "Mostrar sección"}</button>
+        </form>
+      </section>
       {projects.length === 0 ? (
-        <EmptyState title="Aún no hay proyectos" text="Mientras no publiques ninguno, el sitio muestra los conceptos ilustrativos de ejemplo." />
+        <EmptyState title="Aún no hay proyectos" text="Agrega tus proyectos y publícalos; después activa la sección para mostrarlos en el sitio." />
       ) : (
         <div className={`${card} overflow-x-auto`}>
           <table className="w-full text-left text-sm">

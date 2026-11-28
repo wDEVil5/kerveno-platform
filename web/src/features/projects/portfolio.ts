@@ -9,7 +9,6 @@ export type PortfolioArtwork = {
   src: string;
   alt: string;
   tone?: "light" | "dark";
-  crop?: { sourceWidth: number; x: number; y: number; width: number; height: number };
 };
 
 type PortfolioEntry = {
@@ -35,54 +34,24 @@ type PortfolioCase = PortfolioEntry & {
 
 export type PortfolioProject = PortfolioConcept | PortfolioCase;
 
-const conceptCrop = { sourceWidth: 1536, y: 521, width: 638, height: 209 };
-const concepts: readonly PortfolioConcept[] = [
-  {
-    id: "nexo",
-    kind: "concept",
-    name: "Nexo",
-    summary: "Plataforma para conectar tareas, equipos y decisiones en un solo lugar.",
-    categoryLabel: "Producto digital · Web app",
-    categories: ["software"],
-    artwork: {
-      src: "/home/proj-visual.webp",
-      alt: "Ilustración arquitectónica en tonos lavanda para Nexo.",
-      crop: { ...conceptCrop, x: 111 },
-    },
-    challenge: "Tareas y decisiones repartidas entre conversaciones y documentos.",
-    solution: "Un espacio común para organizar proyectos, responsables y avances.",
-  },
-  {
-    id: "forma",
-    kind: "concept",
-    name: "Forma",
-    summary: "Sitio para un estudio creativo: narrativa clara, identidad propia y una experiencia cuidada.",
-    categoryLabel: "Diseño web · Desarrollo",
-    categories: ["web", "diseno"],
-    artwork: {
-      src: "/home/proj-visual.webp",
-      alt: "Horizonte oscuro con un arco de luz violeta para Forma.",
-      tone: "dark",
-      crop: { ...conceptCrop, x: 796 },
-    },
-    challenge: "Comunicar la identidad del estudio y presentar sus proyectos con claridad.",
-    solution: "Un sitio editorial con narrativa visual y un recorrido de contacto directo.",
-  },
-];
-
 type PublishedRow = {
   id: string; name: string; summary: string; category_label: string; categories: PortfolioCategory[];
   kind: "client" | "concept"; client_name: string | null; year: number | null; challenge: string; solution: string;
   outcome: string | null; website_url: string | null; image_path: string; image_alt: string; tone: "light" | "dark";
 };
 
-// Solo se leen proyectos publicados (con imagen, y con autorización si son casos reales: lo exige la base de datos).
-// Un fallo no debe romper la página ni quedar en caché mucho rato: se devuelve null y la caché dura segundos.
-async function fetchPublished(): Promise<PublishedRow[] | null> {
+// Solo se leen proyectos publicados (con imagen, y con autorización si son casos reales: lo exige la base de datos)
+// y solo si la sección está activada en el panel. Ante un fallo la sección se oculta y se reintenta pronto:
+// «minutes» y no «seconds», que sacaría las páginas públicas del prerender y rompería el build.
+async function fetchPublished(): Promise<PublishedRow[]> {
   "use cache";
   cacheTag("portfolio");
   try {
-    const { data, error } = await createAdminClient().from("portfolio_projects")
+    const db = createAdminClient();
+    const settings = await db.from("site_settings").select("show_portfolio").single();
+    if (settings.error) throw new Error(settings.error.code);
+    if (!settings.data.show_portfolio) { cacheLife("hours"); return []; }
+    const { data, error } = await db.from("portfolio_projects")
       .select("id,name,summary,category_label,categories,kind,client_name,year,challenge,solution,outcome,website_url,image_path,image_alt,tone")
       .eq("status", "publicado").order("sort_order").order("published_at", { ascending: false });
     if (error) throw new Error(error.code);
@@ -90,8 +59,8 @@ async function fetchPublished(): Promise<PublishedRow[] | null> {
     return (data ?? []) as PublishedRow[];
   } catch (e) {
     console.error("portafolio no disponible", e instanceof Error ? e.message : "error");
-    cacheLife("seconds");
-    return null;
+    cacheLife("minutes");
+    return [];
   }
 }
 
@@ -106,9 +75,9 @@ function toProject(r: PublishedRow): PortfolioProject {
     : { ...base, kind: "client", client: r.client_name ?? undefined, year: r.year ?? undefined, outcome: r.outcome ?? undefined, website: (r.website_url ?? undefined) as `https://${string}` | undefined };
 }
 
+// Lista vacía = la sección no existe en el sitio (menú, pie, portada, /proyectos y sitemap).
 export async function getPublicPortfolio(): Promise<readonly PortfolioProject[]> {
-  // Sin credenciales (por ejemplo, un build de CI) o sin proyectos publicados, se muestran los conceptos de ejemplo.
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SECRET_KEY) return concepts;
-  const rows = await fetchPublished();
-  return rows && rows.length > 0 ? rows.map(toProject) : concepts;
+  // Sin credenciales (por ejemplo, un build de CI) no hay nada que mostrar.
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SECRET_KEY) return [];
+  return (await fetchPublished()).map(toProject);
 }

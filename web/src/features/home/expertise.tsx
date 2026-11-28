@@ -44,7 +44,7 @@ const VALUES = [
   ["Continuo", "Evolución y mantenimiento"],
 ];
 
-export function Expertise() {
+export function Expertise({ showProjects }: { showProjects: boolean }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   function handleTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -120,7 +120,7 @@ export function Expertise() {
               tabIndex={0}
               className="rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-iris"
             >
-              {index === activeIndex && <ServiceContent service={service} />}
+              {index === activeIndex && <ServiceContent service={service} showProjects={showProjects} />}
             </div>
           ))}
         </div>
@@ -138,7 +138,7 @@ export function Expertise() {
   );
 }
 
-function ServiceContent({ service }: { service: (typeof SERVICES)[number] }) {
+function ServiceContent({ service, showProjects }: { service: (typeof SERVICES)[number]; showProjects: boolean }) {
   return (
     <div className="grid items-center gap-8 motion-safe:animate-[service-enter_420ms_cubic-bezier(0.22,1,0.36,1)] sm:gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-[clamp(32px,5vw,76px)]">
       <div className="mx-auto w-full max-w-130 min-w-0 lg:col-start-2 lg:row-start-1">
@@ -161,9 +161,11 @@ function ServiceContent({ service }: { service: (typeof SERVICES)[number] }) {
           <Link href={service.cta[1]} className="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-action px-5 font-display text-[14px] text-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">
             {service.cta[0]} <img src="/home/arrow-ne.svg" alt="" width={16} height={16} className="shrink-0 brightness-0 invert kv-arrow kv-arrow-ne" />
           </Link>
-          <Link href="/#proyectos" className="inline-flex min-h-12 items-center rounded-full border border-border bg-surface px-5 font-display text-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">
-            Ver proyectos
-          </Link>
+          {showProjects && (
+            <Link href="/#proyectos" className="inline-flex min-h-12 items-center rounded-full border border-border bg-surface px-5 font-display text-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">
+              Ver proyectos
+            </Link>
+          )}
         </div>
       </div>
 

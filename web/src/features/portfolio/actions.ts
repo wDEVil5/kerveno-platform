@@ -74,6 +74,17 @@ export async function savePortfolioAction(_prev: PortfolioActionState, fd: FormD
   redirect("/admin/portafolio");
 }
 
+export async function setPortfolioVisibilityAction(visible: boolean): Promise<void> {
+  await requireAdmin();
+  const { error } = await (await createClient()).rpc("set_portfolio_visibility", { p_visible: visible === true });
+  if (error) {
+    console.error("set_portfolio_visibility falló", error.code);
+    redirect("/admin/portafolio?error=visibilidad");
+  }
+  updateTag("portfolio");
+  redirect("/admin/portafolio");
+}
+
 export async function deletePortfolioAction(id: string): Promise<void> {
   await requireAdmin();
   if (!UUID.test(id)) redirect("/admin/portafolio");

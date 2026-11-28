@@ -7,7 +7,7 @@ const COLUMNS = [
   ["Información", [["Privacidad", "/privacidad"], ["Términos", "/terminos"]]],
 ] as const;
 
-export function SiteFooter() {
+export function SiteFooter({ showProjects }: { showProjects: boolean }) {
   return (
     <footer className="border-t border-border bg-surface text-foreground">
       <div className="mx-auto max-w-329 px-6 pt-12 pb-8 sm:px-10 lg:px-12 lg:pt-16">
@@ -22,7 +22,7 @@ export function SiteFooter() {
               <nav key={title} aria-label={title}>
                 <p className="mb-2 text-sm font-semibold">{title}</p>
                 <ul role="list">
-                  {links.map(([label, href]) => (
+                  {links.filter(([, href]) => showProjects || href !== "/proyectos").map(([label, href]) => (
                     <li key={label}>
                       <Link href={href} className="inline-flex min-h-11 w-fit items-center rounded-sm text-[14px] leading-snug text-muted underline-offset-3 hover:text-iris hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">{label}</Link>
                     </li>
