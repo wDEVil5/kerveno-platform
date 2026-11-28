@@ -1,3 +1,5 @@
+import { AdminLoading } from "@/components/admin/ui";
+
 export default function Loading() {
-  return <p className="mx-auto max-w-6xl px-4 py-10 text-muted">Cargando…</p>;
+  return <AdminLoading />;
 }

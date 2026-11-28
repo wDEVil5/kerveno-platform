@@ -34,10 +34,15 @@ export async function AdminShell({ children }: { children: React.ReactNode }) {
           {/* escritorio: secciones en la misma fila */}
           <div className="-mb-px hidden flex-1 md:block"><AdminNav items={items} /></div>
 
-          <form action={signOut} className="flex shrink-0 items-center gap-4 text-sm">
+          <div className="flex shrink-0 items-center gap-3 text-sm sm:gap-4">
+            <Link href="/" className="hidden min-h-10 items-center rounded-kv-sm px-2 text-muted hover:bg-soft hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent sm:inline-flex">
+              Ver sitio <span aria-hidden="true" className="ml-1">↗</span>
+            </Link>
             <span className="hidden max-w-40 truncate text-muted lg:inline">{displayName}</span>
-            <button type="submit" className="text-muted underline hover:text-foreground">Cerrar sesión</button>
-          </form>
+            <form action={signOut}>
+              <button type="submit" className="inline-flex min-h-10 items-center rounded-kv-sm px-2 text-muted underline-offset-4 hover:bg-soft hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-accent">Cerrar sesión</button>
+            </form>
+          </div>
         </div>
 
         {/* móvil: secciones en una fila deslizable */}

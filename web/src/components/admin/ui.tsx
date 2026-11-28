@@ -11,6 +11,25 @@ export const card = "rounded-kv-md border border-border bg-surface";
 export const th = "px-4 py-2.5 text-xs font-medium text-muted";
 export const td = "px-4 py-3";
 
+export function AdminLoading() {
+  return (
+    <div role="status" aria-busy="true" aria-label="Cargando el panel" className="mx-auto w-full max-w-6xl px-4 py-8 lg:px-8">
+      <span className="sr-only">Cargando el panel…</span>
+      <div className="motion-safe:animate-pulse">
+        <div className="h-7 w-44 rounded-kv-sm bg-soft" />
+        <div className="mt-2 h-4 w-72 max-w-full rounded-kv-sm bg-soft" />
+        <div className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {[0, 1, 2, 3].map((item) => <div key={item} className={`${card} h-25 bg-soft/40`} />)}
+        </div>
+        <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_17rem]">
+          <div className={`${card} h-75 bg-soft/40`} />
+          <div className={`${card} h-56 bg-soft/40`} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ───────── estado: punto + texto (nunca solo color) ─────────
 export type Tone = "neutral" | "info" | "success" | "warning" | "danger";
 const TONE: Record<Tone, { text: string; dot: string }> = {
