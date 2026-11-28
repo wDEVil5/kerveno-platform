@@ -10,7 +10,7 @@ export type PortfolioInput = {
   summary: string;
   category_label: string;
   categories: string[];
-  kind: "client" | "concept";
+  kind: "client" | "concept" | "own";
   client_name: string | null;
   year: number | null;
   challenge: string;
@@ -47,7 +47,8 @@ export function validatePortfolio(raw: Record<string, string>, categories: strin
   const valid = PORTFOLIO_CATEGORIES.map(([k]) => k) as string[];
   if (categories.some((c) => !valid.includes(c))) errors.categories = "Categoría no válida.";
 
-  const kind = v("kind") === "client" ? "client" : "concept";
+  const rawKind = v("kind");
+  const kind = rawKind === "client" || rawKind === "own" ? rawKind : "concept";
   const status = v("status") === "publicado" ? "publicado" : "borrador";
   const tone = v("tone") === "dark" ? "dark" : "light";
 

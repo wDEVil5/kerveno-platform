@@ -50,7 +50,7 @@ export default async function Page({ searchParams }: PageProps<"/admin/portafoli
                 <span className="min-w-0">
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="truncate text-sm font-semibold group-hover:text-accent">{p.name}</span>
-                    <span className="text-xs text-muted">{p.kind === "client" ? "Caso de cliente" : "Concepto"}</span>
+                    <span className="text-xs text-muted">{p.kind === "client" ? "Caso de cliente" : p.kind === "own" ? "Proyecto propio" : "Concepto ilustrativo"}</span>
                   </span>
                   <span className="mt-1 block truncate text-sm text-muted">{p.summary}</span>
                   {p.categories?.length > 0 && <span className="mt-2 block truncate text-xs text-muted">{p.categories.join(" · ")}</span>}
