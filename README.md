@@ -2,7 +2,7 @@
 
 Plataforma de servicios digitales: desarrollo web, automatización de procesos y software a medida, con evolución prevista hacia productos SaaS.
 
-> **Estado:** en desarrollo temprano (pre-MVP). El nombre y la identidad visual son provisionales.
+> **Estado:** MVP en producción en <https://kerveno.cl>. El nombre y la identidad visual son provisionales.
 
 ## Qué es
 
@@ -14,12 +14,13 @@ visitante → solicitud de diagnóstico (lead) → calificación → cotización
 
 ### Alcance del MVP
 
-- Sitio corporativo responsive: inicio, servicios, trabajo, nosotros y contacto.
+- Sitio corporativo responsive: inicio, servicios, nosotros, proyectos, contacto y documentos legales.
 - Formulario de diagnóstico con validación, consentimiento de privacidad y protección anti-spam.
+- Correos: aviso al equipo por cada solicitud y acuse de recibo a quien la envía.
 - Panel privado para el administrador: bandeja de oportunidades, ficha de lead, notas, estados e historial.
 - Registro básico de clientes, cotizaciones versionadas y proyectos.
-- Portafolio público administrable desde el panel (textos, enlaces e imagen por proyecto). La sección completa se muestra u oculta con un botón, y solo aparece si hay al menos un proyecto publicado.
-- SEO técnico, accesibilidad y analítica respetuosa de la privacidad.
+- Portafolio administrable desde el panel (textos, enlaces e imagen por proyecto), con la sección activable.
+- SEO técnico y accesibilidad.
 
 ### Fuera del MVP
 
@@ -33,25 +34,30 @@ Pagos y suscripciones automáticas, portal de clientes, multiempresa (multi-tena
 | Estilos | Tailwind CSS 4 con tokens de marca propios |
 | Tipografía | Manrope (títulos) e Inter (cuerpo) |
 | Datos y autenticación | PostgreSQL con Supabase (Auth, RLS, migraciones en `supabase/migrations`) |
-| Hosting | Vercel o equivalente *(por definir)* |
+| Correo | Brevo (envío transaccional) |
+| Hosting y DNS | Vercel (web) y Cloudflare (DNS y recepción de correo) |
 
 ## Requisitos
 
-- Node.js 22.18 o superior
-- npm
+- Node.js 22.18 o superior y npm
+- Docker (para la base de datos local)
 
 ## Puesta en marcha
 
 ```bash
 git clone https://github.com/wDEVil5/kerveno-platform.git
-cd kerveno-platform/web
+cd kerveno-platform
+npx supabase@3.2.0 start                             # base local: migraciones y datos de ejemplo
+supabase/set-admin-password.sh 'una-clave-local'     # acceso al panel como admin@kerveno.test
+cd web
 npm install
+cp .env.example .env.local                           # completa con la URL y las claves que mostró `supabase start`
 npm run dev
 ```
 
-La aplicación queda disponible en <http://localhost:3000>.
+La aplicación queda disponible en <http://localhost:3000> y el panel en <http://localhost:3000/login>.
 
-Copia `web/.env.example` a `web/.env.local` y completa las variables (ver [Despliegue](#despliegue)). Para una base de datos local: `npx supabase start` desde la raíz aplica las migraciones y el seed de desarrollo.
+Sin las variables de Supabase el sitio compila y muestra las páginas públicas (sin proyectos), pero el formulario y el panel no funcionan. Sin las de Brevo no se envía ningún correo.
 
 ### Scripts (desde `web/`)
 
@@ -64,7 +70,15 @@ Copia `web/.env.example` a `web/.env.local` y completa las variables (ver [Despl
 | `npm test` | Pruebas unitarias (`tests/unit`) |
 | `npm run email:preview` | Genera las plantillas de correo con datos de ejemplo y las abre en el navegador (no envía nada) |
 | `npm run email:test` | Envía un correo de prueba con Brevo usando `web/.env.local` |
-| `npx tsc --noEmit` | Comprobación de tipos |
+| `npx tsc --noEmit` | Comprobación de tipos (después de `npm run build`, que genera los tipos de rutas) |
+
+Base de datos (desde la raíz):
+
+| Comando | Descripción |
+| --- | --- |
+| `npx supabase@3.2.0 migration up` | Aplica las migraciones nuevas sin borrar datos locales |
+| `npx supabase@3.2.0 test db` | Pruebas pgTAP |
+| `npx supabase@3.2.0 db reset` | Recrea la base local (hay que volver a fijar la clave del admin) |
 
 ## Estructura del repositorio
 
@@ -75,19 +89,20 @@ Copia `web/.env.example` a `web/.env.local` y completa las variables (ver [Despl
 │   │   ├── (public)/       Sitio público
 │   │   ├── (auth)/login/   Acceso
 │   │   └── admin/          Panel privado
-│   ├── src/features/       Lógica de dominio: leads, clients, quotes, projects, auth, notifications
-│   ├── src/components/     Biblioteca de UI y layout
+│   ├── src/features/       Dominio (leads, clients, quotes, projects, portfolio, notifications, auth,
+│   │                       dashboard, legal) y secciones del sitio (home, services)
+│   ├── src/components/     UI, layout, sitio y panel
 │   ├── src/lib/            Utilidades y proveedores
 │   ├── src/styles/         Tokens de diseño
 │   ├── public/             Recursos estáticos
 │   ├── scripts/            Vista previa y prueba de correos
-│   └── tests/              Pruebas unitarias y e2e
+│   └── tests/              Pruebas unitarias (e2e pendientes)
 ├── supabase/migrations/    Esquema y políticas de base de datos
 ├── supabase/tests/         Pruebas pgTAP de RLS y funciones
-├── brand/                  Kit de marca (fuente de verdad)
-├── docs/                   Decisiones (ADR) y contratos
 └── .github/workflows/      CI y despliegue de migraciones
 ```
+
+El kit de marca (`brand/`) se mantiene fuera del repositorio; la web usa las copias de `web/public/brand` y `web/src/styles/kerveno-tokens.css`.
 
 ## Rutas
 
@@ -95,20 +110,25 @@ Copia `web/.env.example` a `web/.env.local` y completa las variables (ver [Despl
 | --- | --- |
 | `/` | Inicio |
 | `/servicios` y subpáginas | Desarrollo web, automatización, software a medida |
-| `/proyectos`, `/nosotros`, `/contacto` | Contenido corporativo y formulario |
+| `/nosotros`, `/contacto` | Contenido corporativo y formulario |
+| `/proyectos` | Portafolio (responde 404 mientras la sección esté oculta) |
 | `/privacidad`, `/terminos` | Documentos legales |
 | `/login` | Acceso del administrador |
-| `/admin`, `/admin/leads/[id]`, `/admin/cotizaciones`, `/admin/proyectos`, `/admin/portafolio` | Panel privado |
+| `/admin` | Panel privado: inicio con lo que necesita atención |
+| `/admin/leads`, `/admin/clientes`, `/admin/cotizaciones`, `/admin/proyectos`, `/admin/portafolio` | Secciones del panel |
 
+## Portafolio
+
+La sección «Proyectos» está oculta por defecto. Para mostrarla: en *Panel → Portafolio* crea y publica al menos un proyecto y pulsa **Mostrar sección**. Aparece entonces en el menú, el pie, la portada, `/proyectos` y el sitemap. Un caso de cliente solo se puede publicar con su autorización marcada.
 
 ## Despliegue
 
-El sitio es una app Next.js estándar; funciona en Vercel o en cualquier hosting con Node 22.18 o superior.
+Producción usa Vercel; el sitio es una app Next.js estándar y funciona en cualquier hosting con Node 22.18 o superior.
 
 1. **Base de datos (Supabase):** crea el proyecto, enlázalo y aplica las migraciones. No se sube `seed.sql`, que es solo para desarrollo local.
    ```bash
-   npx supabase link --project-ref <referencia>
-   npx supabase db push --remote
+   npx supabase@3.2.0 link --project-ref <referencia>
+   npx supabase@3.2.0 db push --remote
    ```
 2. **Autenticación:** desactiva el registro público (*Authentication → Sign In / Providers → Allow new users to sign up*), crea el usuario administrador y da de alta su perfil:
    ```sql
@@ -126,11 +146,14 @@ El sitio es una app Next.js estándar; funciona en Vercel o en cualquier hosting
    | `NEXT_PUBLIC_CONTACT_EMAIL` | Opcional; correo para solicitudes de privacidad |
    | `BREVO_API_KEY` | Opcional; API key de Brevo, solo servidor. Sin ella no se envían avisos |
    | `BREVO_SENDER_EMAIL` / `BREVO_SENDER_NAME` | Remitente verificado en Brevo (y nombre visible) |
-   | `LEAD_ACK_ENABLED` | Opcional; `true` activa el acuse de recibo al visitante (apagado por defecto: requiere actualizar antes el aviso de privacidad) |
-   | `LEAD_NOTIFY_EMAIL` | Quién recibe el aviso de cada solicitud nueva. Para probar la configuración: `npm run email:test` (desde `web/`); `npm run email:preview` previsualiza las plantillas |
+   | `LEAD_NOTIFY_EMAIL` | Quién recibe el aviso de cada solicitud nueva |
+   | `LEAD_ACK_ENABLED` | `true` activa el acuse de recibo al visitante (apagado si falta). El aviso de privacidad debe nombrar al proveedor de correo |
 
+   Los cambios de variables solo se aplican a despliegues nuevos: hay que redesplegar.
 4. **Build:** directorio raíz `web`, comando `npm run build`.
-5. Configura la URL del sitio en *Authentication → URL Configuration* de Supabase.
+5. **Dominio:** agrégalo en el hosting, crea en el DNS los registros que indique y redirige `www` al dominio principal. Después define `NEXT_PUBLIC_SITE_URL`, redespliega y pon la misma URL en *Authentication → URL Configuration* de Supabase.
+6. **Correo:** en Brevo autentica el dominio (verificación, DKIM y DMARC) y crea el remitente. El bloqueo por IP de la API no es compatible con un hosting sin IP fija. Prueba con `npm run email:test` y revisa los registros de envío.
+7. **Buscadores:** verifica el dominio en Google Search Console y envía `/sitemap.xml`.
 
 ## Integración y despliegue continuos
 
@@ -163,17 +186,19 @@ La versión de la CLI de Supabase está fijada (3.2.0) a propósito: en otras ve
 - [x] Estructura de rutas y sistema de marca
 - [x] Integración con Supabase (autenticación y base de datos)
 - [x] Modelo de datos de leads y formulario de diagnóstico
-- [x] Contenido del sitio público (pendiente de revisión legal y de casos reales)
-- [x] Panel de administración
-- [x] Cotizaciones y proyectos
-- [x] Notificación por correo al recibir una solicitud y plantillas (Brevo probado; acuse de recibo apagado hasta actualizar el aviso de privacidad)
-- [x] Revisión móvil y tablet
-- [ ] Aviso de privacidad actualizado (proveedor de correo y retención de datos)
-- [ ] Dominio propio y autenticación del remitente (SPF, DKIM, DMARC)
-- [x] Integración continua (CI) y migraciones automáticas
-- [x] Protección de `main`: solo se integra por pull request con los checks en verde
+- [x] Contenido del sitio público
+- [x] Panel de administración, cotizaciones, proyectos y portafolio
+- [x] Aviso por correo y acuse de recibo
+- [x] Integración continua, migraciones automáticas y protección de `main`
+- [x] Despliegue en producción con dominio propio
+- [x] Correo del dominio autenticado (SPF, DKIM, DMARC)
+- [x] Sitemap enviado a Google Search Console
+- [ ] Cargar proyectos reales y activar el portafolio
+- [ ] Revisión legal del aviso de privacidad y los términos
+- [ ] Política de retención aplicada (hoy el borrado es manual)
+- [ ] Completar la revisión móvil en dispositivos reales
 - [ ] Pruebas e2e
-- [ ] Despliegue en producción
+- [ ] CSP, monitoreo de errores y analítica respetuosa de la privacidad
 
 ## Datos curiosos
 

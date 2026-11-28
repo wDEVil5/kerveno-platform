@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EmptyState, PageHeader, StatusBadge, Tabs, btn, btnPrimary, card, field, td, th } from "@/components/admin/ui";
+import { EmptyState, PageHeader, StatusBadge, btn, btnPrimary, card, field } from "@/components/admin/ui";
 import { requireAdmin } from "@/features/auth/session";
 import { formatDay } from "@/features/leads/format";
 import { formatMoney } from "@/features/quotes/money";
@@ -36,11 +36,46 @@ export default async function Page({ searchParams }: PageProps<"/admin/cotizacio
     <main>
       <PageHeader
         title="Cotizaciones"
-        description="Solo se muestra la versión vigente de cada una."
+        description="Sigue cada propuesta desde el borrador hasta la respuesta."
         actions={<Link href="/admin/cotizaciones/nueva" className={btnPrimary}>Nueva cotización</Link>}
       />
 
-      <Tabs label="Filtrar por estado" items={QUOTE_TABS.map((t) => ({ label: t.label, href: href(t.key), count: countInTab(t, counts), active: t.key === tab.key }))} />
+      <section aria-label="Flujo de cotizaciones" className="mb-5">
+        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">Flujo de propuestas</h2>
+          <Link href={href("todas")} aria-current={tab.key === "todas" ? "page" : undefined} className="min-h-10 rounded-sm px-1 text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-accent">
+            Ver todas <span className="tabular-nums">({countInTab(QUOTE_TABS[0], counts)})</span>
+          </Link>
+        </div>
+        <ul role="list" className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+          {[
+            { key: "borradores", label: "Borradores", note: "Por completar" },
+            { key: "enviadas", label: "Enviadas", note: "Seguimiento" },
+            { key: "aceptadas", label: "Aceptadas", note: "Crear proyecto" },
+            { key: "cerradas", label: "Cerradas", note: "Rechazadas o vencidas" },
+          ].map((stage) => {
+            const definition = QUOTE_TABS.find((item) => item.key === stage.key)!;
+            const active = tab.key === stage.key;
+            return (
+              <li key={stage.key}>
+                <Link
+                  href={href(stage.key)}
+                  aria-current={active ? "page" : undefined}
+                  className={`${card} group flex min-h-27 flex-col justify-between p-3.5 transition-[border-color,background-color] duration-200 hover:border-accent/45 hover:bg-soft/35 focus-visible:outline-2 focus-visible:outline-accent sm:min-h-31 sm:p-4 ${active ? "border-accent/55 bg-soft/55" : ""}`}
+                >
+                  <span className="flex items-start justify-between gap-2">
+                    <span className="text-sm font-medium">{stage.label}</span>
+                    <span className={`font-display text-2xl font-semibold tabular-nums ${active ? "text-accent" : "text-foreground"}`}>{countInTab(definition, counts)}</span>
+                  </span>
+                  <span className="flex items-center justify-between gap-2 text-xs text-muted">
+                    {stage.note}<span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <form method="get" className="my-4 flex flex-wrap items-center gap-2">
         {tab.key !== "todas" && <input type="hidden" name="tab" value={tab.key} />}
@@ -50,6 +85,11 @@ export default async function Page({ searchParams }: PageProps<"/admin/cotizacio
         {q && <Link href={href(tab.key)} className="text-sm text-muted underline">Quitar búsqueda</Link>}
       </form>
 
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <p className="text-muted">{q ? "Resultados" : tab.label} <span className="tabular-nums">· {total}</span></p>
+        <p className="text-xs text-muted">Se muestra la revisión vigente de cada cotización.</p>
+      </div>
+
       {rows.length === 0 ? (
         <EmptyState
           title={q ? "Sin resultados" : "No hay cotizaciones en este estado"}
@@ -57,37 +97,30 @@ export default async function Page({ searchParams }: PageProps<"/admin/cotizacio
           action={!q && <Link href="/admin/cotizaciones/nueva" className={btn}>Nueva cotización</Link>}
         />
       ) : (
-        <div className={`${card} overflow-x-auto`}>
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-border">
-              <tr>
-                <th scope="col" className={th}>Cotización</th>
-                <th scope="col" className={th}>Estado</th>
-                <th scope="col" className={`${th} text-right`}>Total</th>
-                <th scope="col" className={`${th} hidden md:table-cell`}>Vigencia</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {rows.map((r) => {
-                const client = Array.isArray(r.clients) ? r.clients[0] : r.clients;
-                const v = validity(r.status, r.valid_until, now);
-                return (
-                  <tr key={r.id} className="hover:bg-foreground/3">
-                    <td className={`${td} max-w-xs`}>
-                      <Link href={`/admin/cotizaciones/${r.id}`} className="block truncate font-medium hover:underline">{r.title}</Link>
-                      <span className="block truncate text-muted">{client?.name ?? "—"}{r.revision > 1 ? ` · rev. ${r.revision}` : ""}</span>
-                    </td>
-                    <td className={td}><StatusBadge tone={QUOTE_TONE[r.status as QuoteStatus]}>{QUOTE_STATUS_LABEL[r.status as QuoteStatus]}</StatusBadge></td>
-                    <td className={`${td} whitespace-nowrap text-right tabular-nums`}>{formatMoney(r.total, r.currency)}</td>
-                    <td className={`${td} hidden whitespace-nowrap md:table-cell`}>
-                      {v ? <StatusBadge tone={v.tone}>{v.text}</StatusBadge> : <span className="text-muted">{r.valid_until ? formatDay(r.valid_until) : "—"}</span>}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <ul role="list" className="grid gap-2.5">
+          {rows.map((r) => {
+            const client = Array.isArray(r.clients) ? r.clients[0] : r.clients;
+            const v = validity(r.status, r.valid_until, now);
+            return (
+              <li key={r.id}>
+                <Link href={`/admin/cotizaciones/${r.id}`} className={`${card} group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 p-4 transition-[border-color,background-color] duration-200 hover:border-accent/40 hover:bg-soft/25 focus-visible:outline-2 focus-visible:outline-accent sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-x-6 sm:px-5`}>
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-semibold group-hover:text-accent">{r.title}</span>
+                    <span className="mt-1 block truncate text-sm text-muted">{client?.name ?? "Sin cliente"}{r.revision > 1 ? ` · revisión ${r.revision}` : ""}</span>
+                  </span>
+                  <span className="flex flex-col items-start gap-1.5 sm:items-end">
+                    <StatusBadge tone={QUOTE_TONE[r.status as QuoteStatus]}>{QUOTE_STATUS_LABEL[r.status as QuoteStatus]}</StatusBadge>
+                    {v ? <StatusBadge tone={v.tone}>{v.text}</StatusBadge> : <span className="text-xs text-muted">{r.valid_until ? `Vigencia: ${formatDay(r.valid_until)}` : "Sin fecha de vigencia"}</span>}
+                  </span>
+                  <span className="col-span-2 flex items-center justify-between border-t border-border/70 pt-3 sm:col-span-1 sm:min-w-36 sm:justify-end sm:border-0 sm:pt-0">
+                    <span className="text-xs text-muted sm:hidden">Total</span>
+                    <span className="font-display text-lg font-semibold tabular-nums">{formatMoney(r.total, r.currency)}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       )}
 
       {pages > 1 && (

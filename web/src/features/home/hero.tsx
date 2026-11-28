@@ -40,7 +40,7 @@ export function Hero() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/home/arrow-ne.svg" alt="" width={16} height={16} className="kv-arrow kv-arrow-ne" />
             </Link>
-            <Link href="/#servicios" className="inline-flex h-11 items-center rounded-full border border-border bg-surface px-4.75 font-display text-[15px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">
+            <Link href="/servicios" className="inline-flex h-11 items-center rounded-full border border-border bg-surface px-4.75 font-display text-[15px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">
               Explorar servicios
             </Link>
           </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { btn, btnPrimary, card, EmptyState, PageHeader, StatusBadge, td, th } from "@/components/admin/ui";
+import { btn, btnPrimary, card, EmptyState, PageHeader, StatusBadge } from "@/components/admin/ui";
 import { requireAdmin } from "@/features/auth/session";
 import { setPortfolioVisibilityAction } from "@/features/portfolio/actions";
 import { getPortfolioVisibility, listPortfolio } from "@/features/portfolio/queries";
@@ -34,27 +34,35 @@ export default async function Page({ searchParams }: PageProps<"/admin/portafoli
           <button type="submit" className={btn}>{visible ? "Ocultar sección" : "Mostrar sección"}</button>
         </form>
       </section>
+      {projects.length > 0 && (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <p className="text-muted">Tus proyectos <span className="tabular-nums">· {projects.length}</span></p>
+          <p className="text-xs text-muted">{published} publicados · {projects.length - published} borradores</p>
+        </div>
+      )}
       {projects.length === 0 ? (
         <EmptyState title="Aún no hay proyectos" text="Agrega tus proyectos y publícalos; después activa la sección para mostrarlos en el sitio." />
       ) : (
-        <div className={`${card} overflow-x-auto`}>
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-border"><tr><th className={th}>Proyecto</th><th className={th}>Tipo</th><th className={th}>Estado</th><th className={th}>Orden</th></tr></thead>
-            <tbody className="divide-y divide-border">
-              {projects.map((p) => (
-                <tr key={p.id}>
-                  <td className={td}>
-                    <Link href={`/admin/portafolio/${p.id}`} className="font-medium hover:underline focus-visible:outline-2 focus-visible:outline-accent">{p.name}</Link>
-                    <p className="mt-0.5 max-w-[60ch] truncate text-xs text-muted">{p.summary}</p>
-                  </td>
-                  <td className={td}>{p.kind === "client" ? "Caso de cliente" : "Concepto"}</td>
-                  <td className={td}><StatusBadge tone={p.status === "publicado" ? "success" : "neutral"}>{p.status === "publicado" ? "Publicado" : "Borrador"}</StatusBadge></td>
-                  <td className={`${td} tabular-nums`}>{p.sort_order}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ul role="list" className="grid gap-2.5">
+          {projects.map((p) => (
+            <li key={p.id}>
+              <Link href={`/admin/portafolio/${p.id}`} className={`${card} group grid min-w-0 gap-3 p-4 transition-[border-color,background-color] duration-200 hover:border-accent/40 hover:bg-soft/25 focus-visible:outline-2 focus-visible:outline-accent sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-5`}>
+                <span className="min-w-0">
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="truncate text-sm font-semibold group-hover:text-accent">{p.name}</span>
+                    <span className="text-xs text-muted">{p.kind === "client" ? "Caso de cliente" : "Concepto"}</span>
+                  </span>
+                  <span className="mt-1 block truncate text-sm text-muted">{p.summary}</span>
+                  {p.categories?.length > 0 && <span className="mt-2 block truncate text-xs text-muted">{p.categories.join(" · ")}</span>}
+                </span>
+                <span className="flex items-center justify-between gap-4 border-t border-border/70 pt-3 sm:justify-end sm:border-0 sm:pt-0">
+                  <StatusBadge tone={p.status === "publicado" ? "success" : "neutral"}>{p.status === "publicado" ? "Publicado" : "Borrador"}</StatusBadge>
+                  <span className="text-xs text-muted">Orden {p.sort_order}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
     </main>
   );

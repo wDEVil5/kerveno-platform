@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EmptyState, PageHeader, StatusBadge, Tabs, btn, card, td, th } from "@/components/admin/ui";
+import { EmptyState, PageHeader, StatusBadge, Tabs, btn, card } from "@/components/admin/ui";
 import { requireAdmin } from "@/features/auth/session";
 import { formatDay } from "@/features/leads/format";
 import { listProjects, projectStatusCounts, PROJECTS_PAGE_SIZE } from "@/features/projects/queries";
@@ -41,44 +41,33 @@ export default async function Page({ searchParams }: PageProps<"/admin/proyectos
       <Tabs label="Filtrar por estado" items={PROJECT_TABS.map((t) => ({ label: t.label, href: href(t.key), count: countInTab(t, counts), active: t.key === tab.key }))} />
 
       <div className="mt-4">
+        {rows.length > 0 && <p className="mb-3 text-sm text-muted">{tab.label} <span className="tabular-nums">· {total}</span></p>}
         {rows.length === 0 ? (
           <EmptyState title="No hay proyectos aquí" text="Cuando una cotización sea aceptada, podrás crear su proyecto desde la propia cotización." />
         ) : (
-          <div className={`${card} overflow-x-auto`}>
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-border">
-                <tr>
-                  <th scope="col" className={th}>Proyecto</th>
-                  <th scope="col" className={th}>Estado</th>
-                  <th scope="col" className={`${th} hidden sm:table-cell`}>Entrega estimada</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {rows.map((p) => {
-                  const client = Array.isArray(p.clients) ? p.clients[0] : p.clients;
-                  const d = p.due_at && !DONE.includes(p.status) ? daysUntil(p.due_at, now) : null;
-                  return (
-                    <tr key={p.id} className="hover:bg-foreground/3">
-                      <td className={`${td} max-w-xs`}>
-                        <Link href={`/admin/proyectos/${p.id}`} className="block truncate font-medium hover:underline">{p.name}</Link>
-                        <span className="block truncate text-muted">{client?.name ?? "—"}</span>
-                      </td>
-                      <td className={td}><StatusBadge tone={PROJECT_TONE[p.status as ProjectStatus]}>{PROJECT_STATUS_LABEL[p.status as ProjectStatus]}</StatusBadge></td>
-                      <td className={`${td} hidden whitespace-nowrap sm:table-cell`}>
-                        {p.due_at ? (
-                          <span className="flex items-center gap-3">
-                            <span className="text-muted">{formatDay(p.due_at)}</span>
-                            {d !== null && d < 0 && <StatusBadge tone="danger">Atrasado {-d} {-d === 1 ? "día" : "días"}</StatusBadge>}
-                            {d !== null && d >= 0 && d <= 7 && <StatusBadge tone="warning">{d === 0 ? "Hoy" : `En ${d} ${d === 1 ? "día" : "días"}`}</StatusBadge>}
-                          </span>
-                        ) : <span className="text-muted">—</span>}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <ul role="list" className="grid gap-2.5">
+            {rows.map((p) => {
+              const client = Array.isArray(p.clients) ? p.clients[0] : p.clients;
+              const d = p.due_at && !DONE.includes(p.status) ? daysUntil(p.due_at, now) : null;
+              return (
+                <li key={p.id}>
+                  <Link href={`/admin/proyectos/${p.id}`} className={`${card} group grid min-w-0 gap-3 p-4 transition-[border-color,background-color] duration-200 hover:border-accent/40 hover:bg-soft/25 focus-visible:outline-2 focus-visible:outline-accent sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-5`}>
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-semibold group-hover:text-accent">{p.name}</span>
+                      <span className="mt-1 block truncate text-sm text-muted">{client?.name ?? "Sin cliente"}</span>
+                    </span>
+                    <span className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-border/70 pt-3 sm:justify-end sm:border-0 sm:pt-0">
+                      <StatusBadge tone={PROJECT_TONE[p.status as ProjectStatus]}>{PROJECT_STATUS_LABEL[p.status as ProjectStatus]}</StatusBadge>
+                      {p.due_at ? <span className="flex flex-wrap items-center gap-2 text-xs"><span className="text-muted">Entrega {formatDay(p.due_at)}</span>
+                        {d !== null && d < 0 && <StatusBadge tone="danger">Atrasado {-d} {-d === 1 ? "día" : "días"}</StatusBadge>}
+                        {d !== null && d >= 0 && d <= 7 && <StatusBadge tone="warning">{d === 0 ? "Hoy" : `En ${d} ${d === 1 ? "día" : "días"}`}</StatusBadge>}
+                      </span> : <span className="text-xs text-muted">Sin fecha de entrega</span>}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
 

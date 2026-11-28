@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EmptyState, PageHeader, StatusBadge, Tabs, card, field, btn, td, th } from "@/components/admin/ui";
+import { EmptyState, PageHeader, StatusBadge, Tabs, card, field, btn } from "@/components/admin/ui";
 import { requireAdmin } from "@/features/auth/session";
 import { PAGE_SIZE, parseFilters } from "@/features/leads/filters";
 import { leadStatusCounts, listLeads } from "@/features/leads/queries";
@@ -44,37 +44,37 @@ export default async function Page({ searchParams }: PageProps<"/admin/leads">) 
         {q && <Link href={href(tab.key)} className="text-sm text-muted underline">Quitar búsqueda</Link>}
       </form>
 
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <p className="text-muted">{q ? "Resultados" : tab.label} <span className="tabular-nums">· {total}</span></p>
+        <p className="text-xs text-muted">Ordenadas desde la más reciente.</p>
+      </div>
+
       {rows.length === 0 ? (
         <EmptyState
           title={q ? "Sin resultados" : "No hay oportunidades en esta etapa"}
           text={q ? "Prueba con otro nombre, correo o empresa." : "Cuando alguien envíe el formulario de contacto, aparecerá aquí."}
         />
       ) : (
-        <div className={`${card} overflow-x-auto`}>
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-border">
-              <tr>
-                <th scope="col" className={th}>Oportunidad</th>
-                <th scope="col" className={`${th} hidden md:table-cell`}>Contacto</th>
-                <th scope="col" className={th}>Etapa</th>
-                <th scope="col" className={`${th} text-right`}>Recibida</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {rows.map((l) => (
-                <tr key={l.id} className="hover:bg-foreground/3">
-                  <td className={`${td} max-w-xs`}>
-                    <Link href={`/admin/leads/${l.id}`} className="block font-medium hover:underline">{l.name}</Link>
-                    <span className="block truncate text-muted">{l.organization_name ? `${l.organization_name} · ` : ""}{l.need}</span>
-                  </td>
-                  <td className={`${td} hidden text-muted md:table-cell`}>{l.email}</td>
-                  <td className={td}><StatusBadge tone={LEAD_TONE[l.status as LeadStatus]}>{STATUS_LABEL[l.status as LeadStatus]}</StatusBadge></td>
-                  <td className={`${td} whitespace-nowrap text-right text-muted`}>{ago(l.created_at, now)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ul role="list" className="grid gap-2.5">
+          {rows.map((l) => (
+            <li key={l.id}>
+              <Link href={`/admin/leads/${l.id}`} className={`${card} group grid min-w-0 gap-3 p-4 transition-[border-color,background-color] duration-200 hover:border-accent/40 hover:bg-soft/25 focus-visible:outline-2 focus-visible:outline-accent sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-5`}>
+                <span className="min-w-0">
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="truncate text-sm font-semibold group-hover:text-accent">{l.name}</span>
+                    {l.organization_name && <span className="truncate text-xs text-muted">{l.organization_name}</span>}
+                  </span>
+                  <span className="mt-1 block truncate text-sm text-muted">{l.need}</span>
+                  <span className="mt-2 block truncate text-xs text-muted">{l.email}</span>
+                </span>
+                <span className="flex items-center justify-between gap-4 border-t border-border/70 pt-3 sm:flex-col sm:items-end sm:border-0 sm:pt-0">
+                  <StatusBadge tone={LEAD_TONE[l.status as LeadStatus]}>{STATUS_LABEL[l.status as LeadStatus]}</StatusBadge>
+                  <span className="text-xs text-muted">{ago(l.created_at, now)}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
 
       {pages > 1 && (
