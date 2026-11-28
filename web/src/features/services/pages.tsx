@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ButtonLink, PageFrame, PageIntro } from "@/components/ui/page";
 import { serviceHref, serviceList, type Service } from "./catalog";
 import { AutomationPreview, SoftwarePreview, WebPreview } from "./previews";
+import { Ico } from "@/features/home/ico";
 
 const sectionTitle = "font-display text-[clamp(1.7rem,3vw,2.45rem)] leading-tight font-semibold tracking-[-0.035em]";
 const linkFocus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-iris";
@@ -59,6 +60,61 @@ export function ServicesPage() {
         />
         <ButtonLink href="/contacto" secondary>Necesito orientación <span aria-hidden="true" className="kv-arrow kv-arrow-ne">↗</span></ButtonLink>
       </div>
+
+      <section aria-labelledby="service-guide-title" className="mt-12 sm:mt-16">
+        <div className="max-w-145">
+          <h2 id="service-guide-title" className="font-display text-[28px] leading-tight font-semibold tracking-[-0.035em] sm:text-[34px]">
+            ¿Qué necesitas resolver?
+          </h2>
+          <p className="mt-2.5 text-[15px] leading-relaxed text-muted sm:text-[16px]">
+            Elige el punto de partida que más se parece a tu negocio.
+          </p>
+        </div>
+
+        <ul role="list" className="mt-6 grid gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-3">
+          {[
+            {
+              slug: "desarrollo-web",
+              icon: "/home/tab-capas.svg",
+              title: "Necesitas explicar mejor lo que haces",
+              description: "Si a tus clientes les cuesta entender qué ofreces o cómo contactarte, una web clara puede ayudarles a conocer tu negocio y dar el siguiente paso.",
+            },
+            {
+              slug: "software",
+              icon: "/home/tab-codigo.svg",
+              title: "Tu proceso ya no cabe en una planilla",
+              description: "Si el equipo coordina su trabajo entre planillas y mensajes, podemos reunir la información y los pasos importantes en una herramienta hecha para su forma de trabajar.",
+            },
+            {
+              slug: "automatizacion",
+              icon: "/home/tab-rayo.svg",
+              title: "Repites los mismos pasos entre herramientas",
+              description: "Si cada día alguien copia datos, envía avisos o prepara reportes a mano, podemos conectar las herramientas que ya usan y simplificar ese trabajo repetitivo.",
+            },
+          ].map((item) => {
+            const service = serviceList.find(({ slug }) => slug === item.slug);
+            if (!service) return null;
+
+            return (
+              <li key={item.slug} className="min-w-0">
+                <Link href={serviceHref(service)} className={`group flex h-full min-h-56 flex-col rounded-[20px] border border-border bg-white p-5 transition-[border-color,background-color] duration-300 hover:border-iris/35 hover:bg-iris-pale/15 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-iris motion-reduce:transition-none sm:min-h-60 sm:p-6`}>
+                  <span className="grid size-11 place-items-center rounded-[13px] bg-iris-pale/70">
+                    <Ico src={item.icon} size={23} />
+                  </span>
+                  <p className="mt-5 text-[12px] font-semibold text-iris">{service.title}</p>
+                  <h3 className="mt-2 max-w-[27ch] font-display text-[19px] leading-snug font-semibold tracking-[-0.025em] sm:text-[21px]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 max-w-[39ch] text-[14px] leading-relaxed text-muted">{item.description}</p>
+                  <span className="mt-auto inline-flex min-h-11 items-end gap-2 pt-4 text-[13px] font-semibold text-iris group-hover:text-graphite">
+                    Explorar servicio <span aria-hidden="true" className="kv-arrow kv-arrow-ne">↗</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <ul role="list" className="mt-9 divide-y divide-border border-y border-border sm:mt-12">
         {serviceList.map((service) => (

@@ -133,6 +133,13 @@ export function Expertise({ showProjects }: { showProjects: boolean }) {
             </div>
           ))}
         </dl>
+
+        <p className="mt-8 text-center text-[14px] text-muted sm:mt-10">
+          ¿No sabes cuál elegir?{" "}
+          <Link href="/servicios" className="group inline-flex min-h-11 items-center gap-1.5 rounded-sm font-semibold text-iris underline-offset-4 hover:text-graphite hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">
+            Revisa la guía de servicios <span aria-hidden="true" className="kv-arrow kv-arrow-ne">↗</span>
+          </Link>
+        </p>
       </ScrollReveal>
     </section>
   );
