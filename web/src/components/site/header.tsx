@@ -11,6 +11,7 @@ const LINKS = [
   ["proceso", "Proceso", "/#proceso"],
   ["nosotros", "Nosotros", "/nosotros"],
 ] as const;
+const LINKS_WITHOUT_PROJECTS = LINKS.filter(([id]) => id !== "proyectos");
 
 const linkFocus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris";
 
@@ -19,7 +20,8 @@ function Arrow() {
   return <img src="/home/flecha-diagonal.svg" alt="" width={13} height={13} className="shrink-0 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />;
 }
 
-export function SiteHeader() {
+export function SiteHeader({ showProjects }: { showProjects: boolean }) {
+  const links = showProjects ? LINKS : LINKS_WITHOUT_PROJECTS;
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
@@ -31,7 +33,7 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (!isHome) return;
-    const sections = LINKS.flatMap(([id]) => {
+    const sections = links.flatMap(([id]) => {
       const element = document.getElementById(id);
       return element ? [element] : [];
     });
@@ -63,7 +65,7 @@ export function SiteHeader() {
       window.cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [isHome]);
+  }, [isHome, links]);
 
   useEffect(() => {
     if (!open) return;
@@ -97,9 +99,9 @@ export function SiteHeader() {
   }, [open]);
 
   const active = isHome ? section : pathname.split("/")[1];
-  const activeIndex = LINKS.findIndex(([id]) => id === active);
+  const activeIndex = links.findIndex(([id]) => id === active);
   const indicator = hovered ?? focused ?? activeIndex;
-  const navigation = LINKS.map(([id, label, page]) => ({
+  const navigation = links.map(([id, label, page]) => ({
     id,
     label,
     href: isHome ? `/#${id}` : page,
@@ -111,12 +113,12 @@ export function SiteHeader() {
       <div className="mx-auto max-w-322 rounded-[20px] border border-border bg-surface">
         <div className="flex h-17 items-center justify-between gap-3 px-4.5 lg:h-20.5">
           <Brand onNavigate={() => setOpen(false)} />
-          <nav aria-label="Principal" className="hidden h-12.5 w-120.25 items-center rounded-2xl bg-soft px-3 lg:flex" onPointerLeave={() => setHovered(null)}>
-            <div className="relative grid h-9 w-full grid-cols-4">
+          <nav aria-label="Principal" className={`hidden h-12.5 items-center rounded-2xl bg-soft px-3 lg:flex ${showProjects ? "w-120.25" : "w-91.5"}`} onPointerLeave={() => setHovered(null)}>
+            <div className={`relative grid h-9 w-full ${showProjects ? "grid-cols-4" : "grid-cols-3"}`}>
               <span
                 aria-hidden="true"
                 data-nav-indicator
-                className={`pointer-events-none absolute inset-y-0 left-0 w-1/4 rounded-[11px] border border-border/60 bg-surface shadow-[0_1px_3px_rgba(17,19,24,0.05)] motion-safe:transition-[transform,opacity] motion-safe:duration-380 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${indicator < 0 ? "opacity-0" : "opacity-100"}`}
+                className={`pointer-events-none absolute inset-y-0 left-0 ${showProjects ? "w-1/4" : "w-1/3"} rounded-[11px] border border-border/60 bg-surface shadow-[0_1px_3px_rgba(17,19,24,0.05)] motion-safe:transition-[transform,opacity] motion-safe:duration-380 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${indicator < 0 ? "opacity-0" : "opacity-100"}`}
                 style={{ transform: `translateX(${Math.max(0, indicator) * 100}%)` }}
               />
               {navigation.map(({ id, label, href, current }, index) => (

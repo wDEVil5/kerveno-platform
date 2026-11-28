@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getPublicPortfolio } from "@/features/projects/portfolio";
 import { SITE_URL } from "@/lib/site";
 
 const ROUTES = [
@@ -6,6 +7,7 @@ const ROUTES = [
   "/proyectos", "/nosotros", "/contacto", "/privacidad", "/terminos",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map((path) => ({ url: `${SITE_URL}${path}` }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const showProjects = (await getPublicPortfolio()).length > 0;
+  return ROUTES.filter((path) => showProjects || path !== "/proyectos").map((path) => ({ url: `${SITE_URL}${path}` }));
 }

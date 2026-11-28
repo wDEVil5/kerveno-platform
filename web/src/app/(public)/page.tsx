@@ -40,11 +40,11 @@ export default async function Page() {
               )`,
             }}
           />
-          <Expertise />
+          <Expertise showProjects={portfolio.length > 0} />
         </div>
       </div>
       <Tech />
-      <Projects projects={portfolio.slice(0, homeProjectLimit)} hasMore={portfolio.length > homeProjectLimit} />
+      {portfolio.length > 0 && <Projects projects={portfolio.slice(0, homeProjectLimit)} hasMore={portfolio.length > homeProjectLimit} />}
       <Industries />
       <Process />
       <Manifesto />

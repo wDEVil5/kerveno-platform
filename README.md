@@ -18,7 +18,7 @@ visitante → solicitud de diagnóstico (lead) → calificación → cotización
 - Formulario de diagnóstico con validación, consentimiento de privacidad y protección anti-spam.
 - Panel privado para el administrador: bandeja de oportunidades, ficha de lead, notas, estados e historial.
 - Registro básico de clientes, cotizaciones versionadas y proyectos.
-- Portafolio público administrable desde el panel (textos, enlaces e imagen por proyecto).
+- Portafolio público administrable desde el panel (textos, enlaces e imagen por proyecto). La sección completa se muestra u oculta con un botón, y solo aparece si hay al menos un proyecto publicado.
 - SEO técnico, accesibilidad y analítica respetuosa de la privacidad.
 
 ### Fuera del MVP
