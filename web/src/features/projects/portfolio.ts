@@ -24,19 +24,20 @@ type PortfolioEntry = {
 
 type PortfolioConcept = PortfolioEntry & { kind: "concept" };
 
-type PortfolioCase = PortfolioEntry & {
-  kind: "client";
-  client?: string;
+type PortfolioWork = PortfolioEntry & {
   year?: number;
   outcome?: string;
   website?: `https://${string}`;
 };
 
-export type PortfolioProject = PortfolioConcept | PortfolioCase;
+type PortfolioCase = PortfolioWork & { kind: "client"; client?: string };
+type PortfolioOwn = PortfolioWork & { kind: "own" };
+
+export type PortfolioProject = PortfolioConcept | PortfolioCase | PortfolioOwn;
 
 type PublishedRow = {
   id: string; name: string; summary: string; category_label: string; categories: PortfolioCategory[];
-  kind: "client" | "concept"; client_name: string | null; year: number | null; challenge: string; solution: string;
+  kind: "client" | "concept" | "own"; client_name: string | null; year: number | null; challenge: string; solution: string;
   outcome: string | null; website_url: string | null; image_path: string; image_alt: string; tone: "light" | "dark";
 };
 
@@ -70,9 +71,11 @@ function toProject(r: PublishedRow): PortfolioProject {
     artwork: { src: portfolioImageUrl(r.image_path), alt: r.image_alt || r.name, tone: r.tone },
     challenge: r.challenge, solution: r.solution,
   };
-  return r.kind === "concept"
-    ? { ...base, kind: "concept" }
-    : { ...base, kind: "client", client: r.client_name ?? undefined, year: r.year ?? undefined, outcome: r.outcome ?? undefined, website: (r.website_url ?? undefined) as `https://${string}` | undefined };
+  if (r.kind === "concept") return { ...base, kind: "concept" };
+  const work = { ...base, year: r.year ?? undefined, outcome: r.outcome ?? undefined, website: (r.website_url ?? undefined) as `https://${string}` | undefined };
+  return r.kind === "own"
+    ? { ...work, kind: "own" }
+    : { ...work, kind: "client", client: r.client_name ?? undefined };
 }
 
 // Lista vacía = la sección no existe en el sitio (menú, pie, portada, /proyectos y sitemap).

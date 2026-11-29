@@ -20,6 +20,7 @@ type Filter = (typeof FILTERS)[number][0];
 
 function projectContext(project: PortfolioProject) {
   if (project.kind === "concept") return "Concepto ilustrativo";
+  if (project.kind === "own") return ["Proyecto propio", project.year].filter(Boolean).join(" · ");
   return [project.client ?? "Proyecto de cliente", project.year].filter(Boolean).join(" · ");
 }
 
@@ -43,12 +44,14 @@ function ProjectVisual({ project, decorative = false }: { project: PortfolioProj
   );
 }
 
-export function ProjectCard({ project, archive = false, onOpen }: { project: PortfolioProject; archive?: boolean; onOpen?: () => void }) {
+export function ProjectCard({ project, archive = false, featured = false, onOpen }: { project: PortfolioProject; archive?: boolean; featured?: boolean; onOpen?: () => void }) {
   const Title = archive ? "h2" : "h3";
   return (
-    <li className={`group relative flex w-full min-w-0 flex-col rounded-[22px] border border-border bg-white p-3.5 transition-colors duration-300 hover:border-iris/40 motion-reduce:transition-none sm:p-4 ${archive ? "max-w-170 shadow-[0_10px_35px_rgba(34,29,63,0.04)]" : "max-w-165 justify-self-center"}`}>
-      <ProjectVisual project={project} decorative />
-      <div className="flex flex-1 flex-col px-2 pt-5 pb-2 sm:px-3 sm:pt-6 sm:pb-3">
+    <li className={`group relative w-full min-w-0 rounded-[22px] border border-border bg-white p-3.5 transition-colors duration-300 hover:border-iris/40 motion-reduce:transition-none sm:p-4 ${featured ? "grid gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] md:items-center md:gap-8 md:p-5" : "flex flex-col"} ${archive && !featured ? "max-w-170 shadow-[0_10px_35px_rgba(34,29,63,0.04)]" : !featured && !archive ? "max-w-165 justify-self-center" : ""}`}>
+      <div className={featured ? "w-full md:max-w-[36rem] md:justify-self-center" : undefined}>
+        <ProjectVisual project={project} decorative={!featured} />
+      </div>
+      <div className={`flex flex-1 flex-col px-2 pb-2 ${featured ? "pt-2 sm:px-4 md:px-5 md:py-7" : "pt-5 sm:px-3 sm:pt-6 sm:pb-3"}`}>
         <p className="text-[13px] text-muted">{projectContext(project)} · {project.categoryLabel}</p>
         <Title className={`mt-1.5 font-display text-[29px] leading-[1.12] font-semibold tracking-[-0.03em] ${archive ? "sm:text-[38px]" : "sm:text-[34px]"}`}>{project.name}</Title>
         <p className="mt-2.5 max-w-107.5 text-[15px] leading-relaxed text-muted sm:text-[16px]">{project.summary}</p>
@@ -75,8 +78,8 @@ export function ProjectDetail({ project, animate = true, stacked = false }: { pr
           <div>
             <ProjectVisual project={project} />
             <p className="mt-4 max-w-105 text-[15px] leading-relaxed text-muted">{project.summary}</p>
-            {project.kind === "client" && project.website && (
-              <a href={project.website} className="group mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-iris focus-visible:outline-2 focus-visible:outline-iris">
+            {project.kind !== "concept" && project.website && (
+              <a href={project.website} target="_blank" rel="noopener noreferrer" className="group mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-iris focus-visible:outline-2 focus-visible:outline-iris">
                 Ver sitio publicado <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75 kv-arrow kv-arrow-ne" />
               </a>
             )}
@@ -90,7 +93,7 @@ export function ProjectDetail({ project, animate = true, stacked = false }: { pr
               <dt className="font-display text-[17px] font-semibold">{project.kind === "concept" ? "La propuesta" : "La solución"}</dt>
               <dd className="mt-2 text-[15px] leading-relaxed text-muted">{project.solution}</dd>
             </div>
-            {project.kind === "client" && project.outcome && (
+            {project.kind !== "concept" && project.outcome && (
               <div className="border-t border-border/75 pt-5">
                 <dt className="font-display text-[17px] font-semibold">El resultado</dt>
                 <dd className="mt-2 text-[15px] leading-relaxed text-muted">{project.outcome}</dd>
@@ -188,16 +191,22 @@ export function Projects({ projects, archive = false, hasMore = false }: {
   const [filter, setFilter] = useState<Filter>("todos");
   const [selected, setSelected] = useState<PortfolioProject | null>(null);
   const hasClientCases = projects.some((project) => project.kind === "client");
-  const description = hasClientCases
-    ? "Una selección de proyectos desarrollados para clientes de Kerveno."
-    : archive
-      ? "Explora los conceptos de Kerveno y revisa el problema y las decisiones detrás de cada propuesta."
-      : "Exploraciones de diseño y desarrollo que muestran cómo abordamos un proyecto.";
+  const hasOwnProjects = projects.some((project) => project.kind === "own");
+  const hasRealProjects = hasClientCases || hasOwnProjects;
+  const description = hasClientCases && hasOwnProjects
+    ? "Una selección de proyectos desarrollados para clientes y proyectos propios de Kerveno."
+    : hasClientCases
+      ? "Una selección de proyectos desarrollados para clientes de Kerveno."
+      : hasOwnProjects
+        ? "Proyectos propios diseñados y desarrollados por Kerveno."
+        : archive
+          ? "Explora los conceptos de Kerveno y revisa el problema y las decisiones detrás de cada propuesta."
+          : "Exploraciones de diseño y desarrollo que muestran cómo abordamos un proyecto.";
   const availableFilters = FILTERS.filter(([key]) => key === "todos" || projects.some((project) => project.categories.includes(key)));
   const shown = projects.filter((project) => filter === "todos" || project.categories.includes(filter));
   const modalProjects = archive ? shown : projects;
   const hasTwoColumns = archive ? projects.length > 1 : shown.length > 1;
-  const resultLabel = `${shown.length} ${hasClientCases ? "proyecto" : "concepto"}${shown.length === 1 ? "" : "s"}`;
+  const resultLabel = `${shown.length} ${hasRealProjects ? "proyecto" : "concepto"}${shown.length === 1 ? "" : "s"}`;
   const closeModal = useCallback(() => setSelected(null), []);
 
   function switchProject() {
@@ -248,7 +257,7 @@ export function Projects({ projects, archive = false, hasMore = false }: {
 
         <ul id="projects-list" className={`mt-6 grid gap-6 sm:mt-8 lg:gap-8 ${hasTwoColumns ? "md:grid-cols-2" : ""}`}>
           {shown.map((project) => (
-            <ProjectCard key={project.id} project={project} archive={archive} onOpen={() => setSelected(project)} />
+            <ProjectCard key={project.id} project={project} archive={archive} featured={projects.length === 1} onOpen={() => setSelected(project)} />
           ))}
         </ul>
         {hasMore && (

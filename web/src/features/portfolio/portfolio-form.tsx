@@ -28,9 +28,10 @@ function toPreview(d: Draft, image: string | undefined): PortfolioProject {
     challenge: d.challenge,
     solution: d.solution,
   };
-  return d.kind === "client"
-    ? { ...base, kind: "client", client: d.client_name || undefined, year: Number(d.year) || undefined, outcome: d.outcome || undefined, website: /^https:\/\/\S+$/.test(d.website_url) ? (d.website_url as `https://${string}`) : undefined }
-    : { ...base, kind: "concept" };
+  const work = { ...base, year: Number(d.year) || undefined, outcome: d.outcome || undefined, website: /^https:\/\/\S+$/.test(d.website_url) ? (d.website_url as `https://${string}`) : undefined };
+  if (d.kind === "client") return { ...work, kind: "client", client: d.client_name || undefined };
+  if (d.kind === "own") return { ...work, kind: "own" };
+  return { ...base, kind: "concept" };
 }
 
 function readDraft(form: HTMLFormElement): Draft {
@@ -185,9 +186,10 @@ export function PortfolioForm({ project, imageUrl }: { project?: Project; imageU
           <select {...a11y("kind")} defaultValue={kind} className={field}>
             <option value="concept">Concepto ilustrativo (no es un cliente real)</option>
             <option value="client">Caso de cliente</option>
+            <option value="own">Proyecto propio</option>
           </select>
         </Field>
-        <Field id="client_name" label="Cliente (solo caso real)" error={e.client_name}><input {...a11y("client_name")} defaultValue={val("client_name")} className={field} /></Field>
+        {draft.kind === "client" && <Field id="client_name" label="Cliente" error={e.client_name}><input {...a11y("client_name")} defaultValue={val("client_name")} className={field} /></Field>}
         <Field id="year" label="Año (opcional)" error={e.year}><input {...a11y("year")} inputMode="numeric" defaultValue={val("year")} className={`${field} max-w-32`} /></Field>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="category_label" className="text-sm font-medium">Etiquetas (opcional)</label>
@@ -214,13 +216,13 @@ export function PortfolioForm({ project, imageUrl }: { project?: Project; imageU
             <option value="publicado">Publicado</option>
           </select>
         </Field>
-        <div className="flex flex-col gap-1.5">
+        {draft.kind === "client" && <div className="flex flex-col gap-1.5">
           <label className="inline-flex items-start gap-2 text-sm">
             <input type="checkbox" name="authorized" defaultChecked={state.values ? state.values.authorized === "on" : project?.publish_authorized} aria-invalid={e.authorized ? true : undefined} className="mt-0.5 size-4 accent-accent" />
             <span>El cliente autorizó mostrar este caso. Obligatorio para publicar un caso de cliente.</span>
           </label>
           {e.authorized && <p className="text-xs text-danger">{e.authorized}</p>}
-        </div>
+        </div>}
         <Field id="sort_order" label="Orden" hint="Menor número aparece primero. Si empatan, el más reciente primero." error={e.sort_order}>
           <input {...a11y("sort_order")} inputMode="numeric" defaultValue={val("sort_order", "0")} className={`${field} max-w-32`} />
         </Field>
