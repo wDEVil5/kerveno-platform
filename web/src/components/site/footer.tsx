@@ -16,9 +16,7 @@ export function SiteFooter({ showProjects }: { showProjects: boolean }) {
             <Brand large />
             <p className="text-[15px] font-medium text-muted">Digital Engineering &amp; Software</p>
             <p className="text-[14px] text-muted">Chile</p>
-            <a href="mailto:equipo@kerveno.cl" className="text-[14px] text-muted underline-offset-4 hover:text-foreground hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iris">
-              equipo@kerveno.cl
-            </a>
+            
           </div>
           <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 sm:gap-x-8">
             {COLUMNS.map(([title, links]) => (
