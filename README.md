@@ -1,215 +1,170 @@
 # Kerveno
 
-Plataforma de servicios digitales: desarrollo web, automatización de procesos y software a medida, con evolución prevista hacia productos SaaS.
+**Diseño, desarrollo y tecnología para resolver problemas reales de negocio.**
 
-> **Estado:** MVP en producción en <https://kerveno.cl>. El nombre y la identidad visual son provisionales.
+Kerveno combina un sitio público de servicios digitales con un CRM privado para gestionar oportunidades desde el primer contacto hasta la cotización y el proyecto.
 
-## Qué es
+[Visitar kerveno.cl](https://kerveno.cl) · [Explorar el código](https://github.com/wDEVil5/kerveno-platform)
 
-El MVP es un **sitio comercial público** y un **CRM interno mínimo** que cubren el recorrido completo de una oportunidad:
+## El producto
 
+La plataforma cubre este flujo de trabajo:
+
+```text
+consulta → lead → seguimiento → cliente → cotización → proyecto
 ```
-visitante → solicitud de diagnóstico (lead) → calificación → cotización → proyecto
+
+El sitio explica los servicios, muestra proyectos y recibe solicitudes mediante un formulario validado. El panel de administración permite hacer seguimiento de cada oportunidad y mantener la información comercial en un solo lugar.
+
+### Sitio público
+
+- Inicio, servicios de desarrollo web, software a medida y automatización, información de Kerveno, proyectos y contacto.
+- Formulario de proyecto con validación, consentimiento de privacidad y protección contra envíos automatizados.
+- Correos transaccionales: aviso al equipo y acuse de recibo configurable.
+- Páginas de privacidad y términos, metadatos y sitemap.
+
+### Panel de administración
+
+- Bandeja de leads con estados, notas e historial de actividad.
+- Registro de clientes y conversión de una oportunidad en cliente.
+- Cotizaciones con ítems, totales, estados y revisiones versionadas.
+- Seguimiento de proyectos con estados, fechas y eventos.
+- Portafolio administrable para casos de cliente, proyectos propios y conceptos ilustrativos. Publicar un caso de cliente requiere autorización.
+
+## Cómo está construido
+
+```mermaid
+flowchart LR
+    V[Visitante] -->|Formulario| A[Next.js · Server Actions]
+    A -->|Valida y registra| DB[(Supabase · PostgreSQL)]
+    A -->|Aviso y acuse| B[Brevo]
+    U[Administrador] -->|Sesión| N[Panel privado]
+    N -->|Consultas y acciones| DB
+    DB --> R[Políticas RLS y funciones SQL]
 ```
 
-### Alcance del MVP
+La aplicación es un **monolito modular**: las rutas viven en Next.js y las funcionalidades se organizan por dominio. Las reglas de negocio importantes también se aplican en PostgreSQL, no solo en la interfaz.
 
-- Sitio corporativo responsive: inicio, servicios, nosotros, proyectos, contacto y documentos legales.
-- Formulario de diagnóstico con validación, consentimiento de privacidad y protección anti-spam.
-- Correos: aviso al equipo por cada solicitud y acuse de recibo a quien la envía.
-- Panel privado para el administrador: bandeja de oportunidades, ficha de lead, notas, estados e historial.
-- Registro básico de clientes, cotizaciones versionadas y proyectos.
-- Portafolio administrable desde el panel (textos, enlaces e imagen por proyecto), con la sección activable.
-- SEO técnico y accesibilidad.
+## Tecnologías
 
-### Fuera del MVP
-
-Pagos y suscripciones automáticas, portal de clientes, multiempresa (multi-tenant), CMS, funciones de IA y aplicaciones nativas.
-
-## Stack
-
-| Capa | Tecnología |
+| Área | Tecnologías |
 | --- | --- |
-| Web y panel | Next.js 16 (App Router), React 19, TypeScript |
-| Estilos | Tailwind CSS 4 con tokens de marca propios |
-| Tipografía | Manrope (títulos) e Inter (cuerpo) |
-| Datos y autenticación | PostgreSQL con Supabase (Auth, RLS, migraciones en `supabase/migrations`) |
-| Correo | Brevo (envío transaccional) |
-| Hosting y DNS | Vercel (web) y Cloudflare (DNS y recepción de correo) |
+| Aplicación | Next.js 16, React 19, TypeScript |
+| Interfaz | Tailwind CSS 4, Manrope e Inter |
+| Datos y autenticación | PostgreSQL, Supabase Auth, Row Level Security (RLS) |
+| Correo | Brevo, con plantillas HTML compatibles con clientes de correo |
+| Despliegue | Vercel, Supabase y Cloudflare DNS |
+| Calidad y base de datos | ESLint, pruebas unitarias, pgTAP y GitHub Actions |
 
-## Requisitos
+## Desarrollo local
 
-- Node.js 22.18 o superior y npm
-- Docker (para la base de datos local)
+### Requisitos
 
-## Puesta en marcha
+- Node.js 22.18 o superior y npm.
+- Docker, para ejecutar Supabase localmente.
+
+### Iniciar
+
+Desde la raíz del repositorio:
 
 ```bash
-git clone https://github.com/wDEVil5/kerveno-platform.git
-cd kerveno-platform
-npx supabase@3.2.0 start                             # base local: migraciones y datos de ejemplo
-supabase/set-admin-password.sh 'una-clave-local'     # acceso al panel como admin@kerveno.test
+npx supabase@3.2.0 start
+./supabase/set-admin-password.sh 'una-clave-local'
 cd web
-npm install
-cp .env.example .env.local                           # completa con la URL y las claves que mostró `supabase start`
+npm ci
+cp .env.example .env.local
 npm run dev
 ```
 
-La aplicación queda disponible en <http://localhost:3000> y el panel en <http://localhost:3000/login>.
+Completa `web/.env.local` con la URL y la clave pública que mostró Supabase al iniciar. El proyecto local incluye el usuario `admin@kerveno.test` y datos de demostración; configura su contraseña con el script anterior.
 
-Sin las variables de Supabase el sitio compila y muestra las páginas públicas (sin proyectos), pero el formulario y el panel no funcionan. Sin las de Brevo no se envía ningún correo.
+- Sitio: <http://localhost:3000>
+- Panel: <http://localhost:3000/login>
 
-### Scripts (desde `web/`)
+El sitio público puede mostrarse sin credenciales, pero las funciones que guardan o consultan información requieren Supabase. Los correos solo se envían al configurar Brevo.
 
-| Comando | Descripción |
+### Variables de entorno
+
+La plantilla completa está en [`web/.env.example`](web/.env.example). Las claves secretas deben permanecer en el servidor y fuera del repositorio.
+
+| Variable | Uso |
 | --- | --- |
-| `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Compilación de producción |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto Supabase |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clave pública de Supabase |
+| `SUPABASE_SECRET_KEY` | Operaciones privilegiadas del servidor; nunca exponer al navegador |
+| `NEXT_PUBLIC_SITE_URL` | URL canónica del sitio, sitemap y metadatos |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Correo de contacto para solicitudes de privacidad y respuestas |
+| `BREVO_API_KEY` | API de Brevo, solo servidor |
+| `BREVO_SENDER_EMAIL` | Remitente verificado en Brevo |
+| `BREVO_SENDER_NAME` | Nombre visible del remitente |
+| `LEAD_NOTIFY_EMAIL` | Destinatario de las nuevas solicitudes |
+| `LEAD_ACK_ENABLED` | Usa `true` para activar el acuse de recibo; por defecto está desactivado |
+
+### Comandos
+
+Desde `web/`:
+
+| Comando | Acción |
+| --- | --- |
+| `npm run dev` | Inicia Next.js en modo desarrollo |
+| `npm run lint` | Ejecuta ESLint |
+| `npm test` | Ejecuta las pruebas unitarias |
+| `npm run build` | Genera la compilación de producción |
 | `npm run start` | Sirve la compilación de producción |
-| `npm run lint` | Análisis estático con ESLint |
-| `npm test` | Pruebas unitarias (`tests/unit`) |
-| `npm run email:preview` | Genera las plantillas de correo con datos de ejemplo y las abre en el navegador (no envía nada) |
-| `npm run email:test` | Envía un correo de prueba con Brevo usando `web/.env.local` |
-| `npx tsc --noEmit` | Comprobación de tipos (después de `npm run build`, que genera los tipos de rutas) |
+| `npx tsc --noEmit` | Comprueba tipos; ejecutar después del build para generar tipos de rutas |
+| `npm run email:preview` | Previsualiza las plantillas con datos de ejemplo, sin enviar correo |
+| `npm run email:test` | Envía un correo de prueba usando `web/.env.local` |
 
-Base de datos (desde la raíz):
+Desde la raíz, para la base de datos:
 
-| Comando | Descripción |
-| --- | --- |
-| `npx supabase@3.2.0 migration up` | Aplica las migraciones nuevas sin borrar datos locales |
-| `npx supabase@3.2.0 test db` | Pruebas pgTAP |
-| `npx supabase@3.2.0 db reset` | Recrea la base local (hay que volver a fijar la clave del admin) |
-
-## Estructura del repositorio
-
-```
-.
-├── web/                    Aplicación Next.js
-│   ├── src/app/            Rutas
-│   │   ├── (public)/       Sitio público
-│   │   ├── (auth)/login/   Acceso
-│   │   └── admin/          Panel privado
-│   ├── src/features/       Dominio (leads, clients, quotes, projects, portfolio, notifications, auth,
-│   │                       dashboard, legal) y secciones del sitio (home, services)
-│   ├── src/components/     UI, layout, sitio y panel
-│   ├── src/lib/            Utilidades y proveedores
-│   ├── src/styles/         Tokens de diseño
-│   ├── public/             Recursos estáticos
-│   ├── scripts/            Vista previa y prueba de correos
-│   └── tests/              Pruebas unitarias (e2e pendientes)
-├── supabase/migrations/    Esquema y políticas de base de datos
-├── supabase/tests/         Pruebas pgTAP de RLS y funciones
-└── .github/workflows/      CI y despliegue de migraciones
+```bash
+npx supabase@3.2.0 migration up  # aplicar migraciones pendientes en local
+npx supabase@3.2.0 test db       # ejecutar pruebas pgTAP
+npx supabase@3.2.0 db reset      # recrear la base local y cargar datos de ejemplo
 ```
 
-El kit de marca (`brand/`) se mantiene fuera del repositorio; la web usa las copias de `web/public/brand` y `web/src/styles/kerveno-tokens.css`.
-
-## Rutas
-
-| Ruta | Descripción |
-| --- | --- |
-| `/` | Inicio |
-| `/servicios` y subpáginas | Desarrollo web, automatización, software a medida |
-| `/nosotros`, `/contacto` | Contenido corporativo y formulario |
-| `/proyectos` | Portafolio (responde 404 mientras la sección esté oculta) |
-| `/privacidad`, `/terminos` | Documentos legales |
-| `/login` | Acceso del administrador |
-| `/admin` | Panel privado: inicio con lo que necesita atención |
-| `/admin/leads`, `/admin/clientes`, `/admin/cotizaciones`, `/admin/proyectos`, `/admin/portafolio` | Secciones del panel |
-
-## Portafolio
-
-La sección «Proyectos» está oculta por defecto. Para mostrarla: en *Panel → Portafolio* crea y publica al menos un proyecto y pulsa **Mostrar sección**. Aparece entonces en el menú, el pie, la portada, `/proyectos` y el sitemap. Un caso de cliente solo se puede publicar con su autorización marcada.
+`db reset` recrea el usuario local sin contraseña; vuelve a ejecutar `set-admin-password.sh` después.
 
 ## Despliegue
 
-Producción usa Vercel; el sitio es una app Next.js estándar y funciona en cualquier hosting con Node 22.18 o superior.
+La web se despliega en Vercel desde el directorio `web`. La base de datos y la autenticación usan Supabase; el correo transaccional usa Brevo.
 
-1. **Base de datos (Supabase):** crea el proyecto, enlázalo y aplica las migraciones. No se sube `seed.sql`, que es solo para desarrollo local.
-   ```bash
-   npx supabase@3.2.0 link --project-ref <referencia>
-   npx supabase@3.2.0 db push --remote
-   ```
-2. **Autenticación:** desactiva el registro público (*Authentication → Sign In / Providers → Allow new users to sign up*), crea el usuario administrador y da de alta su perfil:
-   ```sql
-   insert into public.admin_profiles (user_id, display_name)
-   select id, 'Nombre' from auth.users where email = 'correo@dominio.cl';
-   ```
-3. **Variables de entorno del hosting** (ver `web/.env.example`):
+El flujo `CI` corre en pull requests y cambios a `main`: instala dependencias, ejecuta lint, pruebas unitarias, build, comprobación de tipos, migraciones locales y pruebas pgTAP. El flujo `Deploy DB` aplica migraciones a producción después de que CI pase. Requiere el entorno `production` de GitHub con `SUPABASE_ACCESS_TOKEN` y `SUPABASE_PROJECT_ID` configurados.
 
-   | Variable | Notas |
-   | --- | --- |
-   | `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto |
-   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clave pública |
-   | `SUPABASE_SECRET_KEY` | Solo servidor; nunca con prefijo `NEXT_PUBLIC_` |
-   | `NEXT_PUBLIC_SITE_URL` | URL pública canónica (sitemap, Open Graph) |
-   | `NEXT_PUBLIC_CONTACT_EMAIL` | Opcional; correo para solicitudes de privacidad |
-   | `BREVO_API_KEY` | Opcional; API key de Brevo, solo servidor. Sin ella no se envían avisos |
-   | `BREVO_SENDER_EMAIL` / `BREVO_SENDER_NAME` | Remitente verificado en Brevo (y nombre visible) |
-   | `LEAD_NOTIFY_EMAIL` | Quién recibe el aviso de cada solicitud nueva |
-   | `LEAD_ACK_ENABLED` | `true` activa el acuse de recibo al visitante (apagado si falta). El aviso de privacidad debe nombrar al proveedor de correo |
+Para configurar una instalación nueva, consulta [`web/.env.example`](web/.env.example), el flujo [`ci.yml`](.github/workflows/ci.yml) y [`deploy-db.yml`](.github/workflows/deploy-db.yml). En producción, desactiva el registro público de usuarios de Supabase y crea el perfil administrador explícitamente.
 
-   Los cambios de variables solo se aplican a despliegues nuevos: hay que redesplegar.
-4. **Build:** directorio raíz `web`, comando `npm run build`.
-5. **Dominio:** agrégalo en el hosting, crea en el DNS los registros que indique y redirige `www` al dominio principal. Después define `NEXT_PUBLIC_SITE_URL`, redespliega y pon la misma URL en *Authentication → URL Configuration* de Supabase.
-6. **Correo:** en Brevo autentica el dominio (verificación, DKIM y DMARC) y crea el remitente. El bloqueo por IP de la API no es compatible con un hosting sin IP fija. Prueba con `npm run email:test` y revisa los registros de envío.
-7. **Buscadores:** verifica el dominio en Google Search Console y envía `/sitemap.xml`.
+## Seguridad y decisiones
 
-## Integración y despliegue continuos
+- Las páginas y acciones del panel verifican sesión y perfil de administrador en el servidor.
+- Las tablas privadas usan RLS; la clave secreta de Supabase se limita a código de servidor.
+- Las operaciones comerciales se realizan mediante funciones de base de datos que centralizan las reglas de escritura.
+- El consentimiento de contacto se registra por separado del consentimiento de marketing.
+- No hay pagos, portal de clientes, registro público ni arquitectura multiempresa en este MVP.
 
-Dos flujos en `.github/workflows`:
+## Estructura
 
-| Flujo | Cuándo corre | Qué hace |
-| --- | --- | --- |
-| `ci.yml` | En cada pull request y en cada push a `main` | Web: lint, tests, build y tipos. Base de datos: levanta Supabase local, aplica migraciones y seed y corre los tests pgTAP. No usa secretos. |
-| `deploy-db.yml` | Al fusionar en `main` cambios en `supabase/migrations/**`, o a mano | Repite el CI y, si pasa, aplica las migraciones nuevas al proyecto de producción. |
+```text
+web/
+  src/app/                 Rutas públicas, acceso y administración
+  src/features/            Funcionalidades agrupadas por dominio
+  src/components/           Componentes y layouts compartidos
+  src/lib/                  Clientes de Supabase y utilidades
+  src/styles/               Estilos y tokens de marca
+  tests/unit/               Pruebas unitarias
+supabase/
+  migrations/               Esquema, funciones y políticas
+  tests/                    Pruebas SQL con pgTAP
+  seed.sql                  Usuario y datos demo solo para desarrollo local
+.github/workflows/          CI y despliegue de migraciones
+```
 
-Configuración única en GitHub:
+## Próximos pasos
 
-1. **Entorno `production`** (*Settings → Environments → New environment*): el nombre debe ser exactamente `production`. Ahí van los valores de los pasos 2 y 3. Opcional: limita *Deployment branches* a `main` y, si tu plan lo permite, añade *Required reviewers* para aprobar cada migración antes de que toque producción.
-2. **Secreto** del entorno: `SUPABASE_ACCESS_TOKEN`, token personal de Supabase (*Account → Access Tokens*).
-3. **Variable** del entorno: `SUPABASE_PROJECT_ID`, referencia del proyecto de producción (no es sensible; también se acepta como secreto).
-4. **Protección de `main`** (*Settings → Branches*): exige que pasen los checks «Web (lint, tipos, tests, build)» y «Base de datos (migraciones y tests)» antes de fusionar.
-
-La versión de la CLI de Supabase está fijada (3.2.0) a propósito: en otras versiones `db push` apunta a un destino distinto por defecto. Si la actualizas, hazlo a la vez en ambos flujos y revisa `supabase db push --help`. El despliegue de la web lo gestiona el hosting con su integración de Git.
-
-## Principios de diseño
-
-- **Seguridad por defecto:** ninguna oportunidad es accesible sin sesión y autorización validadas en servidor.
-- **Privacidad:** consentimiento de marketing separado del de contacto, y solo los datos necesarios.
-- **Honestidad comercial:** sin clientes, métricas ni plazos inventados.
-- **Simplicidad:** monolito modular; sin microservicios ni infraestructura prematura.
-- **Accesibilidad y rendimiento** como requisitos del producto, no como retoques finales.
-
-## Hoja de ruta inmediata
-
-- [x] Estructura de rutas y sistema de marca
-- [x] Integración con Supabase (autenticación y base de datos)
-- [x] Modelo de datos de leads y formulario de diagnóstico
-- [x] Contenido del sitio público
-- [x] Panel de administración, cotizaciones, proyectos y portafolio
-- [x] Aviso por correo y acuse de recibo
-- [x] Integración continua, migraciones automáticas y protección de `main`
-- [x] Despliegue en producción con dominio propio
-- [x] Correo del dominio autenticado (SPF, DKIM, DMARC)
-- [x] Sitemap enviado a Google Search Console
-- [ ] Cargar proyectos reales y activar el portafolio
-- [ ] Revisión legal del aviso de privacidad y los términos
-- [ ] Política de retención aplicada (hoy el borrado es manual)
-- [ ] Completar la revisión móvil en dispositivos reales
-- [ ] Pruebas e2e
-- [ ] CSP, monitoreo de errores y analítica respetuosa de la privacidad
-
-## Datos curiosos
-
-- Los correos usan tablas HTML y estilos en línea, como en 2005, porque así se ven bien en cualquier cliente de correo.
-- Las flechas de botones y enlaces comparten una sola animación en CSS (`.kv-arrow`).
-- La imagen de cada proyecto del portafolio se convierte a WebP (máximo 1600 px) al subirla.
-
-## Contribución
-
-Proyecto privado en etapa inicial; por ahora no acepta contribuciones externas.
+- Completar la revisión de privacidad, términos y retención de datos.
+- Verificar la experiencia móvil en dispositivos reales.
+- Añadir pruebas de extremo a extremo y monitoreo de errores.
+- Seguir incorporando proyectos al portafolio con información y permisos confirmados.
 
 ## Licencia
 
-Todos los derechos reservados.
+Todos los derechos reservados. Este repositorio es privado y no acepta contribuciones externas por ahora.
