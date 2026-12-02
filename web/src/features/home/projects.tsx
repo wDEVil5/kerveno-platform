@@ -79,7 +79,7 @@ export function ProjectDetail({ project, animate = true, stacked = false }: { pr
             <ProjectVisual project={project} />
             <p className="mt-4 max-w-105 text-[15px] leading-relaxed text-muted">{project.summary}</p>
             {project.kind !== "concept" && project.website && (
-              <a href={project.website} target="_blank" rel="noopener noreferrer" className="group mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-iris focus-visible:outline-2 focus-visible:outline-iris">
+              <a href={project.website} target="_blank" rel="noopener noreferrer" aria-label={`Visitar el sitio de ${project.name}; se abre en una pestaña nueva`} className="group mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-iris focus-visible:outline-2 focus-visible:outline-iris">
                 Ver sitio publicado <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75 kv-arrow kv-arrow-ne" />
               </a>
             )}
