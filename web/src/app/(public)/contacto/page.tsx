@@ -50,7 +50,6 @@ export default function Page({ searchParams }: PageProps<"/contacto">) {
     <PageFrame>
       <div className="mx-auto grid max-w-170 gap-y-10 lg:max-w-none lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-[clamp(48px,6vw,96px)]">
         <div className="lg:pt-5">
-          <p className="mb-4 text-[14px] font-semibold text-iris">Nuevo proyecto</p>
           <PageIntro
             title="Cuéntanos qué quieres construir."
             lead="Comparte tu idea y cómo podemos contactarte. Así podremos preparar la primera conversación."
