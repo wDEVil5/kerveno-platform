@@ -224,7 +224,6 @@ export function Projects({ projects, archive = false, hasMore = false }: {
         ) : (
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-[clamp(32px,6vw,86px)]">
             <div>
-              <p className="mb-4 text-[13px] font-semibold text-iris">Proyectos</p>
               <h2 id="projects-title" className="max-w-170 text-balance font-display text-[34px] leading-[1.12] font-semibold tracking-[-0.035em] sm:text-[48px]">
                 Diseño y tecnología en práctica.
               </h2>

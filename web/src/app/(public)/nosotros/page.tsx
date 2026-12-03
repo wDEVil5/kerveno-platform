@@ -26,7 +26,6 @@ export default function Page() {
     <PageFrame>
       <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-[clamp(48px,6vw,92px)]">
         <div>
-          <p className="mb-4 text-[14px] font-semibold text-iris">Nosotros</p>
           <PageIntro title="Tecnología para trabajar mejor." lead="Diseñamos y desarrollamos soluciones digitales para negocios que quieren operar con más claridad.">
             <ButtonLink href="#como-trabajamos" secondary>Conoce nuestro proceso <span aria-hidden="true">↓</span></ButtonLink>
           </PageIntro>
