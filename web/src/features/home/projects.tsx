@@ -52,7 +52,7 @@ export function ProjectCard({ project, archive = false, featured = false, onOpen
         <ProjectVisual project={project} decorative={!featured} />
       </div>
       <div className={`flex flex-1 flex-col px-2 pb-2 ${featured ? "pt-2 sm:px-4 md:px-5 md:py-7" : "pt-5 sm:px-3 sm:pt-6 sm:pb-3"}`}>
-        <p className="text-[13px] text-muted">{projectContext(project)} · {project.categoryLabel}</p>
+        <p className="text-[13px] text-muted">{projectContext(project)}</p>
         <Title className={`mt-1.5 font-display text-[29px] leading-[1.12] font-semibold tracking-[-0.03em] ${archive ? "sm:text-[38px]" : "sm:text-[34px]"}`}>{project.name}</Title>
         <p className="mt-2.5 max-w-107.5 text-[15px] leading-relaxed text-muted sm:text-[16px]">{project.summary}</p>
         <div className="mt-auto pt-5">
@@ -78,6 +78,7 @@ export function ProjectDetail({ project, animate = true, stacked = false }: { pr
           <div>
             <ProjectVisual project={project} />
             <p className="mt-4 max-w-105 text-[15px] leading-relaxed text-muted">{project.summary}</p>
+            {project.categoryLabel && <p className="mt-3 text-[13px] leading-relaxed text-muted">{project.categoryLabel}</p>}
             {project.kind !== "concept" && project.website && (
               <a href={project.website} target="_blank" rel="noopener noreferrer" aria-label={`Visitar el sitio de ${project.name}; se abre en una pestaña nueva`} className="group mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-iris focus-visible:outline-2 focus-visible:outline-iris">
                 Ver sitio publicado <Ico src="/home/arrow-ne.svg" size={15} className="brightness-0 opacity-75 kv-arrow kv-arrow-ne" />
