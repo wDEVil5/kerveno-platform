@@ -3,6 +3,7 @@ import Link from "next/link";
 import { POLICY_UPDATED, POLICY_VERSION } from "@/features/legal/policy";
 import { LegalBullets, LegalDocument, type DocumentSection } from "@/features/legal/document";
 import { CONTACT_EMAIL } from "@/lib/site";
+import { AnalyticsPreferencesButton } from "@/features/analytics/analytics-consent";
 
 export const metadata: Metadata = {
   title: "Aviso de privacidad",
@@ -69,6 +70,7 @@ const sections: readonly DocumentSection[] = [
           "Brevo: envío de correos. Recibe tu nombre y, para confirmarte la recepción, tu correo. Puede registrar si un mensaje se entregó, se abrió o se hizo clic en sus enlaces.",
           "Cloudflare: administración del dominio y reenvío de los correos que nos envías.",
           "Google (Gmail): casilla donde el equipo recibe avisos y correos.",
+          "Google Analytics, mediante Google Tag Manager: estadísticas de uso del sitio, solo si aceptas las cookies de analítica.",
         ]} />
         <p>Son empresas extranjeras y pueden tratar datos fuera de Chile. No afirmamos que todos esos países ofrezcan un nivel de protección equivalente al chileno; cada proveedor trata los datos según sus propias condiciones de protección de datos.</p>
       </>
@@ -103,7 +105,14 @@ const sections: readonly DocumentSection[] = [
   {
     id: "cookies",
     title: "Cookies",
-    content: <p>Este sitio no usa cookies de seguimiento ni de publicidad. El panel interno del equipo usa cookies de sesión estrictamente necesarias para iniciar sesión.</p>,
+    content: (
+      <>
+        <p>Con tu autorización, Google Analytics utiliza cookies y tecnologías similares para medir visitas y uso del sitio. La etiqueta no se carga si rechazas o no eliges las cookies de analítica. Google puede tratar información técnica de navegación, como páginas visitadas, identificadores en línea e información del dispositivo, según sus propias condiciones.</p>
+        <p>El panel interno del equipo usa cookies de sesión estrictamente necesarias para iniciar sesión.</p>
+        <p>Puedes cambiar tu decisión en cualquier momento desde este aviso:</p>
+        <AnalyticsPreferencesButton />
+      </>
+    ),
   },
   {
     id: "cambios",
