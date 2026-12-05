@@ -1,11 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const GTM_ID = "GTM-PB2GTFD9";
 const PREFERENCE_KEY = "kerveno-analytics-consent-v1";
 const OPEN_PREFERENCES_EVENT = "kerveno:open-analytics-preferences";
+const CONSENT_CHANGED_EVENT = "kerveno:analytics-consent-changed";
+
+type ConsentChoice = "accepted" | "rejected";
+
+function getSavedChoice(): ConsentChoice | null {
+  if (typeof window === "undefined") return null;
+  const saved = window.localStorage.getItem(PREFERENCE_KEY);
+  return saved === "accepted" || saved === "rejected" ? saved : null;
+}
+
+function subscribeToConsent(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(CONSENT_CHANGED_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(CONSENT_CHANGED_EVENT, callback);
+  };
+}
 
 function loadGoogleTagManager() {
   if (document.querySelector(`script[data-kerveno-gtm="${GTM_ID}"]`)) return;
@@ -43,15 +61,11 @@ declare global {
 }
 
 export function AnalyticsConsent() {
-  const [choice, setChoice] = useState<"accepted" | "rejected" | null>(null);
-  const [ready, setReady] = useState(false);
+  const choice = useSyncExternalStore(subscribeToConsent, getSavedChoice, () => null);
+  const [editing, setEditing] = useState(false);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(PREFERENCE_KEY);
-    if (saved === "accepted" || saved === "rejected") setChoice(saved);
-    setReady(true);
-
-    const openPreferences = () => setChoice(null);
+    const openPreferences = () => setEditing(true);
     window.addEventListener(OPEN_PREFERENCES_EVENT, openPreferences);
     return () => window.removeEventListener(OPEN_PREFERENCES_EVENT, openPreferences);
   }, []);
@@ -60,7 +74,7 @@ export function AnalyticsConsent() {
     if (choice === "accepted") loadGoogleTagManager();
   }, [choice]);
 
-  function saveChoice(nextChoice: "accepted" | "rejected") {
+  function saveChoice(nextChoice: ConsentChoice) {
     window.localStorage.setItem(PREFERENCE_KEY, nextChoice);
     if (nextChoice === "rejected" && window.dataLayer) {
       window.gtag("consent", "update", {
@@ -70,10 +84,11 @@ export function AnalyticsConsent() {
         ad_personalization: "denied",
       });
     }
-    setChoice(nextChoice);
+    window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT));
+    setEditing(false);
   }
 
-  if (!ready || choice !== null) return null;
+  if (choice !== null && !editing) return null;
 
   return (
     <aside
