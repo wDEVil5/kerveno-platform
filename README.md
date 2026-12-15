@@ -22,6 +22,7 @@ El sitio explica los servicios, muestra proyectos y recibe solicitudes mediante 
 - Formulario de proyecto con validación, consentimiento de privacidad y protección contra envíos automatizados.
 - Correos transaccionales: aviso al equipo y acuse de recibo configurable.
 - Páginas de privacidad y términos, metadatos y sitemap.
+- Analítica con consentimiento: Google Tag Manager solo se carga si la persona acepta en el aviso de cookies; por defecto todo queda denegado y puede cambiar su elección desde el pie de página.
 
 ### Panel de administración
 
@@ -53,6 +54,7 @@ La aplicación es un **monolito modular**: las rutas viven en Next.js y las func
 | Interfaz | Tailwind CSS 4, Manrope e Inter |
 | Datos y autenticación | PostgreSQL, Supabase Auth, Row Level Security (RLS) |
 | Correo | Brevo, con plantillas HTML compatibles con clientes de correo |
+| Analítica | Google Tag Manager, cargado solo con consentimiento |
 | Despliegue | Vercel, Supabase y Cloudflare DNS |
 | Calidad y base de datos | ESLint, pruebas unitarias, pgTAP y GitHub Actions |
 
@@ -139,6 +141,8 @@ Para configurar una instalación nueva, consulta [`web/.env.example`](web/.env.e
 - Las tablas privadas usan RLS; la clave secreta de Supabase se limita a código de servidor.
 - Las operaciones comerciales se realizan mediante funciones de base de datos que centralizan las reglas de escritura.
 - El consentimiento de contacto se registra por separado del consentimiento de marketing.
+- La analítica no se carga sin aceptación expresa; la preferencia se guarda en el navegador (`localStorage`). El identificador del contenedor de Tag Manager está en [`analytics-consent.tsx`](web/src/features/analytics/analytics-consent.tsx), no en una variable de entorno.
+- Si cambias el texto de `/privacidad`, sube `POLICY_VERSION` en [`policy.ts`](web/src/features/legal/policy.ts).
 - No hay pagos, portal de clientes, registro público ni arquitectura multiempresa en este MVP.
 
 ## Estructura
